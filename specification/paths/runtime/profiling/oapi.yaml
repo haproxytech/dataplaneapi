@@ -1,0 +1,130 @@
+openapi: 3.0.1
+info:
+  title: HAProxy Data Plane API - Runtime Profiling
+servers:
+  - url: /v3
+components:
+  schemas:
+    profiling:
+      type: object
+      x-go-type: models.Profiling
+      x-go-type-import:
+        path: github.com/haproxytech/client-native/v35/models
+paths:
+  /services/haproxy/runtime/profiling:
+    get:
+      summary: Return HAProxy profiling status
+      description: Returns the HAProxy profiling status, as reported by "show profiling status".
+      operationId: getProfiling
+      tags:
+        - Profiling
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/profiling'
+        'default':
+          $ref: '../../../models/common/responses/models.yaml#/components/responses/DefaultError'
+    put:
+      summary: Change HAProxy profiling settings
+      description: Enables or disables profiling. Only the fields present in the body are applied; the response is the resulting status. Setting tasks or memory to "on" also discards the profiling data collected so far, even when that mode was already active.
+      operationId: setProfiling
+      tags:
+        - Profiling
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/profiling'
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/profiling'
+        '400':
+          $ref: '../../../models/common/responses/models.yaml#/components/responses/BadRequest'
+        'default':
+          $ref: '../../../models/common/responses/models.yaml#/components/responses/DefaultError'
+  /services/haproxy/runtime/profiling/tasks:
+    get:
+      summary: Dump per-task CPU profiling
+      description: Returns the raw text output of "show profiling tasks".
+      operationId: getProfilingTasks
+      tags:
+        - Profiling
+      parameters:
+        - name: sort
+          in: query
+          description: 'Sort order: usage (default), address or time. context is accepted but the tasks dump does not apply it. time requires HAProxy 2.8 and context HAProxy 3.4.'
+          required: false
+          schema:
+            type: string
+            enum: [usage, address, time, context]
+            default: usage
+        - name: aggregate
+          in: query
+          description: Aggregate the output by callee (HAProxy 2.8 and later).
+          required: false
+          schema:
+            type: boolean
+            default: false
+        - name: max_lines
+          in: query
+          description: Maximum number of lines to output.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            text/plain:
+              schema:
+                type: string
+        'default':
+          $ref: '../../../models/common/responses/models.yaml#/components/responses/DefaultError'
+  /services/haproxy/runtime/profiling/memory:
+    get:
+      summary: Dump memory usage profiling
+      description: Returns the raw text output of "show profiling memory". The output is empty when HAProxy was built without memory profiling.
+      operationId: getProfilingMemory
+      tags:
+        - Profiling
+      parameters:
+        - name: sort
+          in: query
+          description: 'Sort order: usage (default), address or context. time is accepted but the memory dump does not apply it. context requires HAProxy 3.4.'
+          required: false
+          schema:
+            type: string
+            enum: [usage, address, time, context]
+            default: usage
+        - name: aggregate
+          in: query
+          description: Aggregate the output by callee (HAProxy 3.4 and later for this dump).
+          required: false
+          schema:
+            type: boolean
+            default: false
+        - name: max_lines
+          in: query
+          description: Maximum number of lines to output.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            text/plain:
+              schema:
+                type: string
+        'default':
+          $ref: '../../../models/common/responses/models.yaml#/components/responses/DefaultError'

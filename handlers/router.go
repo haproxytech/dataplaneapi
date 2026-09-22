@@ -97,6 +97,7 @@ import (
 	"github.com/haproxytech/dataplaneapi/handlers/runtime/map_entries"
 	"github.com/haproxytech/dataplaneapi/handlers/runtime/maps"
 	"github.com/haproxytech/dataplaneapi/handlers/runtime/process_info"
+	runtime_profiling "github.com/haproxytech/dataplaneapi/handlers/runtime/profiling"
 	runtime_servers "github.com/haproxytech/dataplaneapi/handlers/runtime/servers"
 	"github.com/haproxytech/dataplaneapi/handlers/runtime/ssl_ca_files"
 	"github.com/haproxytech/dataplaneapi/handlers/runtime/ssl_certs"
@@ -221,6 +222,7 @@ func NewRouter(opts Options) (http.Handler, error) {
 		func() error { return acl_entries.RegisterRouter(r, opts.Client) },
 		func() error { return acl_files.RegisterRouter(r, opts.Client) },
 		func() error { return runtime_acme.RegisterRouter(r, opts.Client) },
+		func() error { return runtime_profiling.RegisterRouter(r, opts.Client) },
 		func() error { return map_entries.RegisterRouter(r, opts.Client) },
 		func() error { return maps.RegisterRouter(r, opts.Client) },
 		func() error { return process_info.RegisterRouter(r, opts.Client) },
