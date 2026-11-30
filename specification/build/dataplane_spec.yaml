@@ -7624,6 +7624,9 @@ components:
       description: Loggers section with all its children resources
       type: object
       x-go-name: LoggersSection
+      x-go-type: models.LoggersSection
+      x-go-type-import:
+        path: github.com/haproxytech/client-native/v6/models
     loggers_section_base:
       additionalProperties: false
       description: |
@@ -7646,6 +7649,9 @@ components:
         $ref: '#/components/schemas/loggers_section'
       title: Loggers Sections
       type: array
+      x-go-type: models.LoggersSections
+      x-go-type-import:
+        path: github.com/haproxytech/client-native/v6/models
     lua_options:
       properties:
         load_per_thread:
@@ -34968,6 +34974,568 @@ paths:
       summary: Replace a log profile
       tags:
         - LogProfile
+      x-codegen-request-body-name: data
+  /services/haproxy/configuration/loggers_sections:
+    get:
+      description: Returns an array of all configured loggers sections.
+      operationId: getLoggersSections
+      parameters:
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Indicates if the action affects the specified child resources as well
+          in: query
+          name: full_section
+          schema:
+            default: false
+            type: boolean
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/loggers_sections'
+          description: Successful operation
+          headers:
+            Configuration-Version:
+              description: Configuration file version
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Return an array of loggers sections
+      tags:
+        - LoggersSection
+    post:
+      description: Adds a new loggers section to the configuration file.
+      operationId: createLoggersSection
+      parameters:
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+          in: query
+          name: version
+          schema:
+            type: integer
+        - description: If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+          in: query
+          name: force_reload
+          schema:
+            default: false
+            type: boolean
+        - description: Indicates if the action affects the specified child resources as well
+          in: query
+          name: full_section
+          schema:
+            default: false
+            type: boolean
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/loggers_section'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/loggers_section'
+          description: Loggers section created
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/loggers_section'
+          description: Configuration change accepted and reload requested
+          headers:
+            Reload-ID:
+              description: ID of the requested reload
+              schema:
+                type: string
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        "409":
+          $ref: '#/components/responses/AlreadyExists'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Add a loggers section
+      tags:
+        - LoggersSection
+      x-codegen-request-body-name: data
+  /services/haproxy/configuration/loggers_sections/{name}:
+    delete:
+      description: Deletes a loggers section from the configuration by its name.
+      operationId: deleteLoggersSection
+      parameters:
+        - description: Loggers section name
+          in: path
+          name: name
+          required: true
+          schema:
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+          in: query
+          name: version
+          schema:
+            type: integer
+        - description: If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+          in: query
+          name: force_reload
+          schema:
+            default: false
+            type: boolean
+      responses:
+        "202":
+          description: Configuration change accepted and reload requested
+          headers:
+            Reload-ID:
+              description: ID of the requested reload
+              schema:
+                type: string
+        "204":
+          description: Loggers section deleted
+        "404":
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Delete a loggers section
+      tags:
+        - LoggersSection
+    get:
+      description: Returns one loggers section configuration by its name.
+      operationId: getLoggersSection
+      parameters:
+        - description: Loggers section name
+          in: path
+          name: name
+          required: true
+          schema:
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Indicates if the action affects the specified child resources as well
+          in: query
+          name: full_section
+          schema:
+            default: false
+            type: boolean
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/loggers_section'
+          description: Successful operation
+          headers:
+            Configuration-Version:
+              description: Configuration file version
+              schema:
+                type: string
+        "404":
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Return a loggers section
+      tags:
+        - LoggersSection
+    put:
+      description: Replaces a loggers section configuration by its name.
+      operationId: replaceLoggersSection
+      parameters:
+        - description: Loggers section name
+          in: path
+          name: name
+          required: true
+          schema:
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+          in: query
+          name: version
+          schema:
+            type: integer
+        - description: If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+          in: query
+          name: force_reload
+          schema:
+            default: false
+            type: boolean
+        - description: Indicates if the action affects the specified child resources as well
+          in: query
+          name: full_section
+          schema:
+            default: false
+            type: boolean
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/loggers_section'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/loggers_section'
+          description: Loggers section replaced
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/loggers_section'
+          description: Configuration change accepted and reload requested
+          headers:
+            Reload-ID:
+              description: ID of the requested reload
+              schema:
+                type: string
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        "404":
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Replace a loggers section
+      tags:
+        - LoggersSection
+      x-codegen-request-body-name: data
+  /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets:
+    get:
+      description: Returns all Log Targets that are configured in specified LoggersSection.
+      operationId: getAllLogTargetLoggersSection
+      parameters:
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/log_targets'
+          description: Successful operation
+          headers:
+            Configuration-Version:
+              description: Configuration file version
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Return an array of all Log Targets
+      tags:
+        - LogTarget
+    put:
+      description: Replaces a whole list of Log Targets with the list given in parameter for the specified LoggersSection.
+      operationId: replaceAllLogTargetLoggersSection
+      parameters:
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+          in: query
+          name: version
+          schema:
+            type: integer
+        - description: If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+          in: query
+          name: force_reload
+          schema:
+            default: false
+            type: boolean
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/log_targets'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/log_targets'
+          description: All Log Targets replaced
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/log_targets'
+          description: Configuration change accepted and reload requested
+          headers:
+            Reload-ID:
+              description: ID of the requested reload
+              schema:
+                type: string
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Replace a Log Target list
+      tags:
+        - LogTarget
+      x-codegen-request-body-name: data
+  /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}:
+    delete:
+      description: Deletes a Log Target configuration by its index from the specified LoggersSection.
+      operationId: deleteLogTargetLoggersSection
+      parameters:
+        - description: Log Target Index
+          in: path
+          name: index
+          required: true
+          schema:
+            type: integer
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+          in: query
+          name: version
+          schema:
+            type: integer
+        - description: If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+          in: query
+          name: force_reload
+          schema:
+            default: false
+            type: boolean
+      responses:
+        "202":
+          description: Configuration change accepted and reload requested
+          headers:
+            Reload-ID:
+              description: ID of the requested reload
+              schema:
+                type: string
+        "204":
+          description: Log Target deleted
+        "404":
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Delete a Log Target
+      tags:
+        - LogTarget
+    get:
+      description: Returns one Log Target configuration by its index in the specified LoggersSection.
+      operationId: getLogTargetLoggersSection
+      parameters:
+        - description: Log Target Index
+          in: path
+          name: index
+          required: true
+          schema:
+            type: integer
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/log_target'
+          description: Successful operation
+          headers:
+            Configuration-Version:
+              description: Configuration file version
+              schema:
+                type: string
+        "404":
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Return one Log Target
+      tags:
+        - LogTarget
+    post:
+      description: Adds a new Log Target of the specified type in the specified LoggersSection.
+      operationId: createLogTargetLoggersSection
+      parameters:
+        - description: Log Target Index
+          in: path
+          name: index
+          required: true
+          schema:
+            type: integer
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+          in: query
+          name: version
+          schema:
+            type: integer
+        - description: If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+          in: query
+          name: force_reload
+          schema:
+            default: false
+            type: boolean
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/log_target'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/log_target'
+          description: Log Target created
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/log_target'
+          description: Configuration change accepted and reload requested
+          headers:
+            Reload-ID:
+              description: ID of the requested reload
+              schema:
+                type: string
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        "409":
+          $ref: '#/components/responses/AlreadyExists'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Add a new Log Target
+      tags:
+        - LogTarget
+      x-codegen-request-body-name: data
+    put:
+      description: Replaces a Log Target configuration by its index in the specified LoggersSection.
+      operationId: replaceLogTargetLoggersSection
+      parameters:
+        - description: Log Target Index
+          in: path
+          name: index
+          required: true
+          schema:
+            type: integer
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+          in: query
+          name: version
+          schema:
+            type: integer
+        - description: If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+          in: query
+          name: force_reload
+          schema:
+            default: false
+            type: boolean
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/log_target'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/log_target'
+          description: Log Target replaced
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/log_target'
+          description: Configuration change accepted and reload requested
+          headers:
+            Reload-ID:
+              description: ID of the requested reload
+              schema:
+                type: string
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        "404":
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Replace a Log Target
+      tags:
+        - LogTarget
       x-codegen-request-body-name: data
   /services/haproxy/configuration/mailer_entries:
     get:

@@ -153,6 +153,32 @@ func (h *HandlerImpl) ReplaceLogTargetLogForward(w http.ResponseWriter, r *http.
 	h.replaceLogTarget(w, r, parentName, "log_forward", index, params.TransactionId, params.Version, params.ForceReload)
 }
 
+// --- LoggersSection ---
+
+func (h *HandlerImpl) GetAllLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, params GetAllLogTargetLoggersSectionParams) {
+	h.getAllLogTargets(w, r, parentName, "loggers", params.TransactionId)
+}
+
+func (h *HandlerImpl) ReplaceAllLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, params ReplaceAllLogTargetLoggersSectionParams) {
+	h.replaceAllLogTargets(w, r, parentName, "loggers", params.TransactionId, params.Version, params.ForceReload)
+}
+
+func (h *HandlerImpl) DeleteLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, index int, params DeleteLogTargetLoggersSectionParams) {
+	h.deleteLogTarget(w, r, parentName, "loggers", index, params.TransactionId, params.Version, params.ForceReload)
+}
+
+func (h *HandlerImpl) GetLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, index int, params GetLogTargetLoggersSectionParams) {
+	h.getLogTarget(w, r, parentName, "loggers", index, params.TransactionId)
+}
+
+func (h *HandlerImpl) CreateLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, index int, params CreateLogTargetLoggersSectionParams) {
+	h.createLogTarget(w, r, parentName, "loggers", index, params.TransactionId, params.Version, params.ForceReload)
+}
+
+func (h *HandlerImpl) ReplaceLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, index int, params ReplaceLogTargetLoggersSectionParams) {
+	h.replaceLogTarget(w, r, parentName, "loggers", index, params.TransactionId, params.Version, params.ForceReload)
+}
+
 // --- Peer ---
 
 func (h *HandlerImpl) GetAllLogTargetPeer(w http.ResponseWriter, r *http.Request, parentName string, params GetAllLogTargetPeerParams) {

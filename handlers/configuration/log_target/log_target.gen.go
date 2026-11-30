@@ -266,6 +266,66 @@ type ReplaceLogTargetLogForwardParams struct {
 	ForceReload bool `form:"force_reload,omitempty" json:"force_reload,omitempty,omitzero"`
 }
 
+// GetAllLogTargetLoggersSectionParams defines parameters for GetAllLogTargetLoggersSection.
+type GetAllLogTargetLoggersSectionParams struct {
+	// TransactionId ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+	TransactionId string `form:"transaction_id,omitempty" json:"transaction_id,omitempty,omitzero"`
+}
+
+// ReplaceAllLogTargetLoggersSectionParams defines parameters for ReplaceAllLogTargetLoggersSection.
+type ReplaceAllLogTargetLoggersSectionParams struct {
+	// TransactionId ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+	TransactionId string `form:"transaction_id,omitempty" json:"transaction_id,omitempty,omitzero"`
+
+	// Version Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+	Version int `form:"version,omitempty" json:"version,omitempty,omitzero"`
+
+	// ForceReload If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+	ForceReload bool `form:"force_reload,omitempty" json:"force_reload,omitempty,omitzero"`
+}
+
+// DeleteLogTargetLoggersSectionParams defines parameters for DeleteLogTargetLoggersSection.
+type DeleteLogTargetLoggersSectionParams struct {
+	// TransactionId ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+	TransactionId string `form:"transaction_id,omitempty" json:"transaction_id,omitempty,omitzero"`
+
+	// Version Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+	Version int `form:"version,omitempty" json:"version,omitempty,omitzero"`
+
+	// ForceReload If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+	ForceReload bool `form:"force_reload,omitempty" json:"force_reload,omitempty,omitzero"`
+}
+
+// GetLogTargetLoggersSectionParams defines parameters for GetLogTargetLoggersSection.
+type GetLogTargetLoggersSectionParams struct {
+	// TransactionId ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+	TransactionId string `form:"transaction_id,omitempty" json:"transaction_id,omitempty,omitzero"`
+}
+
+// CreateLogTargetLoggersSectionParams defines parameters for CreateLogTargetLoggersSection.
+type CreateLogTargetLoggersSectionParams struct {
+	// TransactionId ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+	TransactionId string `form:"transaction_id,omitempty" json:"transaction_id,omitempty,omitzero"`
+
+	// Version Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+	Version int `form:"version,omitempty" json:"version,omitempty,omitzero"`
+
+	// ForceReload If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+	ForceReload bool `form:"force_reload,omitempty" json:"force_reload,omitempty,omitzero"`
+}
+
+// ReplaceLogTargetLoggersSectionParams defines parameters for ReplaceLogTargetLoggersSection.
+type ReplaceLogTargetLoggersSectionParams struct {
+	// TransactionId ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+	TransactionId string `form:"transaction_id,omitempty" json:"transaction_id,omitempty,omitzero"`
+
+	// Version Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+	Version int `form:"version,omitempty" json:"version,omitempty,omitzero"`
+
+	// ForceReload If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+	ForceReload bool `form:"force_reload,omitempty" json:"force_reload,omitempty,omitzero"`
+}
+
 // GetAllLogTargetPeerParams defines parameters for GetAllLogTargetPeer.
 type GetAllLogTargetPeerParams struct {
 	// TransactionId ID of the transaction where we want to add the operation. Cannot be used when version is specified.
@@ -362,6 +422,15 @@ type CreateLogTargetLogForwardJSONRequestBody = LogTarget
 // ReplaceLogTargetLogForwardJSONRequestBody defines body for ReplaceLogTargetLogForward for application/json ContentType.
 type ReplaceLogTargetLogForwardJSONRequestBody = LogTarget
 
+// ReplaceAllLogTargetLoggersSectionJSONRequestBody defines body for ReplaceAllLogTargetLoggersSection for application/json ContentType.
+type ReplaceAllLogTargetLoggersSectionJSONRequestBody = LogTargets
+
+// CreateLogTargetLoggersSectionJSONRequestBody defines body for CreateLogTargetLoggersSection for application/json ContentType.
+type CreateLogTargetLoggersSectionJSONRequestBody = LogTarget
+
+// ReplaceLogTargetLoggersSectionJSONRequestBody defines body for ReplaceLogTargetLoggersSection for application/json ContentType.
+type ReplaceLogTargetLoggersSectionJSONRequestBody = LogTarget
+
 // ReplaceAllLogTargetPeerJSONRequestBody defines body for ReplaceAllLogTargetPeer for application/json ContentType.
 type ReplaceAllLogTargetPeerJSONRequestBody = LogTargets
 
@@ -445,6 +514,24 @@ type ServerInterface interface {
 	// Replace a Log Target
 	// (PUT /services/haproxy/configuration/log_forwards/{parent_name}/log_targets/{index})
 	ReplaceLogTargetLogForward(w http.ResponseWriter, r *http.Request, parentName string, index int, params ReplaceLogTargetLogForwardParams)
+	// Return an array of all Log Targets
+	// (GET /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets)
+	GetAllLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, params GetAllLogTargetLoggersSectionParams)
+	// Replace a Log Target list
+	// (PUT /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets)
+	ReplaceAllLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, params ReplaceAllLogTargetLoggersSectionParams)
+	// Delete a Log Target
+	// (DELETE /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index})
+	DeleteLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, index int, params DeleteLogTargetLoggersSectionParams)
+	// Return one Log Target
+	// (GET /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index})
+	GetLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, index int, params GetLogTargetLoggersSectionParams)
+	// Add a new Log Target
+	// (POST /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index})
+	CreateLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, index int, params CreateLogTargetLoggersSectionParams)
+	// Replace a Log Target
+	// (PUT /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index})
+	ReplaceLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, index int, params ReplaceLogTargetLoggersSectionParams)
 	// Return an array of all Log Targets
 	// (GET /services/haproxy/configuration/peers/{parent_name}/log_targets)
 	GetAllLogTargetPeer(w http.ResponseWriter, r *http.Request, parentName string, params GetAllLogTargetPeerParams)
@@ -610,6 +697,42 @@ func (_ Unimplemented) CreateLogTargetLogForward(w http.ResponseWriter, r *http.
 // Replace a Log Target
 // (PUT /services/haproxy/configuration/log_forwards/{parent_name}/log_targets/{index})
 func (_ Unimplemented) ReplaceLogTargetLogForward(w http.ResponseWriter, r *http.Request, parentName string, index int, params ReplaceLogTargetLogForwardParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// Return an array of all Log Targets
+// (GET /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets)
+func (_ Unimplemented) GetAllLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, params GetAllLogTargetLoggersSectionParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// Replace a Log Target list
+// (PUT /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets)
+func (_ Unimplemented) ReplaceAllLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, params ReplaceAllLogTargetLoggersSectionParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// Delete a Log Target
+// (DELETE /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index})
+func (_ Unimplemented) DeleteLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, index int, params DeleteLogTargetLoggersSectionParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// Return one Log Target
+// (GET /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index})
+func (_ Unimplemented) GetLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, index int, params GetLogTargetLoggersSectionParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// Add a new Log Target
+// (POST /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index})
+func (_ Unimplemented) CreateLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, index int, params CreateLogTargetLoggersSectionParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// Replace a Log Target
+// (PUT /services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index})
+func (_ Unimplemented) ReplaceLogTargetLoggersSection(w http.ResponseWriter, r *http.Request, parentName string, index int, params ReplaceLogTargetLoggersSectionParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -2226,6 +2349,398 @@ func (siw *ServerInterfaceWrapper) ReplaceLogTargetLogForward(w http.ResponseWri
 	handler.ServeHTTP(w, r)
 }
 
+// GetAllLogTargetLoggersSection operation middleware
+func (siw *ServerInterfaceWrapper) GetAllLogTargetLoggersSection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "parent_name" -------------
+	var parentName string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "parent_name", chi.URLParam(r, "parent_name"), &parentName, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "parent_name", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetAllLogTargetLoggersSectionParams
+
+	// ------------- Optional query parameter "transaction_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "transaction_id", r.URL.Query(), &params.TransactionId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "transaction_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "transaction_id", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAllLogTargetLoggersSection(w, r, parentName, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ReplaceAllLogTargetLoggersSection operation middleware
+func (siw *ServerInterfaceWrapper) ReplaceAllLogTargetLoggersSection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "parent_name" -------------
+	var parentName string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "parent_name", chi.URLParam(r, "parent_name"), &parentName, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "parent_name", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ReplaceAllLogTargetLoggersSectionParams
+
+	// ------------- Optional query parameter "transaction_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "transaction_id", r.URL.Query(), &params.TransactionId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "transaction_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "transaction_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "version" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "version", r.URL.Query(), &params.Version, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "version"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "version", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "force_reload" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "force_reload", r.URL.Query(), &params.ForceReload, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "force_reload"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "force_reload", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ReplaceAllLogTargetLoggersSection(w, r, parentName, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteLogTargetLoggersSection operation middleware
+func (siw *ServerInterfaceWrapper) DeleteLogTargetLoggersSection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "parent_name" -------------
+	var parentName string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "parent_name", chi.URLParam(r, "parent_name"), &parentName, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "parent_name", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "index" -------------
+	var index int
+
+	err = runtime.BindStyledParameterWithOptions("simple", "index", chi.URLParam(r, "index"), &index, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "index", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteLogTargetLoggersSectionParams
+
+	// ------------- Optional query parameter "transaction_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "transaction_id", r.URL.Query(), &params.TransactionId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "transaction_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "transaction_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "version" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "version", r.URL.Query(), &params.Version, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "version"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "version", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "force_reload" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "force_reload", r.URL.Query(), &params.ForceReload, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "force_reload"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "force_reload", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteLogTargetLoggersSection(w, r, parentName, index, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetLogTargetLoggersSection operation middleware
+func (siw *ServerInterfaceWrapper) GetLogTargetLoggersSection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "parent_name" -------------
+	var parentName string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "parent_name", chi.URLParam(r, "parent_name"), &parentName, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "parent_name", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "index" -------------
+	var index int
+
+	err = runtime.BindStyledParameterWithOptions("simple", "index", chi.URLParam(r, "index"), &index, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "index", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetLogTargetLoggersSectionParams
+
+	// ------------- Optional query parameter "transaction_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "transaction_id", r.URL.Query(), &params.TransactionId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "transaction_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "transaction_id", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetLogTargetLoggersSection(w, r, parentName, index, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateLogTargetLoggersSection operation middleware
+func (siw *ServerInterfaceWrapper) CreateLogTargetLoggersSection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "parent_name" -------------
+	var parentName string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "parent_name", chi.URLParam(r, "parent_name"), &parentName, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "parent_name", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "index" -------------
+	var index int
+
+	err = runtime.BindStyledParameterWithOptions("simple", "index", chi.URLParam(r, "index"), &index, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "index", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateLogTargetLoggersSectionParams
+
+	// ------------- Optional query parameter "transaction_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "transaction_id", r.URL.Query(), &params.TransactionId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "transaction_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "transaction_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "version" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "version", r.URL.Query(), &params.Version, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "version"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "version", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "force_reload" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "force_reload", r.URL.Query(), &params.ForceReload, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "force_reload"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "force_reload", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateLogTargetLoggersSection(w, r, parentName, index, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ReplaceLogTargetLoggersSection operation middleware
+func (siw *ServerInterfaceWrapper) ReplaceLogTargetLoggersSection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "parent_name" -------------
+	var parentName string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "parent_name", chi.URLParam(r, "parent_name"), &parentName, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "parent_name", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "index" -------------
+	var index int
+
+	err = runtime.BindStyledParameterWithOptions("simple", "index", chi.URLParam(r, "index"), &index, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "index", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ReplaceLogTargetLoggersSectionParams
+
+	// ------------- Optional query parameter "transaction_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "transaction_id", r.URL.Query(), &params.TransactionId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "transaction_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "transaction_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "version" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "version", r.URL.Query(), &params.Version, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "version"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "version", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "force_reload" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "force_reload", r.URL.Query(), &params.ForceReload, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "force_reload"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "force_reload", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ReplaceLogTargetLoggersSection(w, r, parentName, index, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetAllLogTargetPeer operation middleware
 func (siw *ServerInterfaceWrapper) GetAllLogTargetPeer(w http.ResponseWriter, r *http.Request) {
 
@@ -2804,6 +3319,24 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 		r.Put(options.BaseURL+"/services/haproxy/configuration/log_forwards/{parent_name}/log_targets/{index}", wrapper.ReplaceLogTargetLogForward)
 	})
 	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets", wrapper.GetAllLogTargetLoggersSection)
+	})
+	r.Group(func(r chi.Router) {
+		r.Put(options.BaseURL+"/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets", wrapper.ReplaceAllLogTargetLoggersSection)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}", wrapper.DeleteLogTargetLoggersSection)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}", wrapper.GetLogTargetLoggersSection)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}", wrapper.CreateLogTargetLoggersSection)
+	})
+	r.Group(func(r chi.Router) {
+		r.Put(options.BaseURL+"/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}", wrapper.ReplaceLogTargetLoggersSection)
+	})
+	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/services/haproxy/configuration/peers/{parent_name}/log_targets", wrapper.GetAllLogTargetPeer)
 	})
 	r.Group(func(r chi.Router) {
@@ -2830,39 +3363,41 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"7H0pmzOb8gHv3b/ny6/L/w0A",
+	"7JxRb9s4Ese/CsHt050de9NggfM9pc12L0BxCLqLe9l0A0Yay9yVSS1JJzUCf/cDKcmWHNlS2kR2g/9L",
+	"4UgUOaQ48x8Nf+gDj/Q804qUs3zywA3ZTCtL4Q+bUSSnMhJOanUz1zGl9ibS87lWN+uG5fXz1JCIlz9/",
+	"kTbvKtLKkXL+p8iytOhm9KfVKnQezWgu/K83hqZ8wn8YbUwZ5Xft6EkmkDHa8NVqNeAx2cjIzD/FJ/y3",
+	"GbGiJ4qZIasXJiImcpMZ5TYP+IxETCZY/16rqUwWJgw8/B8ZK3O76z3XmrGpTIndFW0HlSm6ZUZ8wq0z",
+	"UiXewtXgaav7TsSf6O8FWXdkS/tO+AXNLTvmBbygqVik7ucwj+Nawl9IkREpy2075kX8r3Yf9ELF34d7",
+	"3wvLlHZsGkzudV1X5e0wWqqTGydMQq7SWt/+SZH3mS/DRA+Li/lMTz7q5Le8feX2UM4zbUIXmXAzPuGJ",
+	"dLPF7Umk56OZyIz+snQUzUZRKkm5oRJO3tHo7qdR3iv3Vm1MCZZJR3Pb9pI2z/DVoDRfGCOWLdbbZzf/",
+	"K/ZLtxUvfe85zfUGSzXVj/fVuWLnV5dsqg2bCyUSqRL2n/Mr3yf7qBOWLx9LpSJ7wgfcSZd6Y8s2F8IJ",
+	"dpUKRaGfYeUhPuDlFp1w/750Rkpkkk/425PxyY98EOYTXvrIkrmTEdlyQqOouuFHtyL6i1RsRw+ZMKTc",
+	"jRJzWo229lCxresz/ERuYZRlIk0rxlnmZsIxYYiVI1HMpKp477t8TD9rnVFuyGUcoqQ7T9P13irahekY",
+	"MScXPPv3bTuuguHMG8792+CT/HUOeLjk/1rPjA+4VzJpKOYTZxZU9fFMOEfGP//H739cX5vra3W9GI/f",
+	"RuFf+se/3/zgf53+9LC65p//+YYPHoWFwbZxlxdMT5mbEXNGKCsif53dz8gQu/fxSznmNBNxHBqt1+OE",
+	"vRfKR7ZbYgtLsX9ElZGJSbtZzpNy0n8vyCw3s66MdyPjvcHs86CeFJ6Ox88W/qs7qSGu/7qIIrJ2ukg3",
+	"c+9bH+M8b9g1k/XSjL4+G/HD2MV8Lsxy7TlMKBZCrN8hW07kt5ZI/G7nG6H4vBrwbNHoiVkqIrJMsPuZ",
+	"Toml0jrfa9Ut76WbhT0WbibyjpR3y7VrhVDlajK701GLAeGsB3DWR1YXLpGP7F9iNKPoL683tVBf2tNs",
+	"bHXCVYMHtTszYZl0lun7TXc7ZrTH+aRylJBpfANTZskNWKyZ8HOJiBlKtYjDJW/1vZBuvVUrCpM3G8aU",
+	"iuVTpygsi2ZCJWSZrLfzMuY7CvGPYhZLQ5FLl34b1FZ31zKEOdzkxtXWYh10piK1tN6ct1qnJFQZlMNH",
+	"1zsdL18uHtddbHU4KTjfyiNMHmRin+Gcjk/7MqMuJPm+YCKKKHMUM6HKrVZ+EtPWd8enfCNeXvDJ7viy",
+	"fpY1bI0mjTobj3fN6yv1qVJuOIwGhrfLRD0btq5Z+nzaHumYElLDYvGGtzpeDgs/i4UTYYRvT3hHD1LF",
+	"9GWVv7+UHD1+kxfhuq1bXw+3t8sQKkNfbGr0vKu45n0/VVgrdlz6IZvVVRa3dutqe4yGhEPCIeGdJbwm",
+	"pqdtHy7Hojen4zM+2RNj8sAYtPlsfPbMsrGuQR5CmPLwW4vsO7/G9tZFtKKO6iBVV234hRyEAYWYb0t7",
+	"j7UO88oCSVHlqYeB3YUdbRtiyXkc+yRT0X01lBQbeRMv/Go+IYq8NySQYSLDRIaJIlEnrWirEf3Yk0pV",
+	"06kQw16wOITaUFkbOhv/65n7r4NEhxDn8zh+pKvfUnlqP5l57k+BomuoOFQcKg4VfwYVH/ev4i9/xgMZ",
+	"38j4K/u8fnyA9MJnR8Uce4WlihWwrbRU2RAEBnAp4FKHwKV2u2oDLwV3RRaNLBrAFIApAFNHDUy1J709",
+	"AVO75XWLmOoqrSiFQcQh4kCmgEy9AmRqb50E0oByDKApQFMdoKndcWSLmkIoQZaJLBOlImBTOG8FNnVs",
+	"2FTrWQx0HDoOHYeOA5yCkAOceuEzpKkJe7Pf/2bqQzFoKzlVNgSKAXIK5NQhyKndrtpATsFdkUYjjQY5",
+	"BXIK5NRRk1Mdst6e0Knd+rqFTnXVVhTDoOJQcaBTQKdeATq1t1ACaUA9BugU0KkO6NTuOLKFTiGUIMtE",
+	"lolaEdApnLgCnTo2dKr1MAY6Dh2HjkPHgU5ByIFOvfAhkt9VU23uhemXnvqokw/5sK381KYpkAwQVCCo",
+	"DkFQ7XPXBoYKLouMGhk1KCpQVKCojpyi6pYA9wRS7ZPZLZSqu8SiPAYxh5gDpgJM9Qpgqpa6CeQB5RkA",
+	"VQCqOgFV+2LJFlKFcIJsE9kmSkeAqnAWC6jq+KCqDucz0HJoObQcWg6wCmIOsKoPsCohY28shZDRN1zl",
+	"x/6VojIGtQFWleYgNgBZAbI6EGS1122bQSu4LrJsZNmArQBbAbb6DmCrjklxf8DVXsl9DF09QW5RPoOw",
+	"Q9gBXgG8eh3gVVtNBTKB0g0ALABYTwGw9saUxxAWwgqyT2SfKCsBxMLZLUCs4wSxupzhQNOh6dB0aDqA",
+	"LIg6gKxegKyMyPRKYV0RmVb2yjcCtgHiCsTVIYirZhdt4KzgpkiZkTKDrgJdBbrqaOmqlgy3J6SqWVO3",
+	"QKoueopiF5Qbyg18CvjUK8CndhZDIAmouQCVAirVgko1x48tQAohBFklskrUg4BF4QQVWNQxYVF7D1qg",
+	"39Bv6Df0GwgUBBwI1FcfEPneydyVsrkwKZ/w0d1bvvq8+v8A",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

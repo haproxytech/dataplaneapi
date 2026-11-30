@@ -59,6 +59,7 @@ import (
 	"github.com/haproxytech/dataplaneapi/handlers/configuration/log_profile"
 	"github.com/haproxytech/dataplaneapi/handlers/configuration/log_target"
 	"github.com/haproxytech/dataplaneapi/handlers/configuration/log_targets_global"
+	"github.com/haproxytech/dataplaneapi/handlers/configuration/loggers_section"
 	"github.com/haproxytech/dataplaneapi/handlers/configuration/mailers"
 	"github.com/haproxytech/dataplaneapi/handlers/configuration/peers"
 	"github.com/haproxytech/dataplaneapi/handlers/configuration/quic/quic_initial_rule"
@@ -194,6 +195,7 @@ func NewRouter(opts Options) (http.Handler, error) {
 		func() error { return log_profile.RegisterRouter(r, opts.Client, opts.ReloadAgent) },
 		func() error { return log_target.RegisterRouter(r, opts.Client, opts.ReloadAgent) },
 		func() error { return log_targets_global.RegisterRouter(r, opts.Client, opts.ReloadAgent) },
+		func() error { return loggers_section.RegisterRouter(r, opts.Client, opts.ReloadAgent) },
 		func() error { return mailers.RegisterRouter(r, opts.Client, opts.ReloadAgent) },
 		func() error { return peers.RegisterRouter(r, opts.Client, opts.ReloadAgent) },
 		func() error { return quic_initial_rule.RegisterRouter(r, opts.Client, opts.ReloadAgent) },
