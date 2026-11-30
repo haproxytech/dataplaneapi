@@ -1,0 +1,3 @@
+{
+  "loggers": ["applogs", "audit"]
+}

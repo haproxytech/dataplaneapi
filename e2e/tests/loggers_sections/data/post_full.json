@@ -1,0 +1,9 @@
+{
+  "name": "full",
+  "log_target_list": [
+    {
+      "address": "127.0.0.1:517",
+      "facility": "local3"
+    }
+  ]
+}

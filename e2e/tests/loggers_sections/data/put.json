@@ -1,0 +1,9 @@
+{
+  "name": "applogs",
+  "log_target_list": [
+    {
+      "address": "127.0.0.1:600",
+      "facility": "local5"
+    }
+  ]
+}

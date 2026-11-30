@@ -1,0 +1,15 @@
+[
+  {
+    "address": "127.0.0.1:701",
+    "facility": "local6"
+  },
+  {
+    "address": "127.0.0.1:702",
+    "facility": "local7",
+    "level": "notice"
+  },
+  {
+    "address": "127.0.0.1:703",
+    "facility": "local7"
+  }
+]
