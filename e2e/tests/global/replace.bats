@@ -18,6 +18,7 @@
 load '../../libs/dataplaneapi'
 load '../../libs/get_json_path'
 load '../../libs/haproxy_config_setup'
+load '../../libs/haproxy_version'
 load '../../libs/resource_client'
 load '../../libs/version'
 
@@ -114,4 +115,30 @@ load 'utils/_helpers'
 
 	resource_get "$_RUNTIME_MAP_FILES_BASE_PATH" ""
     assert_equal "$SC" 200
+}
+
+@test "global: Replace a global configuration with QUIC tuning options" {
+	haproxy_version_ge "3.5" || skip "requires HAProxy 3.5+"
+
+	resource_put "$_GLOBAL_BASE_PATH" "data/put_quic.json" ""
+	assert_equal "$SC" 202
+
+	resource_get "$_GLOBAL_BASE_PATH" ""
+	assert_equal "$SC" 200
+	assert_equal "$(get_json_path "$BODY" '.tune_quic_options.fe_max_idle_timeout')" "30000"
+	assert_equal "$(get_json_path "$BODY" '.tune_quic_options.be_stream_max_concurrent')" "100"
+	assert_equal "$(get_json_path "$BODY" '.tune_quic_options.fe_sock_per_conn')" "force-off"
+	# deprecated fields mirror the new ones
+	assert_equal "$(get_json_path "$BODY" '.tune_quic_options.frontend_max_idle_timeout')" "30000"
+	assert_equal "$(get_json_path "$BODY" '.tune_quic_options.socket_owner')" "listener"
+
+	# deprecated fields alone are written as the new keywords
+	resource_put "$_GLOBAL_BASE_PATH" "data/put_quic_deprecated.json" ""
+	assert_equal "$SC" 202
+
+	resource_get "$_GLOBAL_BASE_PATH" ""
+	assert_equal "$SC" 200
+	assert_equal "$(get_json_path "$BODY" '.tune_quic_options.fe_max_idle_timeout')" "20000"
+	assert_equal "$(get_json_path "$BODY" '.tune_quic_options.fe_sock_per_conn')" "default-on"
+	assert_equal "$(get_json_path "$BODY" '.tune_quic_options.be_stream_max_concurrent')" "null"
 }

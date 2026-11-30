@@ -1,0 +1,17 @@
+{
+  "runtime_apis": [
+    {
+      "address": "/var/lib/haproxy/stats",
+      "level": "admin"
+    }
+  ],
+  "daemon": true,
+  "performance_options": {
+    "maxconn": 5000
+  },
+  "pidfile": "/var/run/haproxy.pid",
+  "tune_quic_options": {
+    "frontend_max_idle_timeout": 20000,
+    "socket_owner": "connection"
+  }
+}
