@@ -21487,6 +21487,574 @@ func init() {
         }
       }
     },
+    "/services/haproxy/configuration/loggers_sections": {
+      "get": {
+        "description": "Returns an array of all configured loggers sections.",
+        "tags": [
+          "LoggersSection"
+        ],
+        "summary": "Return an array of loggers sections",
+        "operationId": "getLoggersSections",
+        "parameters": [
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/full_section"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/loggers_sections"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      },
+      "post": {
+        "description": "Adds a new loggers section to the configuration file.",
+        "tags": [
+          "LoggersSection"
+        ],
+        "summary": "Add a loggers section",
+        "operationId": "createLoggersSection",
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/loggers_section"
+            }
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/version"
+          },
+          {
+            "$ref": "#/parameters/force_reload"
+          },
+          {
+            "$ref": "#/parameters/full_section"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Loggers section created",
+            "schema": {
+              "$ref": "#/definitions/loggers_section"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/loggers_section"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/BadRequest"
+          },
+          "409": {
+            "$ref": "#/responses/AlreadyExists"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      }
+    },
+    "/services/haproxy/configuration/loggers_sections/{name}": {
+      "get": {
+        "description": "Returns one loggers section configuration by its name.",
+        "tags": [
+          "LoggersSection"
+        ],
+        "summary": "Return a loggers section",
+        "operationId": "getLoggersSection",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Loggers section name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/full_section"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/loggers_section"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      },
+      "put": {
+        "description": "Replaces a loggers section configuration by its name.",
+        "tags": [
+          "LoggersSection"
+        ],
+        "summary": "Replace a loggers section",
+        "operationId": "replaceLoggersSection",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Loggers section name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/loggers_section"
+            }
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/version"
+          },
+          {
+            "$ref": "#/parameters/force_reload"
+          },
+          {
+            "$ref": "#/parameters/full_section"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Loggers section replaced",
+            "schema": {
+              "$ref": "#/definitions/loggers_section"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/loggers_section"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      },
+      "delete": {
+        "description": "Deletes a loggers section from the configuration by its name.",
+        "tags": [
+          "LoggersSection"
+        ],
+        "summary": "Delete a loggers section",
+        "operationId": "deleteLoggersSection",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Loggers section name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/version"
+          },
+          {
+            "$ref": "#/parameters/force_reload"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "204": {
+            "description": "Loggers section deleted"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      }
+    },
+    "/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets": {
+      "get": {
+        "description": "Returns all Log Targets that are configured in specified parent.",
+        "tags": [
+          "LogTarget"
+        ],
+        "summary": "Return an array of all Log Targets",
+        "operationId": "getAllLogTargetLoggersSection",
+        "parameters": [
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/log_targets"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      },
+      "put": {
+        "description": "Replaces a whole list of Log Targets with the list given in parameter",
+        "tags": [
+          "LogTarget"
+        ],
+        "summary": "Replace a Log Target list",
+        "operationId": "replaceAllLogTargetLoggersSection",
+        "parameters": [
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/log_targets"
+            }
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/version"
+          },
+          {
+            "$ref": "#/parameters/force_reload"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "All Log Target lines replaced",
+            "schema": {
+              "$ref": "#/definitions/log_targets"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/log_targets"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/BadRequest"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      }
+    },
+    "/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}": {
+      "get": {
+        "description": "Returns one Log Target configuration by it's index in the specified parent.",
+        "tags": [
+          "LogTarget"
+        ],
+        "summary": "Return one Log Target",
+        "operationId": "getLogTargetLoggersSection",
+        "parameters": [
+          {
+            "type": "integer",
+            "description": "Log Target Index",
+            "name": "index",
+            "in": "path",
+            "required": true
+          },
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/log_target"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      },
+      "put": {
+        "description": "Replaces a Log Target configuration by it's index in the specified parent.",
+        "tags": [
+          "LogTarget"
+        ],
+        "summary": "Replace a Log Target",
+        "operationId": "replaceLogTargetLoggersSection",
+        "parameters": [
+          {
+            "type": "integer",
+            "description": "Log Target Index",
+            "name": "index",
+            "in": "path",
+            "required": true
+          },
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/log_target"
+            }
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/version"
+          },
+          {
+            "$ref": "#/parameters/force_reload"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Log Target replaced",
+            "schema": {
+              "$ref": "#/definitions/log_target"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/log_target"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      },
+      "post": {
+        "description": "Adds a new Log Target of the specified type in the specified parent.",
+        "tags": [
+          "LogTarget"
+        ],
+        "summary": "Add a new Log Target",
+        "operationId": "createLogTargetLoggersSection",
+        "parameters": [
+          {
+            "type": "integer",
+            "description": "Log Target Index",
+            "name": "index",
+            "in": "path",
+            "required": true
+          },
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/log_target"
+            }
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/version"
+          },
+          {
+            "$ref": "#/parameters/force_reload"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Log Target created",
+            "schema": {
+              "$ref": "#/definitions/log_target"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/log_target"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/BadRequest"
+          },
+          "409": {
+            "$ref": "#/responses/AlreadyExists"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      },
+      "delete": {
+        "description": "Deletes a Log Target configuration by it's index from the specified parent.",
+        "tags": [
+          "LogTarget"
+        ],
+        "summary": "Delete a Log Target",
+        "operationId": "deleteLogTargetLoggersSection",
+        "parameters": [
+          {
+            "type": "integer",
+            "description": "Log Target Index",
+            "name": "index",
+            "in": "path",
+            "required": true
+          },
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/version"
+          },
+          {
+            "$ref": "#/parameters/force_reload"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "204": {
+            "description": "Log Target deleted"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      }
+    },
     "/services/haproxy/configuration/mailer_entries": {
       "get": {
         "description": "Returns an array of all the mailer_entries configured in the specified mailers section.",
@@ -37062,6 +37630,21 @@ func init() {
           },
           "x-display-name": "Log Profile"
         },
+        "loggers": {
+          "description": "Names of the loggers sections to log to instead of the loggers of the proxy.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-_.:]+$"
+          },
+          "x-dependency": {
+            "type": {
+              "value": "do-log"
+            }
+          },
+          "x-display-name": "Loggers",
+          "x-omitempty": true
+        },
         "map_file": {
           "type": "string",
           "pattern": "^[^\\s]+$",
@@ -38383,6 +38966,21 @@ func init() {
           },
           "x-display-name": "Log Profile"
         },
+        "loggers": {
+          "description": "Names of the loggers sections to log to instead of the loggers of the proxy.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-_.:]+$"
+          },
+          "x-dependency": {
+            "type": {
+              "value": "do-log"
+            }
+          },
+          "x-display-name": "Loggers",
+          "x-omitempty": true
+        },
         "lua_action": {
           "type": "string",
           "pattern": "^[^\\s]+$",
@@ -39346,6 +39944,21 @@ func init() {
           },
           "x-display-name": "Log Profile"
         },
+        "loggers": {
+          "description": "Names of the loggers sections to log to instead of the loggers of the proxy.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-_.:]+$"
+          },
+          "x-dependency": {
+            "type": {
+              "value": "do-log"
+            }
+          },
+          "x-display-name": "Loggers",
+          "x-omitempty": true
+        },
         "lua_action": {
           "type": "string",
           "pattern": "^[^\\s]+$",
@@ -40230,6 +40843,10 @@ func init() {
               "required": true,
               "value": false
             },
+            "loggers": {
+              "required": true,
+              "value": false
+            },
             "nolog": {
               "required": true,
               "value": false
@@ -40266,6 +40883,10 @@ func init() {
           ],
           "x-dependency": {
             "global": {
+              "required": true,
+              "value": false
+            },
+            "loggers": {
               "required": true,
               "value": false
             },
@@ -40330,6 +40951,23 @@ func init() {
               "value": false
             }
           }
+        },
+        "loggers": {
+          "description": "Names of the loggers sections to inherit the log targets from.\nIt stands alone, as global and nolog do.\n",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-_.:]+$"
+          },
+          "x-dependency": {
+            "global": {
+              "value": false
+            },
+            "nolog": {
+              "value": false
+            }
+          },
+          "x-omitempty": true
         },
         "metadata": {
           "additionalProperties": {
@@ -40400,6 +41038,54 @@ func init() {
       "title": "Log Target Array",
       "items": {
         "$ref": "#/definitions/log_target"
+      }
+    },
+    "loggers_section": {
+      "description": "Loggers section with all its children resources",
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/definitions/loggers_section_base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "log_target_list": {
+              "x-go-name": "LogTargetList",
+              "$ref": "#/definitions/log_targets"
+            }
+          }
+        }
+      ],
+      "x-go-name": "LoggersSection"
+    },
+    "loggers_section_base": {
+      "description": "A named group of log targets. It is referenced by name from the log\ntargets of other sections and from the do-log action.\n",
+      "type": "object",
+      "title": "Loggers Section",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "metadata": {
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-_.:]+$",
+          "x-nullable": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "loggers_sections": {
+      "description": "HAProxy loggers sections array",
+      "type": "array",
+      "title": "Loggers Sections",
+      "items": {
+        "$ref": "#/definitions/loggers_section"
       }
     },
     "lua_options": {
@@ -42092,6 +42778,21 @@ func init() {
             }
           },
           "x-display-name": "Log Profile"
+        },
+        "loggers": {
+          "description": "Names of the loggers sections to log to instead of the loggers of the proxy.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-_.:]+$"
+          },
+          "x-dependency": {
+            "type": {
+              "value": "do-log"
+            }
+          },
+          "x-display-name": "Loggers",
+          "x-omitempty": true
         },
         "metadata": {
           "additionalProperties": {
@@ -46359,6 +47060,21 @@ func init() {
           },
           "x-display-name": "Log Profile"
         },
+        "loggers": {
+          "description": "Names of the loggers sections to log to instead of the loggers of the proxy.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-_.:]+$"
+          },
+          "x-dependency": {
+            "action": {
+              "value": "do-log"
+            }
+          },
+          "x-display-name": "Loggers",
+          "x-omitempty": true
+        },
         "lua_action": {
           "type": "string",
           "pattern": "^[^\\s]+$",
@@ -46956,6 +47672,21 @@ func init() {
             }
           },
           "x-display-name": "Log Profile"
+        },
+        "loggers": {
+          "description": "Names of the loggers sections to log to instead of the loggers of the proxy.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-_.:]+$"
+          },
+          "x-dependency": {
+            "action": {
+              "value": "do-log"
+            }
+          },
+          "x-display-name": "Loggers",
+          "x-omitempty": true
         },
         "lua_action": {
           "type": "string",
@@ -47810,20 +48541,191 @@ func init() {
     "tune_quic_options": {
       "type": "object",
       "properties": {
-        "frontend_max_idle_timeout": {
+        "be_cc_cubic_min_losses": {
+          "description": "Number of lost packets needed for Cubic to consider a loss event on QUIC backend connections",
+          "type": "integer",
+          "minimum": 1,
+          "x-nullable": true
+        },
+        "be_cc_hystart": {
+          "description": "Enables or disables the HyStart++ algorithm on QUIC backend connections",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "be_cc_max_frame_loss": {
+          "description": "Number of times a single QUIC frame can be marked as lost before a backend connection is closed",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "be_cc_max_win_size": {
+          "description": "Maximum congestion window size of a QUIC backend connection",
+          "type": "integer",
+          "x-nullable": true,
+          "x-size": true
+        },
+        "be_cc_reorder_ratio": {
+          "description": "Ratio applied to the packet reordering threshold on QUIC backend connections",
+          "type": "integer",
+          "maximum": 100,
+          "x-nullable": true
+        },
+        "be_max_idle_timeout": {
+          "description": "QUIC max_idle_timeout transport parameter on the backend side",
           "type": "integer",
           "x-default-unit": "ms",
+          "x-duration": true,
+          "x-nullable": true
+        },
+        "be_sec_glitches_threshold": {
+          "description": "Automatically kill a QUIC backend connection past a number of glitches",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "be_stream_data_ratio": {
+          "description": "Limit of the data bytes in flight per stream, as a percentage of the QUIC backend stream rxbuf",
+          "type": "integer",
+          "maximum": 100,
+          "x-nullable": true
+        },
+        "be_stream_max_concurrent": {
+          "description": "Maximum number of concurrent bidirectional streams per QUIC backend connection",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "be_stream_rxbuf": {
+          "description": "Limit of the data bytes in flight over a QUIC backend connection",
+          "type": "integer",
+          "x-nullable": true,
+          "x-size": true
+        },
+        "be_tx_pacing": {
+          "description": "Enables or disables pacing for QUIC emission on the backend side",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "be_tx_udp_gso": {
+          "description": "Enables or disables UDP GSO for QUIC emission on the backend side",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "fe_cc_cubic_min_losses": {
+          "description": "Number of lost packets needed for Cubic to consider a loss event on QUIC frontend connections",
+          "type": "integer",
+          "minimum": 1,
+          "x-nullable": true
+        },
+        "fe_cc_hystart": {
+          "description": "Enables or disables the HyStart++ algorithm on QUIC frontend connections",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "fe_cc_max_frame_loss": {
+          "description": "Number of times a single QUIC frame can be marked as lost before a frontend connection is closed",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "fe_cc_max_win_size": {
+          "description": "Maximum congestion window size of a QUIC frontend connection",
+          "type": "integer",
+          "x-nullable": true,
+          "x-size": true
+        },
+        "fe_cc_reorder_ratio": {
+          "description": "Ratio applied to the packet reordering threshold on QUIC frontend connections",
+          "type": "integer",
+          "maximum": 100,
+          "x-nullable": true
+        },
+        "fe_max_idle_timeout": {
+          "description": "QUIC max_idle_timeout transport parameter on the frontend side",
+          "type": "integer",
+          "x-default-unit": "ms",
+          "x-duration": true,
+          "x-nullable": true
+        },
+        "fe_sec_glitches_threshold": {
+          "description": "Automatically kill a QUIC frontend connection past a number of glitches",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "fe_sec_retry_threshold": {
+          "description": "Number of half open connections past which QUIC Retry is enabled on all listeners",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "fe_sock_per_conn": {
+          "description": "Whether QUIC frontend connections allocate a dedicated socket or share the listener one",
+          "type": "string",
+          "enum": [
+            "default-on",
+            "force-off"
+          ]
+        },
+        "fe_stream_data_ratio": {
+          "description": "Limit of the data bytes in flight per stream, as a percentage of the QUIC frontend stream rxbuf",
+          "type": "integer",
+          "maximum": 100,
+          "x-nullable": true
+        },
+        "fe_stream_max_concurrent": {
+          "description": "Maximum number of concurrent bidirectional streams per QUIC frontend connection",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "fe_stream_rxbuf": {
+          "description": "Limit of the data bytes in flight over a QUIC frontend connection",
+          "type": "integer",
+          "x-nullable": true,
+          "x-size": true
+        },
+        "fe_tx_pacing": {
+          "description": "Enables or disables pacing for QUIC emission on the frontend side",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "fe_tx_udp_gso": {
+          "description": "Enables or disables UDP GSO for QUIC emission on the frontend side",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "frontend_max_idle_timeout": {
+          "description": "This field is deprecated in favor of fe_max_idle_timeout, which takes precedence when both are set, and will be removed in a future release",
+          "type": "integer",
+          "x-default-unit": "ms",
+          "x-deprecated": true,
           "x-display-name": "QUIC Frontend Max Idle Timeout",
           "x-duration": true,
           "x-nullable": true
         },
         "frontend_max_streams_bidi": {
+          "description": "This field is deprecated in favor of fe_stream_max_concurrent, which takes precedence when both are set, and will be removed in a future release",
           "type": "integer",
+          "x-deprecated": true,
           "x-display-name": "QUIC Max Number of Bidirectional Streams",
           "x-nullable": true
         },
         "frontend_max_tx_memory": {
+          "description": "This field is deprecated in favor of mem_tx_max, which takes precedence when both are set, and will be removed in a future release",
           "type": "integer",
+          "x-deprecated": true,
           "x-display-name": "QUIC Frontend Max Tx Memory",
           "x-nullable": true,
           "x-size": true
@@ -47834,28 +48736,54 @@ func init() {
           "x-display-name": "QUIC Frontend Stream Max Total",
           "x-nullable": true
         },
+        "listen": {
+          "description": "Enables or disables the QUIC listeners, which are still created when disabled but do not receive datagrams",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
         "max_frame_loss": {
+          "description": "This field is deprecated in favor of fe_cc_max_frame_loss, which takes precedence when both are set, and will be removed in a future release",
           "type": "integer",
+          "x-deprecated": true,
           "x-display-name": "QUIC Max Limit for Frame Loss",
           "x-nullable": true
         },
+        "mem_tx_max": {
+          "description": "Maximum amount of memory usable by the QUIC stack for emission",
+          "type": "integer",
+          "x-nullable": true,
+          "x-size": true
+        },
         "reorder_ratio": {
-          "description": "Ratio applied to the packet reordering threshold",
+          "description": "This field is deprecated in favor of fe_cc_reorder_ratio, which takes precedence when both are set, and will be removed in a future release",
           "type": "integer",
           "maximum": 100,
+          "x-deprecated": true,
           "x-nullable": true
         },
         "retry_threshold": {
+          "description": "This field is deprecated in favor of fe_sec_retry_threshold, which takes precedence when both are set, and will be removed in a future release",
           "type": "integer",
+          "x-deprecated": true,
           "x-display-name": "QUIC Retry Threshold",
           "x-nullable": true
         },
+        "sec_stateless_reset_rate": {
+          "description": "Maximum number of QUIC Stateless Reset packets emitted per second across all threads",
+          "type": "integer",
+          "x-nullable": true
+        },
         "socket_owner": {
+          "description": "This field is deprecated in favor of fe_sock_per_conn, which takes precedence when both are set, and will be removed in a future release. The value connection maps to default-on and listener to force-off",
           "type": "string",
           "enum": [
             "listener",
             "connection"
           ],
+          "x-deprecated": true,
           "x-display-name": "QUIC Socket Owner"
         },
         "zero_copy_fwd_send": {
@@ -48371,6 +49299,9 @@ func init() {
     },
     {
       "name": "LogTarget"
+    },
+    {
+      "name": "LoggersSection"
     },
     {
       "name": "MailerEntry"
@@ -83489,6 +84420,936 @@ func init() {
         }
       }
     },
+    "/services/haproxy/configuration/loggers_sections": {
+      "get": {
+        "description": "Returns an array of all configured loggers sections.",
+        "tags": [
+          "LoggersSection"
+        ],
+        "summary": "Return an array of loggers sections",
+        "operationId": "getLoggersSections",
+        "parameters": [
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "Indicates if the action affects the specified child resources as well",
+            "name": "full_section",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/loggers_sections"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "description": "Adds a new loggers section to the configuration file.",
+        "tags": [
+          "LoggersSection"
+        ],
+        "summary": "Add a loggers section",
+        "operationId": "createLoggersSection",
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/loggers_section"
+            }
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "integer",
+            "x-nullable": false,
+            "description": "Version used for checking configuration version. Cannot be used when transaction is specified, transaction has it's own version.",
+            "name": "version",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.",
+            "name": "force_reload",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "Indicates if the action affects the specified child resources as well",
+            "name": "full_section",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Loggers section created",
+            "schema": {
+              "$ref": "#/definitions/loggers_section"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/loggers_section"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "409": {
+            "description": "The specified resource already exists",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/services/haproxy/configuration/loggers_sections/{name}": {
+      "get": {
+        "description": "Returns one loggers section configuration by its name.",
+        "tags": [
+          "LoggersSection"
+        ],
+        "summary": "Return a loggers section",
+        "operationId": "getLoggersSection",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Loggers section name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "Indicates if the action affects the specified child resources as well",
+            "name": "full_section",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/loggers_section"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "404": {
+            "description": "The specified resource was not found",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "description": "Replaces a loggers section configuration by its name.",
+        "tags": [
+          "LoggersSection"
+        ],
+        "summary": "Replace a loggers section",
+        "operationId": "replaceLoggersSection",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Loggers section name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/loggers_section"
+            }
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "integer",
+            "x-nullable": false,
+            "description": "Version used for checking configuration version. Cannot be used when transaction is specified, transaction has it's own version.",
+            "name": "version",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.",
+            "name": "force_reload",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "Indicates if the action affects the specified child resources as well",
+            "name": "full_section",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Loggers section replaced",
+            "schema": {
+              "$ref": "#/definitions/loggers_section"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/loggers_section"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "404": {
+            "description": "The specified resource was not found",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "description": "Deletes a loggers section from the configuration by its name.",
+        "tags": [
+          "LoggersSection"
+        ],
+        "summary": "Delete a loggers section",
+        "operationId": "deleteLoggersSection",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Loggers section name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "integer",
+            "x-nullable": false,
+            "description": "Version used for checking configuration version. Cannot be used when transaction is specified, transaction has it's own version.",
+            "name": "version",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.",
+            "name": "force_reload",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "204": {
+            "description": "Loggers section deleted"
+          },
+          "404": {
+            "description": "The specified resource was not found",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets": {
+      "get": {
+        "description": "Returns all Log Targets that are configured in specified parent.",
+        "tags": [
+          "LogTarget"
+        ],
+        "summary": "Return an array of all Log Targets",
+        "operationId": "getAllLogTargetLoggersSection",
+        "parameters": [
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/log_targets"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "description": "Replaces a whole list of Log Targets with the list given in parameter",
+        "tags": [
+          "LogTarget"
+        ],
+        "summary": "Replace a Log Target list",
+        "operationId": "replaceAllLogTargetLoggersSection",
+        "parameters": [
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/log_targets"
+            }
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "integer",
+            "x-nullable": false,
+            "description": "Version used for checking configuration version. Cannot be used when transaction is specified, transaction has it's own version.",
+            "name": "version",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.",
+            "name": "force_reload",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "All Log Target lines replaced",
+            "schema": {
+              "$ref": "#/definitions/log_targets"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/log_targets"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/services/haproxy/configuration/loggers_sections/{parent_name}/log_targets/{index}": {
+      "get": {
+        "description": "Returns one Log Target configuration by it's index in the specified parent.",
+        "tags": [
+          "LogTarget"
+        ],
+        "summary": "Return one Log Target",
+        "operationId": "getLogTargetLoggersSection",
+        "parameters": [
+          {
+            "type": "integer",
+            "description": "Log Target Index",
+            "name": "index",
+            "in": "path",
+            "required": true
+          },
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/log_target"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "404": {
+            "description": "The specified resource was not found",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "description": "Replaces a Log Target configuration by it's index in the specified parent.",
+        "tags": [
+          "LogTarget"
+        ],
+        "summary": "Replace a Log Target",
+        "operationId": "replaceLogTargetLoggersSection",
+        "parameters": [
+          {
+            "type": "integer",
+            "description": "Log Target Index",
+            "name": "index",
+            "in": "path",
+            "required": true
+          },
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/log_target"
+            }
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "integer",
+            "x-nullable": false,
+            "description": "Version used for checking configuration version. Cannot be used when transaction is specified, transaction has it's own version.",
+            "name": "version",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.",
+            "name": "force_reload",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Log Target replaced",
+            "schema": {
+              "$ref": "#/definitions/log_target"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/log_target"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "404": {
+            "description": "The specified resource was not found",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "description": "Adds a new Log Target of the specified type in the specified parent.",
+        "tags": [
+          "LogTarget"
+        ],
+        "summary": "Add a new Log Target",
+        "operationId": "createLogTargetLoggersSection",
+        "parameters": [
+          {
+            "type": "integer",
+            "description": "Log Target Index",
+            "name": "index",
+            "in": "path",
+            "required": true
+          },
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/log_target"
+            }
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "integer",
+            "x-nullable": false,
+            "description": "Version used for checking configuration version. Cannot be used when transaction is specified, transaction has it's own version.",
+            "name": "version",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.",
+            "name": "force_reload",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Log Target created",
+            "schema": {
+              "$ref": "#/definitions/log_target"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/log_target"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "409": {
+            "description": "The specified resource already exists",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "description": "Deletes a Log Target configuration by it's index from the specified parent.",
+        "tags": [
+          "LogTarget"
+        ],
+        "summary": "Delete a Log Target",
+        "operationId": "deleteLogTargetLoggersSection",
+        "parameters": [
+          {
+            "type": "integer",
+            "description": "Log Target Index",
+            "name": "index",
+            "in": "path",
+            "required": true
+          },
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "integer",
+            "x-nullable": false,
+            "description": "Version used for checking configuration version. Cannot be used when transaction is specified, transaction has it's own version.",
+            "name": "version",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.",
+            "name": "force_reload",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "204": {
+            "description": "Log Target deleted"
+          },
+          "404": {
+            "description": "The specified resource was not found",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      }
+    },
     "/services/haproxy/configuration/mailer_entries": {
       "get": {
         "description": "Returns an array of all the mailer_entries configured in the specified mailers section.",
@@ -105053,6 +106914,21 @@ func init() {
           },
           "x-display-name": "Log Profile"
         },
+        "loggers": {
+          "description": "Names of the loggers sections to log to instead of the loggers of the proxy.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-_.:]+$"
+          },
+          "x-dependency": {
+            "type": {
+              "value": "do-log"
+            }
+          },
+          "x-display-name": "Loggers",
+          "x-omitempty": true
+        },
         "map_file": {
           "type": "string",
           "pattern": "^[^\\s]+$",
@@ -106375,6 +108251,21 @@ func init() {
           },
           "x-display-name": "Log Profile"
         },
+        "loggers": {
+          "description": "Names of the loggers sections to log to instead of the loggers of the proxy.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-_.:]+$"
+          },
+          "x-dependency": {
+            "type": {
+              "value": "do-log"
+            }
+          },
+          "x-display-name": "Loggers",
+          "x-omitempty": true
+        },
         "lua_action": {
           "type": "string",
           "pattern": "^[^\\s]+$",
@@ -107339,6 +109230,21 @@ func init() {
           },
           "x-display-name": "Log Profile"
         },
+        "loggers": {
+          "description": "Names of the loggers sections to log to instead of the loggers of the proxy.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-_.:]+$"
+          },
+          "x-dependency": {
+            "type": {
+              "value": "do-log"
+            }
+          },
+          "x-display-name": "Loggers",
+          "x-omitempty": true
+        },
         "lua_action": {
           "type": "string",
           "pattern": "^[^\\s]+$",
@@ -108225,6 +110131,10 @@ func init() {
               "required": true,
               "value": false
             },
+            "loggers": {
+              "required": true,
+              "value": false
+            },
             "nolog": {
               "required": true,
               "value": false
@@ -108261,6 +110171,10 @@ func init() {
           ],
           "x-dependency": {
             "global": {
+              "required": true,
+              "value": false
+            },
+            "loggers": {
               "required": true,
               "value": false
             },
@@ -108325,6 +110239,23 @@ func init() {
               "value": false
             }
           }
+        },
+        "loggers": {
+          "description": "Names of the loggers sections to inherit the log targets from.\nIt stands alone, as global and nolog do.\n",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-_.:]+$"
+          },
+          "x-dependency": {
+            "global": {
+              "value": false
+            },
+            "nolog": {
+              "value": false
+            }
+          },
+          "x-omitempty": true
         },
         "metadata": {
           "additionalProperties": {
@@ -108395,6 +110326,54 @@ func init() {
       "title": "Log Target Array",
       "items": {
         "$ref": "#/definitions/log_target"
+      }
+    },
+    "loggers_section": {
+      "description": "Loggers section with all its children resources",
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/definitions/loggers_section_base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "log_target_list": {
+              "x-go-name": "LogTargetList",
+              "$ref": "#/definitions/log_targets"
+            }
+          }
+        }
+      ],
+      "x-go-name": "LoggersSection"
+    },
+    "loggers_section_base": {
+      "description": "A named group of log targets. It is referenced by name from the log\ntargets of other sections and from the do-log action.\n",
+      "type": "object",
+      "title": "Loggers Section",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "metadata": {
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-_.:]+$",
+          "x-nullable": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "loggers_sections": {
+      "description": "HAProxy loggers sections array",
+      "type": "array",
+      "title": "Loggers Sections",
+      "items": {
+        "$ref": "#/definitions/loggers_section"
       }
     },
     "lua_options": {
@@ -110062,6 +112041,21 @@ func init() {
             }
           },
           "x-display-name": "Log Profile"
+        },
+        "loggers": {
+          "description": "Names of the loggers sections to log to instead of the loggers of the proxy.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-_.:]+$"
+          },
+          "x-dependency": {
+            "type": {
+              "value": "do-log"
+            }
+          },
+          "x-display-name": "Loggers",
+          "x-omitempty": true
         },
         "metadata": {
           "additionalProperties": {
@@ -114213,6 +116207,21 @@ func init() {
           },
           "x-display-name": "Log Profile"
         },
+        "loggers": {
+          "description": "Names of the loggers sections to log to instead of the loggers of the proxy.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-_.:]+$"
+          },
+          "x-dependency": {
+            "action": {
+              "value": "do-log"
+            }
+          },
+          "x-display-name": "Loggers",
+          "x-omitempty": true
+        },
         "lua_action": {
           "type": "string",
           "pattern": "^[^\\s]+$",
@@ -114810,6 +116819,21 @@ func init() {
             }
           },
           "x-display-name": "Log Profile"
+        },
+        "loggers": {
+          "description": "Names of the loggers sections to log to instead of the loggers of the proxy.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-_.:]+$"
+          },
+          "x-dependency": {
+            "action": {
+              "value": "do-log"
+            }
+          },
+          "x-display-name": "Loggers",
+          "x-omitempty": true
         },
         "lua_action": {
           "type": "string",
@@ -115674,21 +117698,198 @@ func init() {
     "tune_quic_options": {
       "type": "object",
       "properties": {
-        "frontend_max_idle_timeout": {
+        "be_cc_cubic_min_losses": {
+          "description": "Number of lost packets needed for Cubic to consider a loss event on QUIC backend connections",
+          "type": "integer",
+          "minimum": 1,
+          "x-nullable": true
+        },
+        "be_cc_hystart": {
+          "description": "Enables or disables the HyStart++ algorithm on QUIC backend connections",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "be_cc_max_frame_loss": {
+          "description": "Number of times a single QUIC frame can be marked as lost before a backend connection is closed",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "be_cc_max_win_size": {
+          "description": "Maximum congestion window size of a QUIC backend connection",
+          "type": "integer",
+          "x-nullable": true,
+          "x-size": true
+        },
+        "be_cc_reorder_ratio": {
+          "description": "Ratio applied to the packet reordering threshold on QUIC backend connections",
+          "type": "integer",
+          "maximum": 100,
+          "minimum": 0,
+          "x-nullable": true
+        },
+        "be_max_idle_timeout": {
+          "description": "QUIC max_idle_timeout transport parameter on the backend side",
           "type": "integer",
           "minimum": 0,
           "x-default-unit": "ms",
+          "x-duration": true,
+          "x-nullable": true
+        },
+        "be_sec_glitches_threshold": {
+          "description": "Automatically kill a QUIC backend connection past a number of glitches",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "be_stream_data_ratio": {
+          "description": "Limit of the data bytes in flight per stream, as a percentage of the QUIC backend stream rxbuf",
+          "type": "integer",
+          "maximum": 100,
+          "minimum": 0,
+          "x-nullable": true
+        },
+        "be_stream_max_concurrent": {
+          "description": "Maximum number of concurrent bidirectional streams per QUIC backend connection",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "be_stream_rxbuf": {
+          "description": "Limit of the data bytes in flight over a QUIC backend connection",
+          "type": "integer",
+          "x-nullable": true,
+          "x-size": true
+        },
+        "be_tx_pacing": {
+          "description": "Enables or disables pacing for QUIC emission on the backend side",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "be_tx_udp_gso": {
+          "description": "Enables or disables UDP GSO for QUIC emission on the backend side",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "fe_cc_cubic_min_losses": {
+          "description": "Number of lost packets needed for Cubic to consider a loss event on QUIC frontend connections",
+          "type": "integer",
+          "minimum": 1,
+          "x-nullable": true
+        },
+        "fe_cc_hystart": {
+          "description": "Enables or disables the HyStart++ algorithm on QUIC frontend connections",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "fe_cc_max_frame_loss": {
+          "description": "Number of times a single QUIC frame can be marked as lost before a frontend connection is closed",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "fe_cc_max_win_size": {
+          "description": "Maximum congestion window size of a QUIC frontend connection",
+          "type": "integer",
+          "x-nullable": true,
+          "x-size": true
+        },
+        "fe_cc_reorder_ratio": {
+          "description": "Ratio applied to the packet reordering threshold on QUIC frontend connections",
+          "type": "integer",
+          "maximum": 100,
+          "minimum": 0,
+          "x-nullable": true
+        },
+        "fe_max_idle_timeout": {
+          "description": "QUIC max_idle_timeout transport parameter on the frontend side",
+          "type": "integer",
+          "minimum": 0,
+          "x-default-unit": "ms",
+          "x-duration": true,
+          "x-nullable": true
+        },
+        "fe_sec_glitches_threshold": {
+          "description": "Automatically kill a QUIC frontend connection past a number of glitches",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "fe_sec_retry_threshold": {
+          "description": "Number of half open connections past which QUIC Retry is enabled on all listeners",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "fe_sock_per_conn": {
+          "description": "Whether QUIC frontend connections allocate a dedicated socket or share the listener one",
+          "type": "string",
+          "enum": [
+            "default-on",
+            "force-off"
+          ]
+        },
+        "fe_stream_data_ratio": {
+          "description": "Limit of the data bytes in flight per stream, as a percentage of the QUIC frontend stream rxbuf",
+          "type": "integer",
+          "maximum": 100,
+          "minimum": 0,
+          "x-nullable": true
+        },
+        "fe_stream_max_concurrent": {
+          "description": "Maximum number of concurrent bidirectional streams per QUIC frontend connection",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "fe_stream_rxbuf": {
+          "description": "Limit of the data bytes in flight over a QUIC frontend connection",
+          "type": "integer",
+          "x-nullable": true,
+          "x-size": true
+        },
+        "fe_tx_pacing": {
+          "description": "Enables or disables pacing for QUIC emission on the frontend side",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "fe_tx_udp_gso": {
+          "description": "Enables or disables UDP GSO for QUIC emission on the frontend side",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "frontend_max_idle_timeout": {
+          "description": "This field is deprecated in favor of fe_max_idle_timeout, which takes precedence when both are set, and will be removed in a future release",
+          "type": "integer",
+          "minimum": 0,
+          "x-default-unit": "ms",
+          "x-deprecated": true,
           "x-display-name": "QUIC Frontend Max Idle Timeout",
           "x-duration": true,
           "x-nullable": true
         },
         "frontend_max_streams_bidi": {
+          "description": "This field is deprecated in favor of fe_stream_max_concurrent, which takes precedence when both are set, and will be removed in a future release",
           "type": "integer",
+          "x-deprecated": true,
           "x-display-name": "QUIC Max Number of Bidirectional Streams",
           "x-nullable": true
         },
         "frontend_max_tx_memory": {
+          "description": "This field is deprecated in favor of mem_tx_max, which takes precedence when both are set, and will be removed in a future release",
           "type": "integer",
+          "x-deprecated": true,
           "x-display-name": "QUIC Frontend Max Tx Memory",
           "x-nullable": true,
           "x-size": true
@@ -115699,29 +117900,55 @@ func init() {
           "x-display-name": "QUIC Frontend Stream Max Total",
           "x-nullable": true
         },
+        "listen": {
+          "description": "Enables or disables the QUIC listeners, which are still created when disabled but do not receive datagrams",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
         "max_frame_loss": {
+          "description": "This field is deprecated in favor of fe_cc_max_frame_loss, which takes precedence when both are set, and will be removed in a future release",
           "type": "integer",
+          "x-deprecated": true,
           "x-display-name": "QUIC Max Limit for Frame Loss",
           "x-nullable": true
         },
+        "mem_tx_max": {
+          "description": "Maximum amount of memory usable by the QUIC stack for emission",
+          "type": "integer",
+          "x-nullable": true,
+          "x-size": true
+        },
         "reorder_ratio": {
-          "description": "Ratio applied to the packet reordering threshold",
+          "description": "This field is deprecated in favor of fe_cc_reorder_ratio, which takes precedence when both are set, and will be removed in a future release",
           "type": "integer",
           "maximum": 100,
           "minimum": 0,
+          "x-deprecated": true,
           "x-nullable": true
         },
         "retry_threshold": {
+          "description": "This field is deprecated in favor of fe_sec_retry_threshold, which takes precedence when both are set, and will be removed in a future release",
           "type": "integer",
+          "x-deprecated": true,
           "x-display-name": "QUIC Retry Threshold",
           "x-nullable": true
         },
+        "sec_stateless_reset_rate": {
+          "description": "Maximum number of QUIC Stateless Reset packets emitted per second across all threads",
+          "type": "integer",
+          "x-nullable": true
+        },
         "socket_owner": {
+          "description": "This field is deprecated in favor of fe_sock_per_conn, which takes precedence when both are set, and will be removed in a future release. The value connection maps to default-on and listener to force-off",
           "type": "string",
           "enum": [
             "listener",
             "connection"
           ],
+          "x-deprecated": true,
           "x-display-name": "QUIC Socket Owner"
         },
         "zero_copy_fwd_send": {
@@ -116239,6 +118466,9 @@ func init() {
     },
     {
       "name": "LogTarget"
+    },
+    {
+      "name": "LoggersSection"
     },
     {
       "name": "MailerEntry"

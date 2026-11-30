@@ -5073,6 +5073,17 @@ components:
             type:
               value: do-log
           x-display-name: Log Profile
+        loggers:
+          description: Names of the loggers sections to log to instead of the loggers of the proxy.
+          items:
+            pattern: ^[A-Za-z0-9-_.:]+$
+            type: string
+          type: array
+          x-dependency:
+            type:
+              value: do-log
+          x-display-name: Loggers
+          x-omitempty: true
         map_file:
           pattern: ^[^\s]+$
           type: string
@@ -6050,6 +6061,17 @@ components:
             type:
               value: do-log
           x-display-name: Log Profile
+        loggers:
+          description: Names of the loggers sections to log to instead of the loggers of the proxy.
+          items:
+            pattern: ^[A-Za-z0-9-_.:]+$
+            type: string
+          type: array
+          x-dependency:
+            type:
+              value: do-log
+          x-display-name: Loggers
+          x-omitempty: true
         lua_action:
           pattern: ^[^\s]+$
           type: string
@@ -6764,6 +6786,17 @@ components:
             type:
               value: do-log
           x-display-name: Log Profile
+        loggers:
+          description: Names of the loggers sections to log to instead of the loggers of the proxy.
+          items:
+            pattern: ^[A-Za-z0-9-_.:]+$
+            type: string
+          type: array
+          x-dependency:
+            type:
+              value: do-log
+          x-display-name: Loggers
+          x-omitempty: true
         lua_action:
           pattern: ^[^\s]+$
           type: string
@@ -7428,6 +7461,9 @@ components:
             global:
               required: true
               value: false
+            loggers:
+              required: true
+              value: false
             nolog:
               required: true
               value: false
@@ -7460,6 +7496,9 @@ components:
           type: string
           x-dependency:
             global:
+              required: true
+              value: false
+            loggers:
               required: true
               value: false
             nolog:
@@ -7506,6 +7545,20 @@ components:
               value: false
             nolog:
               value: false
+        loggers:
+          description: |
+            Names of the loggers sections to inherit the log targets from.
+            It stands alone, as global and nolog do.
+          items:
+            pattern: ^[A-Za-z0-9-_.:]+$
+            type: string
+          type: array
+          x-dependency:
+            global:
+              value: false
+            nolog:
+              value: false
+          x-omitempty: true
         metadata:
           additionalProperties:
             type: object
@@ -7561,6 +7614,38 @@ components:
       x-go-type: models.LogTargets
       x-go-type-import:
         path: github.com/haproxytech/client-native/v6/models
+    loggers_section:
+      allOf:
+        - $ref: '#/components/schemas/loggers_section_base'
+        - properties:
+            log_target_list:
+              $ref: '#/components/schemas/log_targets'
+          type: object
+      description: Loggers section with all its children resources
+      type: object
+      x-go-name: LoggersSection
+    loggers_section_base:
+      additionalProperties: false
+      description: |
+        A named group of log targets. It is referenced by name from the log
+        targets of other sections and from the do-log action.
+      properties:
+        metadata:
+          additionalProperties:
+            type: object
+        name:
+          pattern: ^[A-Za-z0-9-_.:]+$
+          type: string
+      required:
+        - name
+      title: Loggers Section
+      type: object
+    loggers_sections:
+      description: HAProxy loggers sections array
+      items:
+        $ref: '#/components/schemas/loggers_section'
+      title: Loggers Sections
+      type: array
     lua_options:
       properties:
         load_per_thread:
@@ -8840,6 +8925,17 @@ components:
             type:
               value: do-log
           x-display-name: Log Profile
+        loggers:
+          description: Names of the loggers sections to log to instead of the loggers of the proxy.
+          items:
+            pattern: ^[A-Za-z0-9-_.:]+$
+            type: string
+          type: array
+          x-dependency:
+            type:
+              value: do-log
+          x-display-name: Loggers
+          x-omitempty: true
         metadata:
           additionalProperties:
             type: object
@@ -12138,6 +12234,17 @@ components:
             action:
               value: do-log
           x-display-name: Log Profile
+        loggers:
+          description: Names of the loggers sections to log to instead of the loggers of the proxy.
+          items:
+            pattern: ^[A-Za-z0-9-_.:]+$
+            type: string
+          type: array
+          x-dependency:
+            action:
+              value: do-log
+          x-display-name: Loggers
+          x-omitempty: true
         lua_action:
           pattern: ^[^\s]+$
           type: string
@@ -12571,6 +12678,17 @@ components:
             action:
               value: do-log
           x-display-name: Log Profile
+        loggers:
+          description: Names of the loggers sections to log to instead of the loggers of the proxy.
+          items:
+            pattern: ^[A-Za-z0-9-_.:]+$
+            type: string
+          type: array
+          x-dependency:
+            action:
+              value: do-log
+          x-display-name: Loggers
+          x-omitempty: true
         lua_action:
           pattern: ^[^\s]+$
           type: string
@@ -13238,20 +13356,164 @@ components:
       type: object
     tune_quic_options:
       properties:
-        frontend_max_idle_timeout:
+        be_cc_cubic_min_losses:
+          description: Number of lost packets needed for Cubic to consider a loss event on QUIC backend connections
+          minimum: 1
+          nullable: true
+          type: integer
+        be_cc_hystart:
+          description: Enables or disables the HyStart++ algorithm on QUIC backend connections
+          enum:
+            - enabled
+            - disabled
+          type: string
+        be_cc_max_frame_loss:
+          description: Number of times a single QUIC frame can be marked as lost before a backend connection is closed
+          nullable: true
+          type: integer
+        be_cc_max_win_size:
+          description: Maximum congestion window size of a QUIC backend connection
+          nullable: true
+          type: integer
+          x-size: true
+        be_cc_reorder_ratio:
+          description: Ratio applied to the packet reordering threshold on QUIC backend connections
+          maximum: 100
+          minimum: 0
+          nullable: true
+          type: integer
+        be_max_idle_timeout:
+          description: QUIC max_idle_timeout transport parameter on the backend side
           minimum: 0
           nullable: true
           type: integer
           x-default-unit: ms
+          x-duration: true
+        be_sec_glitches_threshold:
+          description: Automatically kill a QUIC backend connection past a number of glitches
+          nullable: true
+          type: integer
+        be_stream_data_ratio:
+          description: Limit of the data bytes in flight per stream, as a percentage of the QUIC backend stream rxbuf
+          maximum: 100
+          minimum: 0
+          nullable: true
+          type: integer
+        be_stream_max_concurrent:
+          description: Maximum number of concurrent bidirectional streams per QUIC backend connection
+          nullable: true
+          type: integer
+        be_stream_rxbuf:
+          description: Limit of the data bytes in flight over a QUIC backend connection
+          nullable: true
+          type: integer
+          x-size: true
+        be_tx_pacing:
+          description: Enables or disables pacing for QUIC emission on the backend side
+          enum:
+            - enabled
+            - disabled
+          type: string
+        be_tx_udp_gso:
+          description: Enables or disables UDP GSO for QUIC emission on the backend side
+          enum:
+            - enabled
+            - disabled
+          type: string
+        fe_cc_cubic_min_losses:
+          description: Number of lost packets needed for Cubic to consider a loss event on QUIC frontend connections
+          minimum: 1
+          nullable: true
+          type: integer
+        fe_cc_hystart:
+          description: Enables or disables the HyStart++ algorithm on QUIC frontend connections
+          enum:
+            - enabled
+            - disabled
+          type: string
+        fe_cc_max_frame_loss:
+          description: Number of times a single QUIC frame can be marked as lost before a frontend connection is closed
+          nullable: true
+          type: integer
+        fe_cc_max_win_size:
+          description: Maximum congestion window size of a QUIC frontend connection
+          nullable: true
+          type: integer
+          x-size: true
+        fe_cc_reorder_ratio:
+          description: Ratio applied to the packet reordering threshold on QUIC frontend connections
+          maximum: 100
+          minimum: 0
+          nullable: true
+          type: integer
+        fe_max_idle_timeout:
+          description: QUIC max_idle_timeout transport parameter on the frontend side
+          minimum: 0
+          nullable: true
+          type: integer
+          x-default-unit: ms
+          x-duration: true
+        fe_sec_glitches_threshold:
+          description: Automatically kill a QUIC frontend connection past a number of glitches
+          nullable: true
+          type: integer
+        fe_sec_retry_threshold:
+          description: Number of half open connections past which QUIC Retry is enabled on all listeners
+          nullable: true
+          type: integer
+        fe_sock_per_conn:
+          description: Whether QUIC frontend connections allocate a dedicated socket or share the listener one
+          enum:
+            - default-on
+            - force-off
+          type: string
+        fe_stream_data_ratio:
+          description: Limit of the data bytes in flight per stream, as a percentage of the QUIC frontend stream rxbuf
+          maximum: 100
+          minimum: 0
+          nullable: true
+          type: integer
+        fe_stream_max_concurrent:
+          description: Maximum number of concurrent bidirectional streams per QUIC frontend connection
+          nullable: true
+          type: integer
+        fe_stream_rxbuf:
+          description: Limit of the data bytes in flight over a QUIC frontend connection
+          nullable: true
+          type: integer
+          x-size: true
+        fe_tx_pacing:
+          description: Enables or disables pacing for QUIC emission on the frontend side
+          enum:
+            - enabled
+            - disabled
+          type: string
+        fe_tx_udp_gso:
+          description: Enables or disables UDP GSO for QUIC emission on the frontend side
+          enum:
+            - enabled
+            - disabled
+          type: string
+        frontend_max_idle_timeout:
+          description: This field is deprecated in favor of fe_max_idle_timeout, which takes precedence when both are set, and will be removed in a future release
+          minimum: 0
+          nullable: true
+          type: integer
+          x-default-unit: ms
+          x-deprecated: true
           x-display-name: QUIC Frontend Max Idle Timeout
           x-duration: true
         frontend_max_streams_bidi:
+          description: This field is deprecated in favor of fe_stream_max_concurrent, which takes precedence when both are set, and will be removed in a future release
           nullable: true
           type: integer
+          x-deprecated: true
           x-display-name: QUIC Max Number of Bidirectional Streams
         frontend_max_tx_memory:
+          description: This field is deprecated in favor of mem_tx_max, which takes precedence when both are set, and will be removed in a future release
           nullable: true
           type: integer
+          x-deprecated: true
           x-display-name: QUIC Frontend Max Tx Memory
           x-size: true
         frontend_stream_max_total:
@@ -13259,25 +13521,47 @@ components:
           nullable: true
           type: integer
           x-display-name: QUIC Frontend Stream Max Total
+        listen:
+          description: Enables or disables the QUIC listeners, which are still created when disabled but do not receive datagrams
+          enum:
+            - enabled
+            - disabled
+          type: string
         max_frame_loss:
+          description: This field is deprecated in favor of fe_cc_max_frame_loss, which takes precedence when both are set, and will be removed in a future release
           nullable: true
           type: integer
+          x-deprecated: true
           x-display-name: QUIC Max Limit for Frame Loss
+        mem_tx_max:
+          description: Maximum amount of memory usable by the QUIC stack for emission
+          nullable: true
+          type: integer
+          x-size: true
         reorder_ratio:
-          description: Ratio applied to the packet reordering threshold
+          description: This field is deprecated in favor of fe_cc_reorder_ratio, which takes precedence when both are set, and will be removed in a future release
           maximum: 100
           minimum: 0
           nullable: true
           type: integer
+          x-deprecated: true
         retry_threshold:
+          description: This field is deprecated in favor of fe_sec_retry_threshold, which takes precedence when both are set, and will be removed in a future release
           nullable: true
           type: integer
+          x-deprecated: true
           x-display-name: QUIC Retry Threshold
+        sec_stateless_reset_rate:
+          description: Maximum number of QUIC Stateless Reset packets emitted per second across all threads
+          nullable: true
+          type: integer
         socket_owner:
+          description: This field is deprecated in favor of fe_sock_per_conn, which takes precedence when both are set, and will be removed in a future release. The value connection maps to default-on and listener to force-off
           enum:
             - listener
             - connection
           type: string
+          x-deprecated: true
           x-display-name: QUIC Socket Owner
         zero_copy_fwd_send:
           description: Enables or disables the zero-copy sends for the QUIC multiplexer
