@@ -22,6 +22,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/runtime/middleware"
 	client_native "github.com/haproxytech/client-native/v6"
 	"github.com/haproxytech/client-native/v6/models"
@@ -44,6 +45,10 @@ type PostRawConfigurationHandlerImpl struct {
 
 // Handle executing the request and returning a response
 func (h *GetRawConfigurationHandlerImpl) Handle(params configuration.GetHAProxyConfigurationParams, principal any) middleware.Responder {
+	return jsonErrorResponder{h.handle(params)}
+}
+
+func (h *GetRawConfigurationHandlerImpl) handle(params configuration.GetHAProxyConfigurationParams) middleware.Responder {
 	t := ""
 	if params.TransactionID != nil {
 		t = *params.TransactionID
@@ -78,6 +83,10 @@ func (h *GetRawConfigurationHandlerImpl) Handle(params configuration.GetHAProxyC
 
 // Handle executing the request and returning a response
 func (h *PostRawConfigurationHandlerImpl) Handle(params configuration.PostHAProxyConfigurationParams, principal any) middleware.Responder {
+	return jsonErrorResponder{h.handle(params)}
+}
+
+func (h *PostRawConfigurationHandlerImpl) handle(params configuration.PostHAProxyConfigurationParams) middleware.Responder {
 	v := int64(0)
 	if params.Version != nil {
 		v = *params.Version
@@ -208,6 +217,34 @@ func (h *PostRawConfigurationHandlerImpl) Handle(params configuration.PostHAProx
 	}
 
 	return configuration.NewPostHAProxyConfigurationAccepted().WithReloadID(rID).WithPayload(data).WithClusterVersion(cVersion).WithConfigurationChecksum(md5Hash)
+}
+
+// jsonErrorResponder labels error responses as JSON. The raw configuration
+// operations produce text/plain, but their error body is the JSON error model.
+type jsonErrorResponder struct {
+	middleware.Responder
+}
+
+func (r jsonErrorResponder) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
+	switch r.Responder.(type) {
+	case *configuration.GetHAProxyConfigurationDefault,
+		*configuration.PostHAProxyConfigurationBadRequest,
+		*configuration.PostHAProxyConfigurationDefault:
+		// The payload is already JSON text: a JSON producer would encode it again.
+		producer = runtime.TextProducer()
+	}
+	r.Responder.WriteResponse(jsonErrorWriter{rw}, producer)
+}
+
+type jsonErrorWriter struct {
+	http.ResponseWriter
+}
+
+func (w jsonErrorWriter) WriteHeader(code int) {
+	if code >= http.StatusBadRequest {
+		w.Header().Set(runtime.HeaderContentType, runtime.JSONMime)
+	}
+	w.ResponseWriter.WriteHeader(code)
 }
 
 func executeRuntimeActions(actionsStr string, client client_native.HAProxyClient) error {
