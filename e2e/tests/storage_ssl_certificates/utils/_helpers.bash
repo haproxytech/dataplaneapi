@@ -16,3 +16,9 @@
 #
 
 _STORAGE_SSL_CERTS_BASE_PATH="/services/haproxy/storage/ssl_certificates"
+
+# haproxy_reload_count counts the reloads the HAProxy master logged. Lines a
+# finishing reload prints later, such as "Former worker exited", are not reloads.
+function haproxy_reload_count() {
+  docker logs "${DOCKER_CONTAINER_NAME}" 2>&1 | grep -c -e "Reloading HAProxy" -e "Reexecuting Master process"
+}

@@ -97,7 +97,7 @@ setup() {
 
 @test "storage_ssl_certificates: Replace a ssl certificate file contents with skip reload" {
 
-    pre_logs_count=$(docker logs dataplaneapi-e2e 2>&1 | wc -l)
+    pre_reload_count=$(haproxy_reload_count)
 
     run dpa_curl_text_plain PUT "$_STORAGE_SSL_CERTS_BASE_PATH/1.pem?skip_reload=true" "@${BATS_TEST_DIRNAME}/data/2.pem"
     assert_success
@@ -107,9 +107,7 @@ setup() {
 
     sleep 3
     # confirm haproxy wasn't reloaded or restarted
-    post_logs_count=$(docker logs dataplaneapi-e2e 2>&1 | wc -l)
-    new_logs_count=$(( $pre_logs_count - $post_logs_count ))
-    assert [ $new_logs_count = 0 ]
+    assert_equal "$(haproxy_reload_count)" "$pre_reload_count"
 }
 
 @test "storage_ssl_certificates: Delete a ssl certificate file" {
