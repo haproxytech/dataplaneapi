@@ -520,6 +520,10 @@ components:
           x-display-name: All Backups
         balance:
           $ref: '#/components/schemas/balance'
+        be_unpublished:
+          description: 'Starts the backend unpublished: the use_backend and default_backend rules of the other proxies skip it until it is published on the CLI. Unlike a disabled backend it is fully initialized and its health checks run'
+          type: boolean
+          x-display-name: Unpublished
         check_timeout:
           nullable: true
           type: integer
@@ -541,6 +545,8 @@ components:
           x-duration: true
         cookie:
           $ref: '#/components/schemas/cookie'
+        decompression:
+          $ref: '#/components/schemas/decompression'
         default_server:
           $ref: '#/components/schemas/default_server'
         description:
@@ -2125,6 +2131,50 @@ components:
         zero_warning:
           type: boolean
       type: object
+    decompression:
+      description: Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.
+      properties:
+        algos_req:
+          description: Decompression algorithms for requests. Only the first one is used in TCP mode
+          items:
+            enum:
+              - uslz-auto
+              - gzip
+              - deflate
+              - raw-deflate
+            type: string
+          type: array
+          x-display-name: Request Algorithms
+          x-omitempty: true
+        algos_res:
+          description: Decompression algorithms for responses. Only the first one is used in TCP mode
+          items:
+            enum:
+              - uslz-auto
+              - gzip
+              - deflate
+              - raw-deflate
+            type: string
+          type: array
+          x-display-name: Response Algorithms
+          x-omitempty: true
+        mode_req:
+          description: 'How requests are decompressed: never, only when the stream uses a supported algorithm, or always, rejecting what cannot be decompressed'
+          enum:
+            - none
+            - auto
+            - always
+          type: string
+          x-display-name: Request Mode
+        mode_res:
+          description: 'How responses are decompressed: never, only when the stream uses a supported algorithm, or always, rejecting what cannot be decompressed'
+          enum:
+            - none
+            - auto
+            - always
+          type: string
+          x-display-name: Response Mode
+      type: object
     default_bind:
       allOf:
         - $ref: '#/components/schemas/bind_params'
@@ -2307,6 +2357,8 @@ components:
           x-display-name: Continuous Statistics
         cookie:
           $ref: '#/components/schemas/cookie'
+        decompression:
+          $ref: '#/components/schemas/decompression'
         default_backend:
           pattern: ^[A-Za-z0-9-_.:]+$
           type: string
@@ -3417,6 +3469,8 @@ components:
             - compression
             - comp-req
             - comp-res
+            - decomp-req
+            - decomp-res
             - fcgi-app
             - spoe
             - trace
@@ -3996,6 +4050,8 @@ components:
             - enabled
           type: string
           x-display-name: Continuous Statistics
+        decompression:
+          $ref: '#/components/schemas/decompression'
         default_backend:
           pattern: ^[A-Za-z0-9-_.:]+$
           type: string
@@ -4350,6 +4406,20 @@ components:
       additionalProperties: false
       description: HAProxy global configuration
       properties:
+        acceptable_http_request_violations:
+          description: Refines which HTTP request violations are accepted by proxies using option accept-unsafe-violations-in-http-request. Each item is one directive, a comma-delimited list of violation names that replaces the current list, or extends or reduces it when prefixed with + or -
+          items:
+            pattern: ^[^\s]+$
+            type: string
+          type: array
+          x-omitempty: true
+        acceptable_http_response_violations:
+          description: Refines which HTTP response violations are accepted by proxies using option accept-unsafe-violations-in-http-response. Each item is one directive, a comma-delimited list of violation names that replaces the current list, or extends or reduces it when prefixed with + or -
+          items:
+            pattern: ^[^\s]+$
+            type: string
+          type: array
+          x-omitempty: true
         chroot:
           pattern: ^[^\s]+$
           type: string
@@ -4649,6 +4719,14 @@ components:
           type: string
         ocsp_update_options:
           $ref: '#/components/schemas/ocsp_update_options'
+        on_unreliable_rules:
+          description: How the http-request access control rules that are easy to bypass, because their condition matches on the path, the URL or the query string, are reported. HAProxy emits a notice when not set
+          enum:
+            - notice
+            - warn
+            - ignore
+          type: string
+          x-display-name: On Unreliable Rules
         performance_options:
           $ref: '#/components/schemas/performance_options'
         pidfile:
@@ -4795,6 +4873,13 @@ components:
           x-display-name: UID
         ulimit_n:
           type: integer
+        unresolvable_server_fqdn:
+          description: What to do with a server whose name has a component longer than 63 characters, which DNS cannot resolve. With warn the server is put in maintenance, otherwise HAProxy refuses to start
+          enum:
+            - fail
+            - warn
+          type: string
+          x-display-name: Unresolvable Server FQDN
         user:
           pattern: ^[^\s]+$
           type: string
@@ -4806,6 +4891,11 @@ components:
           type: integer
           x-default-unit: ms
           x-duration: true
+        worker_id:
+          description: Replaces the worker process identifier generated at boot and exported as HAPROXY_WORKER_ID
+          pattern: ^[^\s]+$
+          type: string
+          x-display-name: Worker ID
         wurfl_options:
           $ref: '#/components/schemas/wurfl_options'
       title: Global Base
@@ -5093,6 +5183,7 @@ components:
               value:
                 - set-map
                 - del-map
+                - set-vars-from-map
         map_keyfmt:
           pattern: ^[^\s]+$
           type: string
@@ -5204,6 +5295,7 @@ components:
             - strict-mode
             - unset-var
             - do-log
+            - set-vars-from-map
           type: string
         var_expr:
           type: string
@@ -5239,6 +5331,18 @@ components:
                 - set-var
                 - set-var-fmt
                 - unset-var
+                - set-vars-from-map
+        var_type:
+          description: How set-vars-from-map parses the map values, str when not set
+          enum:
+            - str
+            - int
+            - bool
+          type: string
+          x-dependency:
+            type:
+              value: set-vars-from-map
+          x-display-name: Var Type
       required:
         - type
       title: HTTP after Response Rule
@@ -5325,6 +5429,14 @@ components:
           x-dependency:
             type:
               value: connect
+        map_file:
+          pattern: ^[^\s]+$
+          type: string
+          x-dependency:
+            type:
+              required: true
+              value: set-vars-from-map
+          x-display-name: Map File
         match:
           enum:
             - status
@@ -5448,6 +5560,7 @@ components:
             - set-var
             - set-var-fmt
             - unset-var
+            - set-vars-from-map
           type: string
         uri:
           type: string
@@ -5495,6 +5608,18 @@ components:
                 - set-var
                 - set-var-fmt
                 - unset-var
+                - set-vars-from-map
+        var_type:
+          description: How set-vars-from-map parses the map values, str when not set
+          enum:
+            - str
+            - int
+            - bool
+          type: string
+          x-dependency:
+            type:
+              value: set-vars-from-map
+          x-display-name: Var Type
         version:
           type: string
           x-dependency:
@@ -5771,6 +5896,12 @@ components:
           description: Name of the HTTP hardening profile. The reserved name "auto" cannot be declared.
           pattern: ^[A-Za-z0-9-_.:]+$
           type: string
+        reject_advanced_methods:
+          description: Rejects requests whose method is not HEAD, GET, POST, PUT, DELETE, OPTIONS, PATCH, QUERY or extended CONNECT.
+          enum:
+            - "on"
+            - "off"
+          type: string
         reject_content_length_leading_zero:
           description: Rejects a Content-Length value with a leading zero.
           enum:
@@ -5789,8 +5920,20 @@ components:
             - "on"
             - "off"
           type: string
+        reject_duplicate_content_length:
+          description: Rejects a message with more than one Content-Length header, even when the values match.
+          enum:
+            - "on"
+            - "off"
+          type: string
         reject_duplicate_host_header:
           description: Rejects duplicate Host headers.
+          enum:
+            - "on"
+            - "off"
+          type: string
+        reject_forbidden_payload:
+          description: Rejects 1xx and 204 responses announcing a payload.
           enum:
             - "on"
             - "off"
@@ -5807,6 +5950,12 @@ components:
             - "on"
             - "off"
           type: string
+        reject_out_of_range_status:
+          description: Rejects responses with a status code below 100 or above 599.
+          enum:
+            - "on"
+            - "off"
+          type: string
         reject_underscore_in_header_name:
           description: Rejects header names containing an underscore.
           enum:
@@ -5815,6 +5964,18 @@ components:
           type: string
         reject_underscore_in_trailer_name:
           description: Rejects trailer names containing an underscore.
+          enum:
+            - "on"
+            - "off"
+          type: string
+        reject_unexpected_request_payload:
+          description: Rejects a payload on methods that define none for it, and chunked HTTP/1.1 requests.
+          enum:
+            - "on"
+            - "off"
+          type: string
+        reject_unexpected_request_upgrade:
+          description: Rejects Upgrade and extended CONNECT for protocols other than websocket and webtransport.
           enum:
             - "on"
             - "off"
@@ -6093,6 +6254,7 @@ components:
               value:
                 - set-map
                 - del-map
+                - set-vars-from-map
         map_keyfmt:
           pattern: ^[^\s]+$
           type: string
@@ -6175,6 +6337,23 @@ components:
                 - percent-to-uppercase
             type:
               value: normalize-uri
+        ocsp_reason_var:
+          description: Variable, with its scope, that receives the OCSP check error code
+          pattern: ^[^\s]+$
+          type: string
+          x-dependency:
+            type:
+              value: do-ocsp-request
+          x-display-name: OCSP Reason Variable
+        ocsp_status_var:
+          description: Variable, with its scope, that receives the OCSP status of the client certificate
+          pattern: ^[^\s]+$
+          type: string
+          x-dependency:
+            type:
+              required: true
+              value: do-ocsp-request
+          x-display-name: OCSP Status Variable
         path_fmt:
           pattern: ^[^\s]+$
           type: string
@@ -6517,6 +6696,8 @@ components:
             - set-bandwidth-limit
             - set-retries
             - do-log
+            - set-vars-from-map
+            - do-ocsp-request
           type: string
         uri-fmt:
           type: string
@@ -6567,6 +6748,18 @@ components:
                 - set-var
                 - set-var-fmt
                 - unset-var
+                - set-vars-from-map
+        var_type:
+          description: How set-vars-from-map parses the map values, str when not set
+          enum:
+            - str
+            - int
+            - bool
+          type: string
+          x-dependency:
+            type:
+              value: set-vars-from-map
+          x-display-name: Var Type
         wait_at_least:
           nullable: true
           type: integer
@@ -6818,6 +7011,7 @@ components:
               value:
                 - set-map
                 - del-map
+                - set-vars-from-map
         map_keyfmt:
           pattern: ^[^\s]+$
           type: string
@@ -7132,6 +7326,7 @@ components:
             - wait-for-body
             - set-bandwidth-limit
             - do-log
+            - set-vars-from-map
           type: string
         var_expr:
           type: string
@@ -7167,6 +7362,18 @@ components:
                 - set-var
                 - set-var-fmt
                 - unset-var
+                - set-vars-from-map
+        var_type:
+          description: How set-vars-from-map parses the map values, str when not set
+          enum:
+            - str
+            - int
+            - bool
+          type: string
+          x-dependency:
+            type:
+              value: set-vars-from-map
+          x-display-name: Var Type
         wait_at_least:
           nullable: true
           type: integer
@@ -8446,6 +8653,14 @@ components:
             - disabled
           type: string
           x-display-name: OCSP Update Mode
+        timeout:
+          description: Sets the timeout of the request that fetches an OCSP response during an automatic update, from the connection attempt to the full response. HAProxy uses 10s when not set
+          minimum: 0
+          nullable: true
+          type: integer
+          x-default-unit: ms
+          x-display-name: OCSP Update Timeout
+          x-duration: true
       type: object
     originalto:
       properties:
@@ -9912,6 +10127,14 @@ components:
           minimum: 1
           nullable: true
           type: integer
+        healthcheck:
+          description: Name of the healthcheck section used to check this server, in place of the check settings of its proxy
+          pattern: ^[^\s]+$
+          type: string
+          x-display-name: Health Check Section
+          x-dynamic-enum:
+            operation: getHealthChecks
+            property: name
         http_hardening:
           description: |
             Name of the http-hardening profile applied to traffic exchanged with this server,
@@ -11815,6 +12038,7 @@ components:
             - set-var
             - set-var-fmt
             - unset-var
+            - set-vars-from-map
           type: string
         addr:
           pattern: ^[^\s]+$
@@ -11891,6 +12115,14 @@ components:
           x-dependency:
             action:
               value: connect
+        map_file:
+          pattern: ^[^\s]+$
+          type: string
+          x-dependency:
+            action:
+              required: true
+              value: set-vars-from-map
+          x-display-name: Map File
         match:
           enum:
             - string
@@ -12023,6 +12255,18 @@ components:
                 - set-var
                 - set-var-fmt
                 - unset-var
+                - set-vars-from-map
+        var_type:
+          description: How set-vars-from-map parses the map values, str when not set
+          enum:
+            - str
+            - int
+            - bool
+          type: string
+          x-dependency:
+            action:
+              value: set-vars-from-map
+          x-display-name: Var Type
         via_socks4:
           type: boolean
           x-dependency:
@@ -12093,6 +12337,8 @@ components:
             - use-service
             - set-retries
             - do-log
+            - set-vars-from-map
+            - do-ocsp-request
           type: string
           x-dependency:
             type:
@@ -12273,6 +12519,19 @@ components:
                 - connection
                 - content
           x-display-name: Lua action params
+        map_file:
+          pattern: ^[^\s]+$
+          type: string
+          x-dependency:
+            action:
+              required: true
+              value: set-vars-from-map
+            type:
+              value:
+                - session
+                - connection
+                - content
+          x-display-name: Map file
         mark_value:
           pattern: ^(0x[0-9A-Fa-f]+|[0-9]+)$
           type: string
@@ -12299,6 +12558,27 @@ components:
             type:
               value: content
           x-display-name: Nice Value
+        ocsp_reason_var:
+          description: Variable, with its scope, that receives the OCSP check error code
+          pattern: ^[^\s]+$
+          type: string
+          x-dependency:
+            action:
+              value: do-ocsp-request
+            type:
+              value: content
+          x-display-name: OCSP reason variable
+        ocsp_status_var:
+          description: Variable, with its scope, that receives the OCSP status of the client certificate
+          pattern: ^[^\s]+$
+          type: string
+          x-dependency:
+            action:
+              required: true
+              value: do-ocsp-request
+            type:
+              value: content
+          x-display-name: OCSP status variable
         resolve_protocol:
           enum:
             - ipv4
@@ -12541,12 +12821,29 @@ components:
                 - set-var
                 - unset-var
                 - set-var-fmt
+                - set-vars-from-map
             type:
               value:
                 - session
                 - connection
                 - content
           x-display-name: Variable scope
+        var_type:
+          description: How set-vars-from-map parses the map values, str when not set
+          enum:
+            - str
+            - int
+            - bool
+          type: string
+          x-dependency:
+            action:
+              value: set-vars-from-map
+            type:
+              value:
+                - session
+                - connection
+                - content
+          x-display-name: Variable type
       required:
         - type
       title: TCP Request Rule
@@ -12597,6 +12894,7 @@ components:
             - silent-drop
             - unset-var
             - do-log
+            - set-vars-from-map
           type: string
           x-dependency:
             type:
@@ -12713,6 +13011,15 @@ components:
             type:
               value: content
           x-display-name: Lua action params
+        map_file:
+          pattern: ^[^\s]+$
+          type: string
+          x-dependency:
+            action:
+              required: true
+              value: set-vars-from-map
+            type:
+              value: content
         mark_value:
           pattern: ^(0x[0-9A-Fa-f]+|[0-9]+)$
           type: string
@@ -12861,9 +13168,24 @@ components:
           type: string
           x-dependency:
             action:
-              value: unset-var
+              value:
+                - unset-var
+                - set-vars-from-map
             type:
               value: content
+        var_type:
+          description: How set-vars-from-map parses the map values, str when not set
+          enum:
+            - str
+            - int
+            - bool
+          type: string
+          x-dependency:
+            action:
+              value: set-vars-from-map
+            type:
+              value: content
+          x-display-name: Var Type
       required:
         - type
       title: TCP Response Rule
@@ -13100,9 +13422,28 @@ components:
         comp_maxlevel:
           type: integer
           x-display-name: Maximum Compression Level
+        comp_res_ring:
+          description: Enables or disables the allocation of a ring keeping the history between flushes of compressed responses
+          enum:
+            - enabled
+            - disabled
+          type: string
+        debug_file_directories:
+          description: Directories searched for the separate debug files of stripped executables and libraries
+          items:
+            pattern: ^[^\s]+$
+            type: string
+          type: array
+          x-omitempty: true
         defaults_purge:
           type: boolean
           x-display-name: Force deletion of defaults section after parsing to save memory
+        defaults_purge_servers:
+          description: Force deletion of default-server instances after parsing to save memory
+          type: boolean
+        disable_elf_symbols:
+          description: Disables the in-process symbol table used to name functions in backtraces
+          type: boolean
         disable_fast_forward:
           type: boolean
           x-display-name: Disable fast-forwarding
@@ -13131,6 +13472,12 @@ components:
             - disabled
           type: string
           x-display-name: Edge-triggered polling mode
+        fd_tables:
+          description: Shares the file descriptor tables between all threads or keeps one per thread group. The keyword is experimental and needs expose_experimental_directives
+          enum:
+            - shared
+            - per-thread-group
+          type: string
         glitches_kill_cpu_usage:
           maximum: 100
           minimum: 0
@@ -13175,6 +13522,12 @@ components:
           nullable: true
           type: integer
           x-size: true
+        h2_fe_enabled:
+          description: Enables or disables HTTP/2 on all frontends
+          enum:
+            - enabled
+            - disabled
+          type: string
         h2_fe_glitches_threshold:
           description: Automatically kill a frontend connection past a number of glitches
           nullable: true
@@ -13342,6 +13695,10 @@ components:
             - disabled
           type: string
           x-display-name: Low Latency Task Scheduler
+        sched_remote_work_budget:
+          description: Maximum number of deferred work items a thread processes in a row on behalf of other threads or thread groups
+          minimum: 1
+          type: integer
         stick_counters:
           nullable: true
           type: integer
@@ -13614,6 +13971,14 @@ components:
             - disabled
           type: string
           x-display-name: SSL Log TLS Keys
+        keyupdate_rate_limit:
+          description: Number of TLS KeyUpdate messages accepted per second before the connection is killed, 0 disables the limit
+          minimum: 0
+          nullable: true
+          type: integer
+        ktls_unsafe:
+          description: Use kTLS even on OpenSSL versions affected by the stream corruption bug
+          type: boolean
         lifetime:
           minimum: 0
           nullable: true
@@ -13637,6 +14002,10 @@ components:
       type: object
     tune_vars_options:
       properties:
+        from_map_max:
+          description: Maximum number of map entries processed by the set-vars-from-map action in a single rule evaluation
+          nullable: true
+          type: integer
         global_max_size:
           nullable: true
           type: integer

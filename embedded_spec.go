@@ -31543,6 +31543,11 @@ func init() {
         "balance": {
           "$ref": "#/definitions/balance"
         },
+        "be_unpublished": {
+          "description": "Starts the backend unpublished: the use_backend and default_backend rules of the other proxies skip it until it is published on the CLI. Unlike a disabled backend it is fully initialized and its health checks run",
+          "type": "boolean",
+          "x-display-name": "Unpublished"
+        },
         "check_timeout": {
           "type": "integer",
           "x-default-unit": "ms",
@@ -31573,6 +31578,9 @@ func init() {
             }
           },
           "$ref": "#/definitions/cookie"
+        },
+        "decompression": {
+          "$ref": "#/definitions/decompression"
         },
         "default_server": {
           "$ref": "#/definitions/default_server"
@@ -33734,6 +33742,62 @@ func init() {
         }
       }
     },
+    "decompression": {
+      "description": "Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.",
+      "type": "object",
+      "properties": {
+        "algos_req": {
+          "description": "Decompression algorithms for requests. Only the first one is used in TCP mode",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "uslz-auto",
+              "gzip",
+              "deflate",
+              "raw-deflate"
+            ]
+          },
+          "x-display-name": "Request Algorithms",
+          "x-omitempty": true
+        },
+        "algos_res": {
+          "description": "Decompression algorithms for responses. Only the first one is used in TCP mode",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "uslz-auto",
+              "gzip",
+              "deflate",
+              "raw-deflate"
+            ]
+          },
+          "x-display-name": "Response Algorithms",
+          "x-omitempty": true
+        },
+        "mode_req": {
+          "description": "How requests are decompressed: never, only when the stream uses a supported algorithm, or always, rejecting what cannot be decompressed",
+          "type": "string",
+          "enum": [
+            "none",
+            "auto",
+            "always"
+          ],
+          "x-display-name": "Request Mode"
+        },
+        "mode_res": {
+          "description": "How responses are decompressed: never, only when the stream uses a supported algorithm, or always, rejecting what cannot be decompressed",
+          "type": "string",
+          "enum": [
+            "none",
+            "auto",
+            "always"
+          ],
+          "x-display-name": "Response Mode"
+        }
+      }
+    },
     "default_bind": {
       "description": "HAProxy default bind configuration",
       "title": "Default Bind",
@@ -33995,6 +34059,9 @@ func init() {
         },
         "cookie": {
           "$ref": "#/definitions/cookie"
+        },
+        "decompression": {
+          "$ref": "#/definitions/decompression"
         },
         "default_backend": {
           "type": "string",
@@ -35441,6 +35508,8 @@ func init() {
             "compression",
             "comp-req",
             "comp-res",
+            "decomp-req",
+            "decomp-res",
             "fcgi-app",
             "spoe",
             "trace",
@@ -36183,6 +36252,9 @@ func init() {
           ],
           "x-display-name": "Continuous Statistics"
         },
+        "decompression": {
+          "$ref": "#/definitions/decompression"
+        },
         "default_backend": {
           "type": "string",
           "pattern": "^[A-Za-z0-9-_.:]+$",
@@ -36664,6 +36736,24 @@ func init() {
       "type": "object",
       "title": "Global Base",
       "properties": {
+        "acceptable_http_request_violations": {
+          "description": "Refines which HTTP request violations are accepted by proxies using option accept-unsafe-violations-in-http-request. Each item is one directive, a comma-delimited list of violation names that replaces the current list, or extends or reduces it when prefixed with + or -",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\s]+$"
+          },
+          "x-omitempty": true
+        },
+        "acceptable_http_response_violations": {
+          "description": "Refines which HTTP response violations are accepted by proxies using option accept-unsafe-violations-in-http-response. Each item is one directive, a comma-delimited list of violation names that replaces the current list, or extends or reduces it when prefixed with + or -",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\s]+$"
+          },
+          "x-omitempty": true
+        },
         "chroot": {
           "type": "string",
           "pattern": "^[^\\s]+$",
@@ -37053,6 +37143,16 @@ func init() {
         "ocsp_update_options": {
           "$ref": "#/definitions/ocsp_update_options"
         },
+        "on_unreliable_rules": {
+          "description": "How the http-request access control rules that are easy to bypass, because their condition matches on the path, the URL or the query string, are reported. HAProxy emits a notice when not set",
+          "type": "string",
+          "enum": [
+            "notice",
+            "warn",
+            "ignore"
+          ],
+          "x-display-name": "On Unreliable Rules"
+        },
         "performance_options": {
           "$ref": "#/definitions/performance_options"
         },
@@ -37250,6 +37350,15 @@ func init() {
         "ulimit_n": {
           "type": "integer"
         },
+        "unresolvable_server_fqdn": {
+          "description": "What to do with a server whose name has a component longer than 63 characters, which DNS cannot resolve. With warn the server is put in maintenance, otherwise HAProxy refuses to start",
+          "type": "string",
+          "enum": [
+            "fail",
+            "warn"
+          ],
+          "x-display-name": "Unresolvable Server FQDN"
+        },
         "user": {
           "type": "string",
           "pattern": "^[^\\s]+$",
@@ -37262,6 +37371,12 @@ func init() {
           "x-default-unit": "ms",
           "x-duration": true,
           "x-nullable": true
+        },
+        "worker_id": {
+          "description": "Replaces the worker process identifier generated at boot and exported as HAPROXY_WORKER_ID",
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-display-name": "Worker ID"
         },
         "wurfl_options": {
           "$ref": "#/definitions/wurfl_options"
@@ -37653,7 +37768,8 @@ func init() {
               "required": true,
               "value": [
                 "set-map",
-                "del-map"
+                "del-map",
+                "set-vars-from-map"
               ]
             }
           }
@@ -37805,7 +37921,8 @@ func init() {
             "set-var-fmt",
             "strict-mode",
             "unset-var",
-            "do-log"
+            "do-log",
+            "set-vars-from-map"
           ],
           "x-nullable": false
         },
@@ -37852,10 +37969,26 @@ func init() {
               "value": [
                 "set-var",
                 "set-var-fmt",
-                "unset-var"
+                "unset-var",
+                "set-vars-from-map"
               ]
             }
           }
+        },
+        "var_type": {
+          "description": "How set-vars-from-map parses the map values, str when not set",
+          "type": "string",
+          "enum": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "x-dependency": {
+            "type": {
+              "value": "set-vars-from-map"
+            }
+          },
+          "x-display-name": "Var Type"
         }
       },
       "additionalProperties": false,
@@ -37984,6 +38117,17 @@ func init() {
               "value": "connect"
             }
           }
+        },
+        "map_file": {
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "type": {
+              "required": true,
+              "value": "set-vars-from-map"
+            }
+          },
+          "x-display-name": "Map File"
         },
         "match": {
           "type": "string",
@@ -38160,7 +38304,8 @@ func init() {
             "send-state",
             "set-var",
             "set-var-fmt",
-            "unset-var"
+            "unset-var",
+            "set-vars-from-map"
           ],
           "x-nullable": false
         },
@@ -38227,10 +38372,26 @@ func init() {
               "value": [
                 "set-var",
                 "set-var-fmt",
-                "unset-var"
+                "unset-var",
+                "set-vars-from-map"
               ]
             }
           }
+        },
+        "var_type": {
+          "description": "How set-vars-from-map parses the map values, str when not set",
+          "type": "string",
+          "enum": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "x-dependency": {
+            "type": {
+              "value": "set-vars-from-map"
+            }
+          },
+          "x-display-name": "Var Type"
         },
         "version": {
           "type": "string",
@@ -38586,6 +38747,14 @@ func init() {
           "pattern": "^[A-Za-z0-9-_.:]+$",
           "x-nullable": false
         },
+        "reject_advanced_methods": {
+          "description": "Rejects requests whose method is not HEAD, GET, POST, PUT, DELETE, OPTIONS, PATCH, QUERY or extended CONNECT.",
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ]
+        },
         "reject_content_length_leading_zero": {
           "description": "Rejects a Content-Length value with a leading zero.",
           "type": "string",
@@ -38610,8 +38779,24 @@ func init() {
             "off"
           ]
         },
+        "reject_duplicate_content_length": {
+          "description": "Rejects a message with more than one Content-Length header, even when the values match.",
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ]
+        },
         "reject_duplicate_host_header": {
           "description": "Rejects duplicate Host headers.",
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ]
+        },
+        "reject_forbidden_payload": {
+          "description": "Rejects 1xx and 204 responses announcing a payload.",
           "type": "string",
           "enum": [
             "on",
@@ -38634,6 +38819,14 @@ func init() {
             "off"
           ]
         },
+        "reject_out_of_range_status": {
+          "description": "Rejects responses with a status code below 100 or above 599.",
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ]
+        },
         "reject_underscore_in_header_name": {
           "description": "Rejects header names containing an underscore.",
           "type": "string",
@@ -38644,6 +38837,22 @@ func init() {
         },
         "reject_underscore_in_trailer_name": {
           "description": "Rejects trailer names containing an underscore.",
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ]
+        },
+        "reject_unexpected_request_payload": {
+          "description": "Rejects a payload on methods that define none for it, and chunked HTTP/1.1 requests.",
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ]
+        },
+        "reject_unexpected_request_upgrade": {
+          "description": "Rejects Upgrade and extended CONNECT for protocols other than websocket and webtransport.",
           "type": "string",
           "enum": [
             "on",
@@ -39007,7 +39216,8 @@ func init() {
               "required": true,
               "value": [
                 "set-map",
-                "del-map"
+                "del-map",
+                "set-vars-from-map"
               ]
             }
           }
@@ -39128,6 +39338,29 @@ func init() {
               "value": "normalize-uri"
             }
           }
+        },
+        "ocsp_reason_var": {
+          "description": "Variable, with its scope, that receives the OCSP check error code",
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "type": {
+              "value": "do-ocsp-request"
+            }
+          },
+          "x-display-name": "OCSP Reason Variable"
+        },
+        "ocsp_status_var": {
+          "description": "Variable, with its scope, that receives the OCSP status of the client certificate",
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "type": {
+              "required": true,
+              "value": "do-ocsp-request"
+            }
+          },
+          "x-display-name": "OCSP Status Variable"
         },
         "path_fmt": {
           "type": "string",
@@ -39576,7 +39809,9 @@ func init() {
             "wait-for-handshake",
             "set-bandwidth-limit",
             "set-retries",
-            "do-log"
+            "do-log",
+            "set-vars-from-map",
+            "do-ocsp-request"
           ],
           "x-nullable": false
         },
@@ -39645,10 +39880,26 @@ func init() {
               "value": [
                 "set-var",
                 "set-var-fmt",
-                "unset-var"
+                "unset-var",
+                "set-vars-from-map"
               ]
             }
           }
+        },
+        "var_type": {
+          "description": "How set-vars-from-map parses the map values, str when not set",
+          "type": "string",
+          "enum": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "x-dependency": {
+            "type": {
+              "value": "set-vars-from-map"
+            }
+          },
+          "x-display-name": "Var Type"
         },
         "wait_at_least": {
           "type": "integer",
@@ -39985,7 +40236,8 @@ func init() {
               "required": true,
               "value": [
                 "set-map",
-                "del-map"
+                "del-map",
+                "set-vars-from-map"
               ]
             }
           }
@@ -40411,7 +40663,8 @@ func init() {
             "unset-var",
             "wait-for-body",
             "set-bandwidth-limit",
-            "do-log"
+            "do-log",
+            "set-vars-from-map"
           ],
           "x-nullable": false
         },
@@ -40458,10 +40711,26 @@ func init() {
               "value": [
                 "set-var",
                 "set-var-fmt",
-                "unset-var"
+                "unset-var",
+                "set-vars-from-map"
               ]
             }
           }
+        },
+        "var_type": {
+          "description": "How set-vars-from-map parses the map values, str when not set",
+          "type": "string",
+          "enum": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "x-dependency": {
+            "type": {
+              "value": "set-vars-from-map"
+            }
+          },
+          "x-display-name": "Var Type"
         },
         "wait_at_least": {
           "type": "integer",
@@ -42136,6 +42405,14 @@ func init() {
             "disabled"
           ],
           "x-display-name": "OCSP Update Mode"
+        },
+        "timeout": {
+          "description": "Sets the timeout of the request that fetches an OCSP response during an automatic update, from the connection attempt to the full response. HAProxy uses 10s when not set",
+          "type": "integer",
+          "x-default-unit": "ms",
+          "x-display-name": "OCSP Update Timeout",
+          "x-duration": true,
+          "x-nullable": true
         }
       }
     },
@@ -44042,6 +44319,16 @@ func init() {
           "maximum": 65535,
           "minimum": 1,
           "x-nullable": true
+        },
+        "healthcheck": {
+          "description": "Name of the healthcheck section used to check this server, in place of the check settings of its proxy",
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-display-name": "Health Check Section",
+          "x-dynamic-enum": {
+            "operation": "getHealthChecks",
+            "property": "name"
+          }
         },
         "http_hardening": {
           "description": "Name of the http-hardening profile applied to traffic exchanged with this server,\nor \"auto\" to use no explicit profile.\n",
@@ -46475,7 +46762,8 @@ func init() {
             "send-binary-lf",
             "set-var",
             "set-var-fmt",
-            "unset-var"
+            "unset-var",
+            "set-vars-from-map"
           ],
           "x-nullable": false
         },
@@ -46591,6 +46879,17 @@ func init() {
               "value": "connect"
             }
           }
+        },
+        "map_file": {
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "action": {
+              "required": true,
+              "value": "set-vars-from-map"
+            }
+          },
+          "x-display-name": "Map File"
         },
         "match": {
           "type": "string",
@@ -46784,10 +47083,26 @@ func init() {
               "value": [
                 "set-var",
                 "set-var-fmt",
-                "unset-var"
+                "unset-var",
+                "set-vars-from-map"
               ]
             }
           }
+        },
+        "var_type": {
+          "description": "How set-vars-from-map parses the map values, str when not set",
+          "type": "string",
+          "enum": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "x-dependency": {
+            "action": {
+              "value": "set-vars-from-map"
+            }
+          },
+          "x-display-name": "Var Type"
         },
         "via_socks4": {
           "type": "boolean",
@@ -46855,7 +47170,9 @@ func init() {
             "unset-var",
             "use-service",
             "set-retries",
-            "do-log"
+            "do-log",
+            "set-vars-from-map",
+            "do-ocsp-request"
           ],
           "x-dependency": {
             "type": {
@@ -47107,6 +47424,24 @@ func init() {
           },
           "x-display-name": "Lua action params"
         },
+        "map_file": {
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "action": {
+              "required": true,
+              "value": "set-vars-from-map"
+            },
+            "type": {
+              "value": [
+                "session",
+                "connection",
+                "content"
+              ]
+            }
+          },
+          "x-display-name": "Map file"
+        },
         "mark_value": {
           "type": "string",
           "pattern": "^(0x[0-9A-Fa-f]+|[0-9]+)$",
@@ -47144,6 +47479,35 @@ func init() {
           },
           "x-display-name": "Nice Value",
           "x-nullable": false
+        },
+        "ocsp_reason_var": {
+          "description": "Variable, with its scope, that receives the OCSP check error code",
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "action": {
+              "value": "do-ocsp-request"
+            },
+            "type": {
+              "value": "content"
+            }
+          },
+          "x-display-name": "OCSP reason variable"
+        },
+        "ocsp_status_var": {
+          "description": "Variable, with its scope, that receives the OCSP status of the client certificate",
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "action": {
+              "required": true,
+              "value": "do-ocsp-request"
+            },
+            "type": {
+              "value": "content"
+            }
+          },
+          "x-display-name": "OCSP status variable"
         },
         "resolve_protocol": {
           "type": "string",
@@ -47484,7 +47848,8 @@ func init() {
               "value": [
                 "set-var",
                 "unset-var",
-                "set-var-fmt"
+                "set-var-fmt",
+                "set-vars-from-map"
               ]
             },
             "type": {
@@ -47496,6 +47861,28 @@ func init() {
             }
           },
           "x-display-name": "Variable scope"
+        },
+        "var_type": {
+          "description": "How set-vars-from-map parses the map values, str when not set",
+          "type": "string",
+          "enum": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "x-dependency": {
+            "action": {
+              "value": "set-vars-from-map"
+            },
+            "type": {
+              "value": [
+                "session",
+                "connection",
+                "content"
+              ]
+            }
+          },
+          "x-display-name": "Variable type"
         }
       },
       "additionalProperties": false,
@@ -47547,7 +47934,8 @@ func init() {
             "set-var-fmt",
             "silent-drop",
             "unset-var",
-            "do-log"
+            "do-log",
+            "set-vars-from-map"
           ],
           "x-dependency": {
             "type": {
@@ -47713,6 +48101,19 @@ func init() {
             }
           },
           "x-display-name": "Lua action params"
+        },
+        "map_file": {
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "action": {
+              "required": true,
+              "value": "set-vars-from-map"
+            },
+            "type": {
+              "value": "content"
+            }
+          }
         },
         "mark_value": {
           "type": "string",
@@ -47924,12 +48325,33 @@ func init() {
           "pattern": "^[^\\s]+$",
           "x-dependency": {
             "action": {
-              "value": "unset-var"
+              "value": [
+                "unset-var",
+                "set-vars-from-map"
+              ]
             },
             "type": {
               "value": "content"
             }
           }
+        },
+        "var_type": {
+          "description": "How set-vars-from-map parses the map values, str when not set",
+          "type": "string",
+          "enum": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "x-dependency": {
+            "action": {
+              "value": "set-vars-from-map"
+            },
+            "type": {
+              "value": "content"
+            }
+          },
+          "x-display-name": "Var Type"
         }
       },
       "additionalProperties": false,
@@ -48212,9 +48634,34 @@ func init() {
           "type": "integer",
           "x-display-name": "Maximum Compression Level"
         },
+        "comp_res_ring": {
+          "description": "Enables or disables the allocation of a ring keeping the history between flushes of compressed responses",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "debug_file_directories": {
+          "description": "Directories searched for the separate debug files of stripped executables and libraries",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\s]+$"
+          },
+          "x-omitempty": true
+        },
         "defaults_purge": {
           "type": "boolean",
           "x-display-name": "Force deletion of defaults section after parsing to save memory"
+        },
+        "defaults_purge_servers": {
+          "description": "Force deletion of default-server instances after parsing to save memory",
+          "type": "boolean"
+        },
+        "disable_elf_symbols": {
+          "description": "Disables the in-process symbol table used to name functions in backtraces",
+          "type": "boolean"
         },
         "disable_fast_forward": {
           "type": "boolean",
@@ -48252,6 +48699,14 @@ func init() {
             "disabled"
           ],
           "x-display-name": "Edge-triggered polling mode"
+        },
+        "fd_tables": {
+          "description": "Shares the file descriptor tables between all threads or keeps one per thread group. The keyword is experimental and needs expose_experimental_directives",
+          "type": "string",
+          "enum": [
+            "shared",
+            "per-thread-group"
+          ]
         },
         "glitches_kill_cpu_usage": {
           "type": "integer",
@@ -48305,6 +48760,14 @@ func init() {
           "type": "integer",
           "x-nullable": true,
           "x-size": true
+        },
+        "h2_fe_enabled": {
+          "description": "Enables or disables HTTP/2 on all frontends",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
         },
         "h2_fe_glitches_threshold": {
           "description": "Automatically kill a frontend connection past a number of glitches",
@@ -48515,6 +48978,11 @@ func init() {
             "disabled"
           ],
           "x-display-name": "Low Latency Task Scheduler"
+        },
+        "sched_remote_work_budget": {
+          "description": "Maximum number of deferred work items a thread processes in a row on behalf of other threads or thread groups",
+          "type": "integer",
+          "minimum": 1
         },
         "stick_counters": {
           "type": "integer",
@@ -48844,6 +49312,15 @@ func init() {
           ],
           "x-display-name": "SSL Log TLS Keys"
         },
+        "keyupdate_rate_limit": {
+          "description": "Number of TLS KeyUpdate messages accepted per second before the connection is killed, 0 disables the limit",
+          "type": "integer",
+          "x-nullable": true
+        },
+        "ktls_unsafe": {
+          "description": "Use kTLS even on OpenSSL versions affected by the stream corruption bug",
+          "type": "boolean"
+        },
         "lifetime": {
           "type": "integer",
           "x-default-unit": "s",
@@ -48872,6 +49349,11 @@ func init() {
     "tune_vars_options": {
       "type": "object",
       "properties": {
+        "from_map_max": {
+          "description": "Maximum number of map entries processed by the set-vars-from-map action in a single rule evaluation",
+          "type": "integer",
+          "x-nullable": true
+        },
         "global_max_size": {
           "type": "integer",
           "x-display-name": "Variables Global Max Size",
@@ -100997,6 +101479,11 @@ func init() {
         "balance": {
           "$ref": "#/definitions/balance"
         },
+        "be_unpublished": {
+          "description": "Starts the backend unpublished: the use_backend and default_backend rules of the other proxies skip it until it is published on the CLI. Unlike a disabled backend it is fully initialized and its health checks run",
+          "type": "boolean",
+          "x-display-name": "Unpublished"
+        },
         "check_timeout": {
           "type": "integer",
           "x-default-unit": "ms",
@@ -101028,6 +101515,9 @@ func init() {
             }
           },
           "$ref": "#/definitions/cookie"
+        },
+        "decompression": {
+          "$ref": "#/definitions/decompression"
         },
         "default_server": {
           "$ref": "#/definitions/default_server"
@@ -103140,6 +103630,62 @@ func init() {
         }
       }
     },
+    "decompression": {
+      "description": "Decompression of requests and responses. The request settings need the frontend capability and the response settings the backend capability, so a frontend only takes algos_req and mode_req, and a backend only algos_res and mode_res.",
+      "type": "object",
+      "properties": {
+        "algos_req": {
+          "description": "Decompression algorithms for requests. Only the first one is used in TCP mode",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "uslz-auto",
+              "gzip",
+              "deflate",
+              "raw-deflate"
+            ]
+          },
+          "x-display-name": "Request Algorithms",
+          "x-omitempty": true
+        },
+        "algos_res": {
+          "description": "Decompression algorithms for responses. Only the first one is used in TCP mode",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "uslz-auto",
+              "gzip",
+              "deflate",
+              "raw-deflate"
+            ]
+          },
+          "x-display-name": "Response Algorithms",
+          "x-omitempty": true
+        },
+        "mode_req": {
+          "description": "How requests are decompressed: never, only when the stream uses a supported algorithm, or always, rejecting what cannot be decompressed",
+          "type": "string",
+          "enum": [
+            "none",
+            "auto",
+            "always"
+          ],
+          "x-display-name": "Request Mode"
+        },
+        "mode_res": {
+          "description": "How responses are decompressed: never, only when the stream uses a supported algorithm, or always, rejecting what cannot be decompressed",
+          "type": "string",
+          "enum": [
+            "none",
+            "auto",
+            "always"
+          ],
+          "x-display-name": "Response Mode"
+        }
+      }
+    },
     "default_bind": {
       "description": "HAProxy default bind configuration",
       "title": "Default Bind",
@@ -103405,6 +103951,9 @@ func init() {
         },
         "cookie": {
           "$ref": "#/definitions/cookie"
+        },
+        "decompression": {
+          "$ref": "#/definitions/decompression"
         },
         "default_backend": {
           "type": "string",
@@ -104830,6 +105379,8 @@ func init() {
             "compression",
             "comp-req",
             "comp-res",
+            "decomp-req",
+            "decomp-res",
             "fcgi-app",
             "spoe",
             "trace",
@@ -105575,6 +106126,9 @@ func init() {
           ],
           "x-display-name": "Continuous Statistics"
         },
+        "decompression": {
+          "$ref": "#/definitions/decompression"
+        },
         "default_backend": {
           "type": "string",
           "pattern": "^[A-Za-z0-9-_.:]+$",
@@ -106061,6 +106615,24 @@ func init() {
       "type": "object",
       "title": "Global Base",
       "properties": {
+        "acceptable_http_request_violations": {
+          "description": "Refines which HTTP request violations are accepted by proxies using option accept-unsafe-violations-in-http-request. Each item is one directive, a comma-delimited list of violation names that replaces the current list, or extends or reduces it when prefixed with + or -",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\s]+$"
+          },
+          "x-omitempty": true
+        },
+        "acceptable_http_response_violations": {
+          "description": "Refines which HTTP response violations are accepted by proxies using option accept-unsafe-violations-in-http-response. Each item is one directive, a comma-delimited list of violation names that replaces the current list, or extends or reduces it when prefixed with + or -",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\s]+$"
+          },
+          "x-omitempty": true
+        },
         "chroot": {
           "type": "string",
           "pattern": "^[^\\s]+$",
@@ -106402,6 +106974,16 @@ func init() {
         "ocsp_update_options": {
           "$ref": "#/definitions/ocsp_update_options"
         },
+        "on_unreliable_rules": {
+          "description": "How the http-request access control rules that are easy to bypass, because their condition matches on the path, the URL or the query string, are reported. HAProxy emits a notice when not set",
+          "type": "string",
+          "enum": [
+            "notice",
+            "warn",
+            "ignore"
+          ],
+          "x-display-name": "On Unreliable Rules"
+        },
         "performance_options": {
           "$ref": "#/definitions/performance_options"
         },
@@ -106534,6 +107116,15 @@ func init() {
         "ulimit_n": {
           "type": "integer"
         },
+        "unresolvable_server_fqdn": {
+          "description": "What to do with a server whose name has a component longer than 63 characters, which DNS cannot resolve. With warn the server is put in maintenance, otherwise HAProxy refuses to start",
+          "type": "string",
+          "enum": [
+            "fail",
+            "warn"
+          ],
+          "x-display-name": "Unresolvable Server FQDN"
+        },
         "user": {
           "type": "string",
           "pattern": "^[^\\s]+$",
@@ -106546,6 +107137,12 @@ func init() {
           "x-default-unit": "ms",
           "x-duration": true,
           "x-nullable": true
+        },
+        "worker_id": {
+          "description": "Replaces the worker process identifier generated at boot and exported as HAPROXY_WORKER_ID",
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-display-name": "Worker ID"
         },
         "wurfl_options": {
           "$ref": "#/definitions/wurfl_options"
@@ -106937,7 +107534,8 @@ func init() {
               "required": true,
               "value": [
                 "set-map",
-                "del-map"
+                "del-map",
+                "set-vars-from-map"
               ]
             }
           }
@@ -107089,7 +107687,8 @@ func init() {
             "set-var-fmt",
             "strict-mode",
             "unset-var",
-            "do-log"
+            "do-log",
+            "set-vars-from-map"
           ],
           "x-nullable": false
         },
@@ -107136,10 +107735,26 @@ func init() {
               "value": [
                 "set-var",
                 "set-var-fmt",
-                "unset-var"
+                "unset-var",
+                "set-vars-from-map"
               ]
             }
           }
+        },
+        "var_type": {
+          "description": "How set-vars-from-map parses the map values, str when not set",
+          "type": "string",
+          "enum": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "x-dependency": {
+            "type": {
+              "value": "set-vars-from-map"
+            }
+          },
+          "x-display-name": "Var Type"
         }
       },
       "additionalProperties": false,
@@ -107268,6 +107883,17 @@ func init() {
               "value": "connect"
             }
           }
+        },
+        "map_file": {
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "type": {
+              "required": true,
+              "value": "set-vars-from-map"
+            }
+          },
+          "x-display-name": "Map File"
         },
         "match": {
           "type": "string",
@@ -107444,7 +108070,8 @@ func init() {
             "send-state",
             "set-var",
             "set-var-fmt",
-            "unset-var"
+            "unset-var",
+            "set-vars-from-map"
           ],
           "x-nullable": false
         },
@@ -107511,10 +108138,26 @@ func init() {
               "value": [
                 "set-var",
                 "set-var-fmt",
-                "unset-var"
+                "unset-var",
+                "set-vars-from-map"
               ]
             }
           }
+        },
+        "var_type": {
+          "description": "How set-vars-from-map parses the map values, str when not set",
+          "type": "string",
+          "enum": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "x-dependency": {
+            "type": {
+              "value": "set-vars-from-map"
+            }
+          },
+          "x-display-name": "Var Type"
         },
         "version": {
           "type": "string",
@@ -107871,6 +108514,14 @@ func init() {
           "pattern": "^[A-Za-z0-9-_.:]+$",
           "x-nullable": false
         },
+        "reject_advanced_methods": {
+          "description": "Rejects requests whose method is not HEAD, GET, POST, PUT, DELETE, OPTIONS, PATCH, QUERY or extended CONNECT.",
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ]
+        },
         "reject_content_length_leading_zero": {
           "description": "Rejects a Content-Length value with a leading zero.",
           "type": "string",
@@ -107895,8 +108546,24 @@ func init() {
             "off"
           ]
         },
+        "reject_duplicate_content_length": {
+          "description": "Rejects a message with more than one Content-Length header, even when the values match.",
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ]
+        },
         "reject_duplicate_host_header": {
           "description": "Rejects duplicate Host headers.",
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ]
+        },
+        "reject_forbidden_payload": {
+          "description": "Rejects 1xx and 204 responses announcing a payload.",
           "type": "string",
           "enum": [
             "on",
@@ -107919,6 +108586,14 @@ func init() {
             "off"
           ]
         },
+        "reject_out_of_range_status": {
+          "description": "Rejects responses with a status code below 100 or above 599.",
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ]
+        },
         "reject_underscore_in_header_name": {
           "description": "Rejects header names containing an underscore.",
           "type": "string",
@@ -107929,6 +108604,22 @@ func init() {
         },
         "reject_underscore_in_trailer_name": {
           "description": "Rejects trailer names containing an underscore.",
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ]
+        },
+        "reject_unexpected_request_payload": {
+          "description": "Rejects a payload on methods that define none for it, and chunked HTTP/1.1 requests.",
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ]
+        },
+        "reject_unexpected_request_upgrade": {
+          "description": "Rejects Upgrade and extended CONNECT for protocols other than websocket and webtransport.",
           "type": "string",
           "enum": [
             "on",
@@ -108292,7 +108983,8 @@ func init() {
               "required": true,
               "value": [
                 "set-map",
-                "del-map"
+                "del-map",
+                "set-vars-from-map"
               ]
             }
           }
@@ -108413,6 +109105,29 @@ func init() {
               "value": "normalize-uri"
             }
           }
+        },
+        "ocsp_reason_var": {
+          "description": "Variable, with its scope, that receives the OCSP check error code",
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "type": {
+              "value": "do-ocsp-request"
+            }
+          },
+          "x-display-name": "OCSP Reason Variable"
+        },
+        "ocsp_status_var": {
+          "description": "Variable, with its scope, that receives the OCSP status of the client certificate",
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "type": {
+              "required": true,
+              "value": "do-ocsp-request"
+            }
+          },
+          "x-display-name": "OCSP Status Variable"
         },
         "path_fmt": {
           "type": "string",
@@ -108861,7 +109576,9 @@ func init() {
             "wait-for-handshake",
             "set-bandwidth-limit",
             "set-retries",
-            "do-log"
+            "do-log",
+            "set-vars-from-map",
+            "do-ocsp-request"
           ],
           "x-nullable": false
         },
@@ -108930,10 +109647,26 @@ func init() {
               "value": [
                 "set-var",
                 "set-var-fmt",
-                "unset-var"
+                "unset-var",
+                "set-vars-from-map"
               ]
             }
           }
+        },
+        "var_type": {
+          "description": "How set-vars-from-map parses the map values, str when not set",
+          "type": "string",
+          "enum": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "x-dependency": {
+            "type": {
+              "value": "set-vars-from-map"
+            }
+          },
+          "x-display-name": "Var Type"
         },
         "wait_at_least": {
           "type": "integer",
@@ -109271,7 +110004,8 @@ func init() {
               "required": true,
               "value": [
                 "set-map",
-                "del-map"
+                "del-map",
+                "set-vars-from-map"
               ]
             }
           }
@@ -109697,7 +110431,8 @@ func init() {
             "unset-var",
             "wait-for-body",
             "set-bandwidth-limit",
-            "do-log"
+            "do-log",
+            "set-vars-from-map"
           ],
           "x-nullable": false
         },
@@ -109744,10 +110479,26 @@ func init() {
               "value": [
                 "set-var",
                 "set-var-fmt",
-                "unset-var"
+                "unset-var",
+                "set-vars-from-map"
               ]
             }
           }
+        },
+        "var_type": {
+          "description": "How set-vars-from-map parses the map values, str when not set",
+          "type": "string",
+          "enum": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "x-dependency": {
+            "type": {
+              "value": "set-vars-from-map"
+            }
+          },
+          "x-display-name": "Var Type"
         },
         "wait_at_least": {
           "type": "integer",
@@ -111398,6 +112149,15 @@ func init() {
             "disabled"
           ],
           "x-display-name": "OCSP Update Mode"
+        },
+        "timeout": {
+          "description": "Sets the timeout of the request that fetches an OCSP response during an automatic update, from the connection attempt to the full response. HAProxy uses 10s when not set",
+          "type": "integer",
+          "minimum": 0,
+          "x-default-unit": "ms",
+          "x-display-name": "OCSP Update Timeout",
+          "x-duration": true,
+          "x-nullable": true
         }
       }
     },
@@ -113327,6 +114087,16 @@ func init() {
           "maximum": 65535,
           "minimum": 1,
           "x-nullable": true
+        },
+        "healthcheck": {
+          "description": "Name of the healthcheck section used to check this server, in place of the check settings of its proxy",
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-display-name": "Health Check Section",
+          "x-dynamic-enum": {
+            "operation": "getHealthChecks",
+            "property": "name"
+          }
         },
         "http_hardening": {
           "description": "Name of the http-hardening profile applied to traffic exchanged with this server,\nor \"auto\" to use no explicit profile.\n",
@@ -115622,7 +116392,8 @@ func init() {
             "send-binary-lf",
             "set-var",
             "set-var-fmt",
-            "unset-var"
+            "unset-var",
+            "set-vars-from-map"
           ],
           "x-nullable": false
         },
@@ -115738,6 +116509,17 @@ func init() {
               "value": "connect"
             }
           }
+        },
+        "map_file": {
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "action": {
+              "required": true,
+              "value": "set-vars-from-map"
+            }
+          },
+          "x-display-name": "Map File"
         },
         "match": {
           "type": "string",
@@ -115931,10 +116713,26 @@ func init() {
               "value": [
                 "set-var",
                 "set-var-fmt",
-                "unset-var"
+                "unset-var",
+                "set-vars-from-map"
               ]
             }
           }
+        },
+        "var_type": {
+          "description": "How set-vars-from-map parses the map values, str when not set",
+          "type": "string",
+          "enum": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "x-dependency": {
+            "action": {
+              "value": "set-vars-from-map"
+            }
+          },
+          "x-display-name": "Var Type"
         },
         "via_socks4": {
           "type": "boolean",
@@ -116002,7 +116800,9 @@ func init() {
             "unset-var",
             "use-service",
             "set-retries",
-            "do-log"
+            "do-log",
+            "set-vars-from-map",
+            "do-ocsp-request"
           ],
           "x-dependency": {
             "type": {
@@ -116254,6 +117054,24 @@ func init() {
           },
           "x-display-name": "Lua action params"
         },
+        "map_file": {
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "action": {
+              "required": true,
+              "value": "set-vars-from-map"
+            },
+            "type": {
+              "value": [
+                "session",
+                "connection",
+                "content"
+              ]
+            }
+          },
+          "x-display-name": "Map file"
+        },
         "mark_value": {
           "type": "string",
           "pattern": "^(0x[0-9A-Fa-f]+|[0-9]+)$",
@@ -116291,6 +117109,35 @@ func init() {
           },
           "x-display-name": "Nice Value",
           "x-nullable": false
+        },
+        "ocsp_reason_var": {
+          "description": "Variable, with its scope, that receives the OCSP check error code",
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "action": {
+              "value": "do-ocsp-request"
+            },
+            "type": {
+              "value": "content"
+            }
+          },
+          "x-display-name": "OCSP reason variable"
+        },
+        "ocsp_status_var": {
+          "description": "Variable, with its scope, that receives the OCSP status of the client certificate",
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "action": {
+              "required": true,
+              "value": "do-ocsp-request"
+            },
+            "type": {
+              "value": "content"
+            }
+          },
+          "x-display-name": "OCSP status variable"
         },
         "resolve_protocol": {
           "type": "string",
@@ -116631,7 +117478,8 @@ func init() {
               "value": [
                 "set-var",
                 "unset-var",
-                "set-var-fmt"
+                "set-var-fmt",
+                "set-vars-from-map"
               ]
             },
             "type": {
@@ -116643,6 +117491,28 @@ func init() {
             }
           },
           "x-display-name": "Variable scope"
+        },
+        "var_type": {
+          "description": "How set-vars-from-map parses the map values, str when not set",
+          "type": "string",
+          "enum": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "x-dependency": {
+            "action": {
+              "value": "set-vars-from-map"
+            },
+            "type": {
+              "value": [
+                "session",
+                "connection",
+                "content"
+              ]
+            }
+          },
+          "x-display-name": "Variable type"
         }
       },
       "additionalProperties": false,
@@ -116694,7 +117564,8 @@ func init() {
             "set-var-fmt",
             "silent-drop",
             "unset-var",
-            "do-log"
+            "do-log",
+            "set-vars-from-map"
           ],
           "x-dependency": {
             "type": {
@@ -116860,6 +117731,19 @@ func init() {
             }
           },
           "x-display-name": "Lua action params"
+        },
+        "map_file": {
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-dependency": {
+            "action": {
+              "required": true,
+              "value": "set-vars-from-map"
+            },
+            "type": {
+              "value": "content"
+            }
+          }
         },
         "mark_value": {
           "type": "string",
@@ -117071,12 +117955,33 @@ func init() {
           "pattern": "^[^\\s]+$",
           "x-dependency": {
             "action": {
-              "value": "unset-var"
+              "value": [
+                "unset-var",
+                "set-vars-from-map"
+              ]
             },
             "type": {
               "value": "content"
             }
           }
+        },
+        "var_type": {
+          "description": "How set-vars-from-map parses the map values, str when not set",
+          "type": "string",
+          "enum": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "x-dependency": {
+            "action": {
+              "value": "set-vars-from-map"
+            },
+            "type": {
+              "value": "content"
+            }
+          },
+          "x-display-name": "Var Type"
         }
       },
       "additionalProperties": false,
@@ -117363,9 +118268,34 @@ func init() {
           "type": "integer",
           "x-display-name": "Maximum Compression Level"
         },
+        "comp_res_ring": {
+          "description": "Enables or disables the allocation of a ring keeping the history between flushes of compressed responses",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "debug_file_directories": {
+          "description": "Directories searched for the separate debug files of stripped executables and libraries",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\s]+$"
+          },
+          "x-omitempty": true
+        },
         "defaults_purge": {
           "type": "boolean",
           "x-display-name": "Force deletion of defaults section after parsing to save memory"
+        },
+        "defaults_purge_servers": {
+          "description": "Force deletion of default-server instances after parsing to save memory",
+          "type": "boolean"
+        },
+        "disable_elf_symbols": {
+          "description": "Disables the in-process symbol table used to name functions in backtraces",
+          "type": "boolean"
         },
         "disable_fast_forward": {
           "type": "boolean",
@@ -117403,6 +118333,14 @@ func init() {
             "disabled"
           ],
           "x-display-name": "Edge-triggered polling mode"
+        },
+        "fd_tables": {
+          "description": "Shares the file descriptor tables between all threads or keeps one per thread group. The keyword is experimental and needs expose_experimental_directives",
+          "type": "string",
+          "enum": [
+            "shared",
+            "per-thread-group"
+          ]
         },
         "glitches_kill_cpu_usage": {
           "type": "integer",
@@ -117459,6 +118397,14 @@ func init() {
           "type": "integer",
           "x-nullable": true,
           "x-size": true
+        },
+        "h2_fe_enabled": {
+          "description": "Enables or disables HTTP/2 on all frontends",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
         },
         "h2_fe_glitches_threshold": {
           "description": "Automatically kill a frontend connection past a number of glitches",
@@ -117671,6 +118617,11 @@ func init() {
             "disabled"
           ],
           "x-display-name": "Low Latency Task Scheduler"
+        },
+        "sched_remote_work_budget": {
+          "description": "Maximum number of deferred work items a thread processes in a row on behalf of other threads or thread groups",
+          "type": "integer",
+          "minimum": 1
         },
         "stick_counters": {
           "type": "integer",
@@ -118010,6 +118961,16 @@ func init() {
           ],
           "x-display-name": "SSL Log TLS Keys"
         },
+        "keyupdate_rate_limit": {
+          "description": "Number of TLS KeyUpdate messages accepted per second before the connection is killed, 0 disables the limit",
+          "type": "integer",
+          "minimum": 0,
+          "x-nullable": true
+        },
+        "ktls_unsafe": {
+          "description": "Use kTLS even on OpenSSL versions affected by the stream corruption bug",
+          "type": "boolean"
+        },
         "lifetime": {
           "type": "integer",
           "minimum": 0,
@@ -118039,6 +119000,11 @@ func init() {
     "tune_vars_options": {
       "type": "object",
       "properties": {
+        "from_map_max": {
+          "description": "Maximum number of map entries processed by the set-vars-from-map action in a single rule evaluation",
+          "type": "integer",
+          "x-nullable": true
+        },
         "global_max_size": {
           "type": "integer",
           "x-display-name": "Variables Global Max Size",
