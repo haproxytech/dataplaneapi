@@ -181,8 +181,8 @@ github.com/googleapis/gax-go/v2 v2.27.1 h1:inIJN95bs7elpT5vLMPVrH15REtfKuny3Wpdc
 github.com/googleapis/gax-go/v2 v2.27.1/go.mod h1:pOEcLAqFkNzvxW2TbbXzRoOc7BFAoDWj7n0QniBN/9o=
 github.com/haproxytech/client-native/v5 v5.1.28 h1:s9cLjRwliQdj7ILvEhbcoAgnWkFS7/Iw9ZWFrr1RjCM=
 github.com/haproxytech/client-native/v5 v5.1.28/go.mod h1:N5+fpFTThhKX/ufddjJ2QWi+d0NZYz8fKfI6mxeeafc=
-github.com/haproxytech/client-native/v6 v6.2.21 h1:Uzi9wJEilWd7n686Cf/t2RW4pOQiZ9foLuuuXJcgXHU=
-github.com/haproxytech/client-native/v6 v6.2.21/go.mod h1:M5So+SXUh7td6d/AqhtDiO+mjKG7A4qd6JIyC+fns+M=
+github.com/haproxytech/client-native/v6 v6.2.23 h1:mGhgelVqduFDXr0mWGnV+KZv/Y7YQVjB7i00bY7ZEEc=
+github.com/haproxytech/client-native/v6 v6.2.23/go.mod h1:M5So+SXUh7td6d/AqhtDiO+mjKG7A4qd6JIyC+fns+M=
 github.com/haproxytech/go-logger v1.1.0 h1:HgGtYaI1ApkvbQdsm7f9AzQQoxTB7w37criTflh7IQE=
 github.com/haproxytech/go-logger v1.1.0/go.mod h1:OekUd8HCb7ubxMplzHUPBTHNxZmddOWfOjWclZsqIeM=
 github.com/haproxytech/go-method-gen v0.1.4 h1:LZgt5aGlHdOAEEYObYf8W5e/ZVVmvm7ViXkeECNQSA4=
