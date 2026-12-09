@@ -39601,6 +39601,16 @@ func init() {
           "minimum": 1,
           "x-nullable": true
         },
+        "healthcheck": {
+          "description": "Name of the healthcheck section used to check this server, in place of the check settings of its proxy",
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-display-name": "Health Check Section",
+          "x-dynamic-enum": {
+            "operation": "getHealthChecks",
+            "property": "name"
+          }
+        },
         "idle_ping": {
           "type": "integer",
           "x-default-unit": "ms",
@@ -101833,6 +101843,16 @@ func init() {
           "maximum": 65535,
           "minimum": 1,
           "x-nullable": true
+        },
+        "healthcheck": {
+          "description": "Name of the healthcheck section used to check this server, in place of the check settings of its proxy",
+          "type": "string",
+          "pattern": "^[^\\s]+$",
+          "x-display-name": "Health Check Section",
+          "x-dynamic-enum": {
+            "operation": "getHealthChecks",
+            "property": "name"
+          }
         },
         "idle_ping": {
           "type": "integer",
