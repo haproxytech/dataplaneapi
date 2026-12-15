@@ -109,7 +109,7 @@ require (
 	github.com/go-openapi/jsonreference v1.0.4 // indirect
 	github.com/go-openapi/loads v0.26.1 // indirect
 	github.com/go-openapi/spec v1.0.4 // indirect
-	github.com/go-openapi/swag v0.29.3 // indirect
+	github.com/go-openapi/swag v0.30.1 // indirect
 	github.com/go-openapi/swag/conv v0.30.1 // indirect
 	github.com/go-openapi/swag/fileutils v0.30.1 // indirect
 	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
