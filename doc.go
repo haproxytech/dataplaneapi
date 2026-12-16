@@ -24,7 +24,7 @@
 //	  https
 //	Host: localhost
 //	BasePath: /v3
-//	Version: 3.3
+//	Version: 3.5
 //	Contact: HAProxy Support<support@haproxy.com> https://my.haproxy.com/portal/cust/login
 //
 //	Consumes:

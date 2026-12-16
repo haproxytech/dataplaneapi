@@ -88,7 +88,7 @@ type MergeRequest struct {
 
 var baseURL string
 
-var supportedVersions = []string{"2.9", "3.0", "3.2", "3.3"}
+var supportedVersions = []string{"2.9", "3.0", "3.2", "3.3", "3.4", "3.5"}
 
 const LABEL_COLOR = "#8fbc8f"
 
