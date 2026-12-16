@@ -1,0 +1,6 @@
+{
+  "name": "server_02",
+  "address": "10.1.1.2",
+  "port": 8080,
+  "from": "be:test_backend"
+}

@@ -1,0 +1,1 @@
+{"name":"srv_copy","address":"10.0.4.1","port":8080,"from":"srv:be_plain/srv2"}

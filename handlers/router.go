@@ -36,6 +36,7 @@ import (
 	"github.com/haproxytech/dataplaneapi/handlers/configuration/cache"
 	"github.com/haproxytech/dataplaneapi/handlers/configuration/capture"
 	"github.com/haproxytech/dataplaneapi/handlers/configuration/crt_store"
+	"github.com/haproxytech/dataplaneapi/handlers/configuration/default_server"
 	"github.com/haproxytech/dataplaneapi/handlers/configuration/defaults"
 	"github.com/haproxytech/dataplaneapi/handlers/configuration/dgram_bind"
 	"github.com/haproxytech/dataplaneapi/handlers/configuration/fcgi_app"
@@ -172,6 +173,7 @@ func NewRouter(opts Options) (http.Handler, error) {
 		func() error { return cache.RegisterRouter(r, opts.Client, opts.ReloadAgent) },
 		func() error { return capture.RegisterRouter(r, opts.Client, opts.ReloadAgent) },
 		func() error { return crt_store.RegisterRouter(r, opts.Client, opts.ReloadAgent) },
+		func() error { return default_server.RegisterRouter(r, opts.Client, opts.ReloadAgent) },
 		func() error { return defaults.RegisterRouter(r, opts.Client, opts.ReloadAgent) },
 		func() error { return dgram_bind.RegisterRouter(r, opts.Client, opts.ReloadAgent) },
 		func() error { return fcgi_app.RegisterRouter(r, opts.Client, opts.ReloadAgent) },

@@ -1,0 +1,6 @@
+{
+  "name": "server_from",
+  "address": "10.1.1.9",
+  "port": 8080,
+  "from": "srv:test_backend/"
+}

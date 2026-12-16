@@ -18,6 +18,7 @@
 load '../../libs/dataplaneapi'
 load '../../libs/get_json_path'
 load '../../libs/haproxy_config_setup'
+load '../../libs/haproxy_version'
 load '../../libs/haproxy_worker'
 load '../../libs/resource_client'
 load '../../libs/version'
@@ -119,6 +120,41 @@ load 'utils/_helpers'
   assert_equal "$(get_json_path "$BODY" '.check_port')" 8999
   local check_state; check_state=$(get_json_path "$BODY" '.check_state')
   assert_equal "$(( check_state & 6 ))" 6
+  assert_equal "$(haproxy_worker_pid)" "$pid"
+}
+
+@test "runtime_apply: Replace a server using from origin" {
+  haproxy_version_ge "3.5" || skip "requires HAProxy 3.5+"
+
+  local pid; pid=$(haproxy_worker_pid)
+  get_version
+  dpa_request PUT "$_BACKEND_BASE_PATH/be_plain/servers/srv2?version=$VERSION" data/from_server.json
+  assert_equal "$SC" 202
+  assert [ -n "$RELOAD_ID" ]
+
+  wait_reload_succeeded "$RELOAD_ID"
+  wait_new_worker "$pid"
+}
+
+@test "runtime_apply: Replace a server copied with from origin without a reload" {
+  haproxy_version_ge "3.5" || skip "requires HAProxy 3.5+"
+
+  # srv_copy in be_defsrv copies srv2 of be_plain
+  local pid; pid=$(haproxy_worker_pid)
+  get_version
+  dpa_request POST "$_BACKEND_BASE_PATH/be_defsrv/servers?version=$VERSION" data/from_copy.json
+  assert_equal "$SC" 201
+  assert_equal "$RELOAD_ID" ""
+  assert_equal "$(runtime_server_field be_defsrv srv_copy weight)" 20
+
+  # a copy takes the values of its origin when added, it follows it on reload only
+  get_version
+  dpa_request PUT "$_BACKEND_BASE_PATH/be_plain/servers/srv2?version=$VERSION" data/srv2_weight.json
+  assert_equal "$SC" 200
+  assert_equal "$RELOAD_ID" ""
+
+  assert_equal "$(runtime_server_field be_plain srv2 weight)" 25
+  assert_equal "$(runtime_server_field be_defsrv srv_copy weight)" 20
   assert_equal "$(haproxy_worker_pid)" "$pid"
 }
 

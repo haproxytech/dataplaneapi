@@ -17,6 +17,7 @@ package parents
 
 const (
 	ServerChildType                = "server"
+	DefaultServerChildType         = "default_server"
 	HTTPAfterResponseRuleChildType = "http_after_response_rule"
 	HTTPCheckChildType             = "http_check"
 	HTTPErrorRuleChildType         = "http_error_rule"

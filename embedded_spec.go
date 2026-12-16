@@ -1331,6 +1331,260 @@ func init() {
         }
       }
     },
+    "/services/haproxy/configuration/backends/{parent_name}/default_servers": {
+      "get": {
+        "description": "Returns an array of all default servers that are configured in specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Return an array of default servers",
+        "operationId": "getAllDefaultServersBackend",
+        "parameters": [
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/default_servers"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      },
+      "post": {
+        "description": "Adds a new default server in the specified section in the configuration file.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Add a new default server",
+        "operationId": "createDefaultServerBackend",
+        "parameters": [
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/version"
+          },
+          {
+            "$ref": "#/parameters/force_reload"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Default server created",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/BadRequest"
+          },
+          "409": {
+            "$ref": "#/responses/AlreadyExists"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      }
+    },
+    "/services/haproxy/configuration/backends/{parent_name}/default_servers/{name}": {
+      "get": {
+        "description": "Returns one default server configuration by it's name in the specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Return one default server",
+        "operationId": "getDefaultServerBackend",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Default server name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      },
+      "put": {
+        "description": "Replaces a default server configuration by it's name in the specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Replace a default server",
+        "operationId": "replaceDefaultServerBackend",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Default server name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/version"
+          },
+          {
+            "$ref": "#/parameters/force_reload"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Server replaced",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      },
+      "delete": {
+        "description": "Deletes a default server configuration by it's name in the specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Delete a default server",
+        "operationId": "deleteDefaultServerBackend",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Default server name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/version"
+          },
+          {
+            "$ref": "#/parameters/force_reload"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "204": {
+            "description": "Default server deleted"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      }
+    },
     "/services/haproxy/configuration/backends/{parent_name}/filter_configs": {
       "get": {
         "description": "Returns all Filter Configs that are configured in specified parent.",
@@ -7988,6 +8242,260 @@ func init() {
           },
           "204": {
             "description": "ACL line deleted"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      }
+    },
+    "/services/haproxy/configuration/defaults/{parent_name}/default_servers": {
+      "get": {
+        "description": "Returns an array of all default servers that are configured in specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Return an array of default servers",
+        "operationId": "getAllDefaultServersDefaults",
+        "parameters": [
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/default_servers"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      },
+      "post": {
+        "description": "Adds a new default server in the specified section in the configuration file.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Add a new default server",
+        "operationId": "createDefaultServerDefaults",
+        "parameters": [
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/version"
+          },
+          {
+            "$ref": "#/parameters/force_reload"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Default server created",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/BadRequest"
+          },
+          "409": {
+            "$ref": "#/responses/AlreadyExists"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      }
+    },
+    "/services/haproxy/configuration/defaults/{parent_name}/default_servers/{name}": {
+      "get": {
+        "description": "Returns one default server configuration by it's name in the specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Return one default server",
+        "operationId": "getDefaultServerDefaults",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Default server name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      },
+      "put": {
+        "description": "Replaces a default server configuration by it's name in the specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Replace a default server",
+        "operationId": "replaceDefaultServerDefaults",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Default server name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/version"
+          },
+          {
+            "$ref": "#/parameters/force_reload"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Server replaced",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/responses/DefaultError"
+          }
+        }
+      },
+      "delete": {
+        "description": "Deletes a default server configuration by it's name in the specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Delete a default server",
+        "operationId": "deleteDefaultServerDefaults",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Default server name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "$ref": "#/parameters/parent_name"
+          },
+          {
+            "$ref": "#/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/parameters/version"
+          },
+          {
+            "$ref": "#/parameters/force_reload"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "204": {
+            "description": "Default server deleted"
           },
           "404": {
             "$ref": "#/responses/NotFound"
@@ -31412,6 +31920,11 @@ func init() {
               "x-go-name": "AclList",
               "$ref": "#/definitions/acls"
             },
+            "default_servers": {
+              "additionalProperties": {
+                "$ref": "#/definitions/default_server"
+              }
+            },
             "filter_config_list": {
               "x-go-name": "FilterConfigList",
               "$ref": "#/definitions/filter_configs"
@@ -32278,7 +32791,6 @@ func init() {
       "example": {
         "cond": "if",
         "cond_test": "{ req.ssl_sni -i www.example.com }",
-        "index": 0,
         "name": "test_backend"
       }
     },
@@ -32477,10 +32989,15 @@ func init() {
               "x-nullable": true,
               "example": 81
             }
-          },
-          "additionalProperties": false
+          }
         }
-      ]
+      ],
+      "example": {
+        "address": "10.1.1.1",
+        "name": "www",
+        "port": 8080,
+        "port-range-end": 8081
+      }
     },
     "bind_params": {
       "type": "object",
@@ -33070,8 +33587,7 @@ func init() {
           },
           "example": "none"
         }
-      },
-      "additionalProperties": false
+      }
     },
     "binds": {
       "description": "HAProxy frontend binds array (corresponds to bind directives)",
@@ -33827,8 +34343,34 @@ func init() {
       "allOf": [
         {
           "$ref": "#/definitions/server_params"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "metadata": {
+              "additionalProperties": {
+                "type": "object"
+              }
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^[^\\s]+$",
+              "x-nullable": true
+            }
+          }
         }
-      ]
+      ],
+      "example": {
+        "name": "www"
+      }
+    },
+    "default_servers": {
+      "description": "HAProxy default servers array",
+      "type": "array",
+      "title": "Default servers",
+      "items": {
+        "$ref": "#/definitions/default_server"
+      }
     },
     "defaults": {
       "description": "Defaults with all its children resources",
@@ -33843,6 +34385,11 @@ func init() {
             "acl_list": {
               "x-go-name": "AclList",
               "$ref": "#/definitions/acls"
+            },
+            "default_servers": {
+              "additionalProperties": {
+                "$ref": "#/definitions/default_server"
+              }
             },
             "filter_config_list": {
               "x-go-name": "FilterConfigList",
@@ -35884,8 +36431,14 @@ func init() {
         "rules": [
           {
             "direction": "before",
-            "instance": "trace/A",
-            "target": "trace/B"
+            "instance": {
+              "class": "trace",
+              "id": "A"
+            },
+            "target": {
+              "class": "trace",
+              "id": "B"
+            }
           }
         ],
         "side": "request"
@@ -38596,7 +39149,6 @@ func init() {
       },
       "additionalProperties": false,
       "example": {
-        "index": 0,
         "status": 425,
         "type": "status"
       }
@@ -39930,7 +40482,6 @@ func init() {
         "cond_test": "{ src 192.168.0.0/16 }",
         "hdr_format": "%T",
         "hdr_name": "X-Haproxy-Current-Date",
-        "index": 0,
         "type": "add-header"
       }
     },
@@ -40761,7 +41312,6 @@ func init() {
         "cond_test": "{ src 192.168.0.0/16 }",
         "hdr_format": "%T",
         "hdr_name": "X-Haproxy-Current-Date",
-        "index": 0,
         "type": "add-header"
       }
     },
@@ -44072,7 +44622,6 @@ func init() {
           }
         }
       ],
-      "additionalProperties": false,
       "example": {
         "address": "10.1.1.1",
         "name": "www",
@@ -44301,6 +44850,11 @@ func init() {
             "disabled"
           ],
           "x-deprecated": true
+        },
+        "from": {
+          "description": "Origin the settings are copied from: none, be:[\u003cbackend\u003e] or srv:[\u003cbackend\u003e/]\u003cserver\u003e. A same-section origin is ordered only among lines of the same kind, so within one section a server cannot copy a server-template's server, a server-template cannot copy another server-template, and a default-server cannot copy a server or a server-template. Origins in another section always work.\n",
+          "type": "string",
+          "pattern": "^(none|be:[^\\s/]*|srv:([^\\s/]+/)?[^\\s/]+)$"
         },
         "guid": {
           "type": "string",
@@ -44964,7 +45518,6 @@ func init() {
           }
         }
       ],
-      "additionalProperties": false,
       "example": {
         "fqdn": "google.com",
         "num_or_range": "1-3",
@@ -46170,6 +46723,15 @@ func init() {
         "skip_self_issued_ca": {
           "type": "boolean",
           "x-display-name": "Self issued CA, aka x509 root CA"
+        },
+        "workaround_bogus_keylogfile": {
+          "description": "Keeps the SSLKEYLOGFILE environment variable, which HAProxy otherwise unsets at startup, so that the SSL library writes the TLS secrets to that file on every handshake. Discouraged, prefer keylog in tune_ssl_options. The keyword is experimental and needs expose_experimental_directives",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ],
+          "x-display-name": "SSL Workaround Bogus Keylogfile"
         }
       }
     },
@@ -47889,7 +48451,6 @@ func init() {
       "example": {
         "cond": "if",
         "cond_test": "{ src 192.168.0.0/16 }",
-        "index": 0,
         "type": "connection"
       }
     },
@@ -48358,7 +48919,6 @@ func init() {
       "example": {
         "cond": "if",
         "cond_test": "{ src 192.168.0.0/16 }",
-        "index": 0,
         "type": "content"
       }
     },
@@ -51914,6 +52474,428 @@ func init() {
           },
           "204": {
             "description": "ACL line deleted"
+          },
+          "404": {
+            "description": "The specified resource was not found",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/services/haproxy/configuration/backends/{parent_name}/default_servers": {
+      "get": {
+        "description": "Returns an array of all default servers that are configured in specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Return an array of default servers",
+        "operationId": "getAllDefaultServersBackend",
+        "parameters": [
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/default_servers"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "description": "Adds a new default server in the specified section in the configuration file.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Add a new default server",
+        "operationId": "createDefaultServerBackend",
+        "parameters": [
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "integer",
+            "x-nullable": false,
+            "description": "Version used for checking configuration version. Cannot be used when transaction is specified, transaction has it's own version.",
+            "name": "version",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.",
+            "name": "force_reload",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Default server created",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "409": {
+            "description": "The specified resource already exists",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/services/haproxy/configuration/backends/{parent_name}/default_servers/{name}": {
+      "get": {
+        "description": "Returns one default server configuration by it's name in the specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Return one default server",
+        "operationId": "getDefaultServerBackend",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Default server name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "404": {
+            "description": "The specified resource was not found",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "description": "Replaces a default server configuration by it's name in the specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Replace a default server",
+        "operationId": "replaceDefaultServerBackend",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Default server name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "integer",
+            "x-nullable": false,
+            "description": "Version used for checking configuration version. Cannot be used when transaction is specified, transaction has it's own version.",
+            "name": "version",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.",
+            "name": "force_reload",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Server replaced",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "404": {
+            "description": "The specified resource was not found",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "description": "Deletes a default server configuration by it's name in the specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Delete a default server",
+        "operationId": "deleteDefaultServerBackend",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Default server name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "integer",
+            "x-nullable": false,
+            "description": "Version used for checking configuration version. Cannot be used when transaction is specified, transaction has it's own version.",
+            "name": "version",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.",
+            "name": "force_reload",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "204": {
+            "description": "Default server deleted"
           },
           "404": {
             "description": "The specified resource was not found",
@@ -62820,6 +63802,428 @@ func init() {
           },
           "204": {
             "description": "ACL line deleted"
+          },
+          "404": {
+            "description": "The specified resource was not found",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/services/haproxy/configuration/defaults/{parent_name}/default_servers": {
+      "get": {
+        "description": "Returns an array of all default servers that are configured in specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Return an array of default servers",
+        "operationId": "getAllDefaultServersDefaults",
+        "parameters": [
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/default_servers"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "description": "Adds a new default server in the specified section in the configuration file.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Add a new default server",
+        "operationId": "createDefaultServerDefaults",
+        "parameters": [
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "integer",
+            "x-nullable": false,
+            "description": "Version used for checking configuration version. Cannot be used when transaction is specified, transaction has it's own version.",
+            "name": "version",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.",
+            "name": "force_reload",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Default server created",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "409": {
+            "description": "The specified resource already exists",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/services/haproxy/configuration/defaults/{parent_name}/default_servers/{name}": {
+      "get": {
+        "description": "Returns one default server configuration by it's name in the specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Return one default server",
+        "operationId": "getDefaultServerDefaults",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Default server name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "404": {
+            "description": "The specified resource was not found",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "description": "Replaces a default server configuration by it's name in the specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Replace a default server",
+        "operationId": "replaceDefaultServerDefaults",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Default server name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "integer",
+            "x-nullable": false,
+            "description": "Version used for checking configuration version. Cannot be used when transaction is specified, transaction has it's own version.",
+            "name": "version",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.",
+            "name": "force_reload",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Server replaced",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            }
+          },
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "schema": {
+              "$ref": "#/definitions/default_server"
+            },
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "404": {
+            "description": "The specified resource was not found",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          },
+          "default": {
+            "description": "General Error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            },
+            "headers": {
+              "Configuration-Version": {
+                "type": "string",
+                "description": "Configuration file version"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "description": "Deletes a default server configuration by it's name in the specified section.",
+        "tags": [
+          "Default server"
+        ],
+        "summary": "Delete a default server",
+        "operationId": "deleteDefaultServerDefaults",
+        "parameters": [
+          {
+            "type": "string",
+            "description": "Default server name",
+            "name": "name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "pattern": "^[^\\r\\n\u003c\u003e*;$#\u0026{}\"]+$",
+            "type": "string",
+            "description": "Parent name",
+            "name": "parent_name",
+            "in": "path",
+            "required": true
+          },
+          {
+            "type": "string",
+            "x-nullable": false,
+            "description": "ID of the transaction where we want to add the operation. Cannot be used when version is specified.",
+            "name": "transaction_id",
+            "in": "query"
+          },
+          {
+            "type": "integer",
+            "x-nullable": false,
+            "description": "Version used for checking configuration version. Cannot be used when transaction is specified, transaction has it's own version.",
+            "name": "version",
+            "in": "query"
+          },
+          {
+            "type": "boolean",
+            "default": false,
+            "description": "If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.",
+            "name": "force_reload",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Configuration change accepted and reload requested",
+            "headers": {
+              "Reload-ID": {
+                "type": "string",
+                "description": "ID of the requested reload"
+              }
+            }
+          },
+          "204": {
+            "description": "Default server deleted"
           },
           "404": {
             "description": "The specified resource was not found",
@@ -101348,6 +102752,11 @@ func init() {
               "x-go-name": "AclList",
               "$ref": "#/definitions/acls"
             },
+            "default_servers": {
+              "additionalProperties": {
+                "$ref": "#/definitions/default_server"
+              }
+            },
             "filter_config_list": {
               "x-go-name": "FilterConfigList",
               "$ref": "#/definitions/filter_configs"
@@ -102174,7 +103583,6 @@ func init() {
       "example": {
         "cond": "if",
         "cond_test": "{ req.ssl_sni -i www.example.com }",
-        "index": 0,
         "name": "test_backend"
       }
     },
@@ -102373,10 +103781,15 @@ func init() {
               "x-nullable": true,
               "example": 81
             }
-          },
-          "additionalProperties": false
+          }
         }
-      ]
+      ],
+      "example": {
+        "address": "10.1.1.1",
+        "name": "www",
+        "port": 8080,
+        "port-range-end": 8081
+      }
     },
     "bind_params": {
       "type": "object",
@@ -102968,8 +104381,7 @@ func init() {
           },
           "example": "none"
         }
-      },
-      "additionalProperties": false
+      }
     },
     "binds": {
       "description": "HAProxy frontend binds array (corresponds to bind directives)",
@@ -103715,8 +105127,34 @@ func init() {
       "allOf": [
         {
           "$ref": "#/definitions/server_params"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "metadata": {
+              "additionalProperties": {
+                "type": "object"
+              }
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^[^\\s]+$",
+              "x-nullable": true
+            }
+          }
         }
-      ]
+      ],
+      "example": {
+        "name": "www"
+      }
+    },
+    "default_servers": {
+      "description": "HAProxy default servers array",
+      "type": "array",
+      "title": "Default servers",
+      "items": {
+        "$ref": "#/definitions/default_server"
+      }
     },
     "defaults": {
       "description": "Defaults with all its children resources",
@@ -103731,6 +105169,11 @@ func init() {
             "acl_list": {
               "x-go-name": "AclList",
               "$ref": "#/definitions/acls"
+            },
+            "default_servers": {
+              "additionalProperties": {
+                "$ref": "#/definitions/default_server"
+              }
             },
             "filter_config_list": {
               "x-go-name": "FilterConfigList",
@@ -105755,8 +107198,14 @@ func init() {
         "rules": [
           {
             "direction": "before",
-            "instance": "trace/A",
-            "target": "trace/B"
+            "instance": {
+              "class": "trace",
+              "id": "A"
+            },
+            "target": {
+              "class": "trace",
+              "id": "B"
+            }
           }
         ],
         "side": "request"
@@ -108363,7 +109812,6 @@ func init() {
       },
       "additionalProperties": false,
       "example": {
-        "index": 0,
         "status": 425,
         "type": "status"
       }
@@ -109698,7 +111146,6 @@ func init() {
         "cond_test": "{ src 192.168.0.0/16 }",
         "hdr_format": "%T",
         "hdr_name": "X-Haproxy-Current-Date",
-        "index": 0,
         "type": "add-header"
       }
     },
@@ -110530,7 +111977,6 @@ func init() {
         "cond_test": "{ src 192.168.0.0/16 }",
         "hdr_format": "%T",
         "hdr_name": "X-Haproxy-Current-Date",
-        "index": 0,
         "type": "add-header"
       }
     },
@@ -113837,7 +115283,6 @@ func init() {
           }
         }
       ],
-      "additionalProperties": false,
       "example": {
         "address": "10.1.1.1",
         "name": "www",
@@ -114069,6 +115514,11 @@ func init() {
             "disabled"
           ],
           "x-deprecated": true
+        },
+        "from": {
+          "description": "Origin the settings are copied from: none, be:[\u003cbackend\u003e] or srv:[\u003cbackend\u003e/]\u003cserver\u003e. A same-section origin is ordered only among lines of the same kind, so within one section a server cannot copy a server-template's server, a server-template cannot copy another server-template, and a default-server cannot copy a server or a server-template. Origins in another section always work.\n",
+          "type": "string",
+          "pattern": "^(none|be:[^\\s/]*|srv:([^\\s/]+/)?[^\\s/]+)$"
         },
         "guid": {
           "type": "string",
@@ -114737,7 +116187,6 @@ func init() {
           }
         }
       ],
-      "additionalProperties": false,
       "example": {
         "fqdn": "google.com",
         "num_or_range": "1-3",
@@ -115860,6 +117309,15 @@ func init() {
         "skip_self_issued_ca": {
           "type": "boolean",
           "x-display-name": "Self issued CA, aka x509 root CA"
+        },
+        "workaround_bogus_keylogfile": {
+          "description": "Keeps the SSLKEYLOGFILE environment variable, which HAProxy otherwise unsets at startup, so that the SSL library writes the TLS secrets to that file on every handshake. Discouraged, prefer keylog in tune_ssl_options. The keyword is experimental and needs expose_experimental_directives",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ],
+          "x-display-name": "SSL Workaround Bogus Keylogfile"
         }
       }
     },
@@ -117519,7 +118977,6 @@ func init() {
       "example": {
         "cond": "if",
         "cond_test": "{ src 192.168.0.0/16 }",
-        "index": 0,
         "type": "connection"
       }
     },
@@ -117988,7 +119445,6 @@ func init() {
       "example": {
         "cond": "if",
         "cond_test": "{ src 192.168.0.0/16 }",
-        "index": 0,
         "type": "content"
       }
     },

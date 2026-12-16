@@ -424,6 +424,9 @@ components:
         - properties:
             acl_list:
               $ref: '#/components/schemas/acls'
+            default_servers:
+              additionalProperties:
+                $ref: '#/components/schemas/default_server'
             filter_config_list:
               $ref: '#/components/schemas/filter_configs'
             filter_list:
@@ -997,7 +1000,6 @@ components:
       example:
         cond: if
         cond_test: '{ req.ssl_sni -i www.example.com }'
-        index: 0
         name: test_backend
       properties:
         cond:
@@ -1149,8 +1151,7 @@ components:
     bind:
       allOf:
         - $ref: '#/components/schemas/bind_params'
-        - additionalProperties: false
-          properties:
+        - properties:
             address:
               example: 127.0.0.1
               pattern: ^[^\s]+$
@@ -1177,12 +1178,16 @@ components:
             - name
           type: object
       description: HAProxy frontend bind configuration
+      example:
+        address: 10.1.1.1
+        name: www
+        port: 8080
+        port-range-end: 8081
       title: Bind
       x-go-type: models.Bind
       x-go-type-import:
         path: github.com/haproxytech/client-native/v6/models
     bind_params:
-      additionalProperties: false
       properties:
         accept_netscaler_cip:
           type: integer
@@ -2191,13 +2196,39 @@ components:
     default_server:
       allOf:
         - $ref: '#/components/schemas/server_params'
+        - properties:
+            metadata:
+              additionalProperties:
+                type: object
+            name:
+              nullable: true
+              pattern: ^[^\s]+$
+              type: string
+          type: object
+      example:
+        name: www
       title: Default Server
+      x-go-type: models.DefaultServer
+      x-go-type-import:
+        path: github.com/haproxytech/client-native/v6/models
+    default_servers:
+      description: HAProxy default servers array
+      items:
+        $ref: '#/components/schemas/default_server'
+      title: Default servers
+      type: array
+      x-go-type: models.DefaultServers
+      x-go-type-import:
+        path: github.com/haproxytech/client-native/v6/models
     defaults:
       allOf:
         - $ref: '#/components/schemas/defaults_base'
         - properties:
             acl_list:
               $ref: '#/components/schemas/acls'
+            default_servers:
+              additionalProperties:
+                $ref: '#/components/schemas/default_server'
             filter_config_list:
               $ref: '#/components/schemas/filter_configs'
             filter_rule_list:
@@ -3753,8 +3784,12 @@ components:
       example:
         rules:
           - direction: before
-            instance: trace/A
-            target: trace/B
+            instance:
+              class: trace
+              id: A
+            target:
+              class: trace
+              id: B
         side: request
       properties:
         metadata:
@@ -5698,7 +5733,6 @@ components:
       additionalProperties: false
       description: HAProxy HTTP error rule configuration (corresponds to http-error directives)
       example:
-        index: 0
         status: 425
         type: status
       properties:
@@ -6003,7 +6037,6 @@ components:
         cond_test: '{ src 192.168.0.0/16 }'
         hdr_format: '%T'
         hdr_name: X-Haproxy-Current-Date
-        index: 0
         type: add-header
       properties:
         acl_file:
@@ -6801,7 +6834,6 @@ components:
         cond_test: '{ src 192.168.0.0/16 }'
         hdr_format: '%T'
         hdr_name: X-Haproxy-Current-Date
-        index: 0
         type: add-header
       properties:
         acl_file:
@@ -9913,7 +9945,6 @@ components:
       x-go-type-import:
         path: github.com/haproxytech/client-native/v6/models
     server:
-      additionalProperties: false
       allOf:
         - $ref: '#/components/schemas/server_params'
         - properties:
@@ -10113,6 +10144,11 @@ components:
             - disabled
           type: string
           x-deprecated: true
+        from:
+          description: |
+            Origin the settings are copied from: none, be:[<backend>] or srv:[<backend>/]<server>. A same-section origin is ordered only among lines of the same kind, so within one section a server cannot copy a server-template's server, a server-template cannot copy another server-template, and a default-server cannot copy a server or a server-template. Origins in another section always work.
+          pattern: ^(none|be:[^\s/]*|srv:([^\s/]+/)?[^\s/]+)$
+          type: string
         guid:
           pattern: ^[A-Za-z0-9-_.:]+$
           type: string
@@ -10585,7 +10621,6 @@ components:
       x-go-type-import:
         path: github.com/haproxytech/client-native/v6/models
     server_template:
-      additionalProperties: false
       allOf:
         - $ref: '#/components/schemas/server_params'
         - properties:
@@ -11582,6 +11617,13 @@ components:
         skip_self_issued_ca:
           type: boolean
           x-display-name: Self issued CA, aka x509 root CA
+        workaround_bogus_keylogfile:
+          description: Keeps the SSLKEYLOGFILE environment variable, which HAProxy otherwise unsets at startup, so that the SSL library writes the TLS secrets to that file on every handshake. Discouraged, prefer keylog in tune_ssl_options. The keyword is experimental and needs expose_experimental_directives
+          enum:
+            - enabled
+            - disabled
+          type: string
+          x-display-name: SSL Workaround Bogus Keylogfile
       type: object
     ssl_providers:
       description: SSL Providers
@@ -12293,7 +12335,6 @@ components:
       example:
         cond: if
         cond_test: '{ src 192.168.0.0/16 }'
-        index: 0
         type: connection
       properties:
         action:
@@ -12866,7 +12907,6 @@ components:
       example:
         cond: if
         cond_test: '{ src 192.168.0.0/16 }'
-        index: 0
         type: content
       properties:
         action:
@@ -15284,6 +15324,260 @@ paths:
       summary: Replace a ACL line
       tags:
         - ACL
+      x-codegen-request-body-name: data
+  /services/haproxy/configuration/backends/{parent_name}/default_servers:
+    get:
+      description: Returns all named default servers that are configured in specified Backend.
+      operationId: getAllDefaultServerBackend
+      parameters:
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/default_servers'
+          description: Successful operation
+          headers:
+            Configuration-Version:
+              description: Configuration file version
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Return an array of default servers
+      tags:
+        - Default server
+    post:
+      description: Adds a new default server in the specified Backend.
+      operationId: createDefaultServerBackend
+      parameters:
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+          in: query
+          name: version
+          schema:
+            type: integer
+        - description: If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+          in: query
+          name: force_reload
+          schema:
+            default: false
+            type: boolean
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/default_server'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/default_server'
+          description: Default server created
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/default_server'
+          description: Configuration change accepted and reload requested
+          headers:
+            Reload-ID:
+              description: ID of the requested reload
+              schema:
+                type: string
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        "409":
+          $ref: '#/components/responses/AlreadyExists'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Add a new default server
+      tags:
+        - Default server
+      x-codegen-request-body-name: data
+  /services/haproxy/configuration/backends/{parent_name}/default_servers/{name}:
+    delete:
+      description: Deletes a default server configuration by its name from the specified Backend.
+      operationId: deleteDefaultServerBackend
+      parameters:
+        - description: Default server name
+          in: path
+          name: name
+          required: true
+          schema:
+            type: string
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+          in: query
+          name: version
+          schema:
+            type: integer
+        - description: If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+          in: query
+          name: force_reload
+          schema:
+            default: false
+            type: boolean
+      responses:
+        "202":
+          description: Configuration change accepted and reload requested
+          headers:
+            Reload-ID:
+              description: ID of the requested reload
+              schema:
+                type: string
+        "204":
+          description: Default server deleted
+        "404":
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Delete a default server
+      tags:
+        - Default server
+    get:
+      description: Returns one default server configuration by its name in the specified Backend.
+      operationId: getDefaultServerBackend
+      parameters:
+        - description: Default server name
+          in: path
+          name: name
+          required: true
+          schema:
+            type: string
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/default_server'
+          description: Successful operation
+          headers:
+            Configuration-Version:
+              description: Configuration file version
+              schema:
+                type: string
+        "404":
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Return one default server
+      tags:
+        - Default server
+    put:
+      description: Replaces a default server configuration by its name in the specified Backend.
+      operationId: replaceDefaultServerBackend
+      parameters:
+        - description: Default server name
+          in: path
+          name: name
+          required: true
+          schema:
+            type: string
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+          in: query
+          name: version
+          schema:
+            type: integer
+        - description: If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+          in: query
+          name: force_reload
+          schema:
+            default: false
+            type: boolean
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/default_server'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/default_server'
+          description: Default server replaced
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/default_server'
+          description: Configuration change accepted and reload requested
+          headers:
+            Reload-ID:
+              description: ID of the requested reload
+              schema:
+                type: string
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        "404":
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Replace a default server
+      tags:
+        - Default server
       x-codegen-request-body-name: data
   /services/haproxy/configuration/backends/{parent_name}/filter_configs:
     get:
@@ -21928,6 +22222,260 @@ paths:
       summary: Replace a ACL line
       tags:
         - ACL
+      x-codegen-request-body-name: data
+  /services/haproxy/configuration/defaults/{parent_name}/default_servers:
+    get:
+      description: Returns all named default servers that are configured in specified Defaults.
+      operationId: getAllDefaultServerDefaults
+      parameters:
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/default_servers'
+          description: Successful operation
+          headers:
+            Configuration-Version:
+              description: Configuration file version
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Return an array of default servers
+      tags:
+        - Default server
+    post:
+      description: Adds a new default server in the specified Defaults.
+      operationId: createDefaultServerDefaults
+      parameters:
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+          in: query
+          name: version
+          schema:
+            type: integer
+        - description: If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+          in: query
+          name: force_reload
+          schema:
+            default: false
+            type: boolean
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/default_server'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/default_server'
+          description: Default server created
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/default_server'
+          description: Configuration change accepted and reload requested
+          headers:
+            Reload-ID:
+              description: ID of the requested reload
+              schema:
+                type: string
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        "409":
+          $ref: '#/components/responses/AlreadyExists'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Add a new default server
+      tags:
+        - Default server
+      x-codegen-request-body-name: data
+  /services/haproxy/configuration/defaults/{parent_name}/default_servers/{name}:
+    delete:
+      description: Deletes a default server configuration by its name from the specified Defaults.
+      operationId: deleteDefaultServerDefaults
+      parameters:
+        - description: Default server name
+          in: path
+          name: name
+          required: true
+          schema:
+            type: string
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+          in: query
+          name: version
+          schema:
+            type: integer
+        - description: If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+          in: query
+          name: force_reload
+          schema:
+            default: false
+            type: boolean
+      responses:
+        "202":
+          description: Configuration change accepted and reload requested
+          headers:
+            Reload-ID:
+              description: ID of the requested reload
+              schema:
+                type: string
+        "204":
+          description: Default server deleted
+        "404":
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Delete a default server
+      tags:
+        - Default server
+    get:
+      description: Returns one default server configuration by its name in the specified Defaults.
+      operationId: getDefaultServerDefaults
+      parameters:
+        - description: Default server name
+          in: path
+          name: name
+          required: true
+          schema:
+            type: string
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/default_server'
+          description: Successful operation
+          headers:
+            Configuration-Version:
+              description: Configuration file version
+              schema:
+                type: string
+        "404":
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Return one default server
+      tags:
+        - Default server
+    put:
+      description: Replaces a default server configuration by its name in the specified Defaults.
+      operationId: replaceDefaultServerDefaults
+      parameters:
+        - description: Default server name
+          in: path
+          name: name
+          required: true
+          schema:
+            type: string
+        - description: Parent name
+          in: path
+          name: parent_name
+          required: true
+          schema:
+            pattern: ^[^\r\n<>*;$#&{}"]+$
+            type: string
+        - description: ID of the transaction where we want to add the operation. Cannot be used when version is specified.
+          in: query
+          name: transaction_id
+          schema:
+            type: string
+        - description: Version used for checking configuration version. Cannot be used when transaction is specified, transaction has its own version.
+          in: query
+          name: version
+          schema:
+            type: integer
+        - description: If set, do a force reload, do not wait for the configured reload-delay. Cannot be used when transaction is specified, as changes in transaction are not applied directly to configuration.
+          in: query
+          name: force_reload
+          schema:
+            default: false
+            type: boolean
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/default_server'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/default_server'
+          description: Default server replaced
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/default_server'
+          description: Configuration change accepted and reload requested
+          headers:
+            Reload-ID:
+              description: ID of the requested reload
+              schema:
+                type: string
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        "404":
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/DefaultError'
+      summary: Replace a default server
+      tags:
+        - Default server
       x-codegen-request-body-name: data
   /services/haproxy/configuration/defaults/{parent_name}/filter_configs:
     get:
