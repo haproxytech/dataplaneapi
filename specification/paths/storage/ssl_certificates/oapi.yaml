@@ -9,14 +9,14 @@ components:
       type: object
       x-go-type: models.SslCertificate
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_certificates:
       type: array
       items:
         $ref: '#/components/schemas/ssl_certificate'
       x-go-type: models.SslCertificates
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/storage/ssl_certificates:
     get:

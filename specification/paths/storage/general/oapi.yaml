@@ -9,14 +9,14 @@ components:
       type: object
       x-go-type: models.GeneralFile
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     general_files:
       type: array
       items:
         $ref: '#/components/schemas/general_file'
       x-go-type: models.GeneralFiles
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/storage/general:
     get:

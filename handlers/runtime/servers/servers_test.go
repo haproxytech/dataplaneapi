@@ -3,8 +3,8 @@ package servers
 import (
 	"testing"
 
-	"github.com/haproxytech/client-native/v6/models"
-	cn_runtime "github.com/haproxytech/client-native/v6/runtime"
+	"github.com/haproxytech/client-native/v35/models"
+	cn_runtime "github.com/haproxytech/client-native/v35/runtime"
 )
 
 func TestSerializeRuntimeAddServer(t *testing.T) {

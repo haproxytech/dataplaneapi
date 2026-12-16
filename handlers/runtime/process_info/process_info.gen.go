@@ -15,7 +15,7 @@ import (
 
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/go-chi/chi/v5"
-	"github.com/haproxytech/client-native/v6/models"
+	"github.com/haproxytech/client-native/v35/models"
 )
 
 // ProcessInfo defines model for process_info.
@@ -186,14 +186,14 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"rJTNatwwEMdfRUx7tFdpAz34FprS7G1JoZcQFkU7thWsD0Zjk2XxuxfJ9nZNW0hKbrLm66f/zPgE2tvg",
-	"HTqOUJ2AMAbvIuaPGFCb2mjFxru99Qfs4l57a73bnx2X+1usVd/xNyJPKVh7x+g4HVUI3ZxFPkfvcm7d",
-	"olXp9JGwhgo+yN8kcrJG+SYCzKXHcSzggFGTCSkKKviODkl1YmIroEV1QMpP/OpdbZqecoHyJ1I0E986",
-	"w8pN1KZDMcy+xcVT+BgQKohMxjWJZBwXc64WyGuMcW9c7S/8/dMzaoYCXsrGl/Pl9KjNbgrZpogLh9LY",
-	"4CmrGxS3UEFjuO2fNtpb2apA/uXIqFupO4OOS6fYDCiHL3LKC5ns7eq+DnoR+j1xE/BZN8NdKnd3s0uR",
-	"4laxErtOORQ3u60oxX3v2FgUs3pilm/pWQUwFuADOhUMVHC9udp8giKz5UbJiDQYjXGBkzRllAtCg/zn",
-	"mNwj9+TEgjW3W6QYslllyGWnOdoe8mzy3VRi3enVIn6+unq3lVrN4F+W5Uevkx2yIa/0vzKeEeX//yjy",
-	"GPbWKjq+Vj9WTYTqAbYXt4/TpiENea8fTtBTBxXI4RrGx/HXAA==",
+	"rJTfa9swEMf/FXHbox1lC3vxW1nHmrfQwV5KCapytlWsH5zOpiH4fx+S7SxhG7Sjb7Lu10ffu/MJtLfB",
+	"O3QcoToBYQzeRcwfMaA2tdGKjXd76w/Yxb321nq3Pzsu97dYq77jb0SeUrD2jtFxOqoQujmLfI7e5dy6",
+	"RavS6SNhDRV8kL9J5GSN8k0EmEuP41jAAaMmE1IUVPAdHZLqxMRWQIvqgJSf+NW72jQ95QLlT6RoJr7r",
+	"DFduojYdimH2LS6ewseAUEFkMq5JJOO4mHO1QF5jjHvjan/h75+eUTMU8FI2vpwvp0etdlPINkVcOJTG",
+	"Bk9Z3aC4hQoaw23/tNLeylYF8i9HRt1K3Rl0XDrFZkA5bL7IKTFktLfL+zrqRel35U3EZ+UMd6ne3c0u",
+	"hYpbxUrsOuVQ3Oy2ohT3vWNjUcz6iVnApWsVwFiAD+hUMFDBZrVefYIiw+VWyYg0GI1xoZM0ZZQLQoP8",
+	"56DcI/fkxII1N1ykGLJZZshlp0naHvJ08t1U4rrXV6v4eb1+t6W6msK/rMuPXic7ZENe6n9lPCPK//9V",
+	"5DnsrVV0fK1+rJoI1QNsL24fp11DGvJmP5ygpw4qkMMGxsfx1wA=",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

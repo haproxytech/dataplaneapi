@@ -21,10 +21,10 @@ import (
 	"strings"
 
 	"github.com/go-chi/chi/v5"
-	client_native "github.com/haproxytech/client-native/v6"
-	native_errors "github.com/haproxytech/client-native/v6/errors"
-	"github.com/haproxytech/client-native/v6/models"
-	cn_runtime "github.com/haproxytech/client-native/v6/runtime"
+	client_native "github.com/haproxytech/client-native/v35"
+	native_errors "github.com/haproxytech/client-native/v35/errors"
+	"github.com/haproxytech/client-native/v35/models"
+	cn_runtime "github.com/haproxytech/client-native/v35/runtime"
 
 	"github.com/haproxytech/dataplaneapi/handlers/middleware"
 	"github.com/haproxytech/dataplaneapi/handlers/respond"

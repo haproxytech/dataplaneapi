@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.StickRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     stick_rules:
       type: array
       items:
         $ref: '#/components/schemas/stick_rule'
       x-go-type: models.StickRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/backends/{parent_name}/stick_rules:
     get:

@@ -22,7 +22,7 @@ import (
 	"strings"
 
 	"github.com/go-chi/chi/v5"
-	client_native "github.com/haproxytech/client-native/v6"
+	client_native "github.com/haproxytech/client-native/v35"
 
 	cn "github.com/haproxytech/dataplaneapi/client-native"
 	"github.com/haproxytech/dataplaneapi/handlers/middleware"

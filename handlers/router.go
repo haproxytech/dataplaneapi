@@ -20,8 +20,8 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
-	client_native "github.com/haproxytech/client-native/v6"
-	"github.com/haproxytech/client-native/v6/models"
+	client_native "github.com/haproxytech/client-native/v35"
+	"github.com/haproxytech/client-native/v35/models"
 
 	sc "github.com/haproxytech/dataplaneapi/discovery"
 	"github.com/haproxytech/dataplaneapi/handlers/respond"

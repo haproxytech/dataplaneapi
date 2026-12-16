@@ -18,9 +18,9 @@ import (
 	"sync"
 	"time"
 
-	clientnative "github.com/haproxytech/client-native/v6"
-	configuration_options "github.com/haproxytech/client-native/v6/configuration/options"
-	runtime_api "github.com/haproxytech/client-native/v6/runtime"
+	clientnative "github.com/haproxytech/client-native/v35"
+	configuration_options "github.com/haproxytech/client-native/v35/configuration/options"
+	runtime_api "github.com/haproxytech/client-native/v35/runtime"
 
 	"github.com/haproxytech/dataplaneapi/log"
 	"github.com/haproxytech/dataplaneapi/reload_agent"

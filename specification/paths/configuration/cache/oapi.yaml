@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.Cache
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     caches:
       type: array
       items:
         $ref: '#/components/schemas/cache'
       x-go-type: models.Caches
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/caches:
     get:

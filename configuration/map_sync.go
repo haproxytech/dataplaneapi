@@ -23,8 +23,8 @@ import (
 	"sync"
 	"time"
 
-	client_native "github.com/haproxytech/client-native/v6"
-	"github.com/haproxytech/client-native/v6/models"
+	client_native "github.com/haproxytech/client-native/v35"
+	"github.com/haproxytech/client-native/v35/models"
 	"github.com/haproxytech/dataplaneapi/log"
 )
 

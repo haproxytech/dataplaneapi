@@ -25,8 +25,8 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-openapi/strfmt"
-	client_native "github.com/haproxytech/client-native/v6"
-	"github.com/haproxytech/client-native/v6/models"
+	client_native "github.com/haproxytech/client-native/v35"
+	"github.com/haproxytech/client-native/v35/models"
 
 	"github.com/haproxytech/dataplaneapi/handlers/middleware"
 	"github.com/haproxytech/dataplaneapi/handlers/respond"

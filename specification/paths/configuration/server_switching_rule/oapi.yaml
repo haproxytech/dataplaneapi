@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.ServerSwitchingRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     server_switching_rules:
       type: array
       items:
         $ref: '#/components/schemas/server_switching_rule'
       x-go-type: models.ServerSwitchingRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/backends/{parent_name}/server_switching_rules:
     get:

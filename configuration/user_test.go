@@ -22,7 +22,7 @@ import (
 	// register the SHA-256 crypt implementation, as the main package does
 	_ "github.com/GehirnInc/crypt/sha256_crypt"
 	_ "github.com/GehirnInc/crypt/sha512_crypt"
-	"github.com/haproxytech/client-native/v6/config-parser/types"
+	"github.com/haproxytech/client-native/v35/config-parser/types"
 )
 
 func TestAuthenticateUser(t *testing.T) {

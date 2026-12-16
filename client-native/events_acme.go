@@ -27,7 +27,7 @@ import (
 	"time"
 
 	"github.com/google/renameio/maybe"
-	"github.com/haproxytech/client-native/v6/configuration"
+	"github.com/haproxytech/client-native/v35/configuration"
 	"github.com/haproxytech/dataplaneapi/acme"
 	"github.com/haproxytech/dataplaneapi/log"
 	jsoniter "github.com/json-iterator/go"

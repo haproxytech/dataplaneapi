@@ -6,14 +6,14 @@ import (
 	"sync"
 	"time"
 
-	clientnative "github.com/haproxytech/client-native/v6"
+	clientnative "github.com/haproxytech/client-native/v35"
 
-	parser "github.com/haproxytech/client-native/v6/config-parser"
-	"github.com/haproxytech/client-native/v6/config-parser/types"
-	"github.com/haproxytech/client-native/v6/configuration"
-	configuration_options "github.com/haproxytech/client-native/v6/configuration/options"
-	runtime_api "github.com/haproxytech/client-native/v6/runtime"
-	runtime_options "github.com/haproxytech/client-native/v6/runtime/options"
+	parser "github.com/haproxytech/client-native/v35/config-parser"
+	"github.com/haproxytech/client-native/v35/config-parser/types"
+	"github.com/haproxytech/client-native/v35/configuration"
+	configuration_options "github.com/haproxytech/client-native/v35/configuration/options"
+	runtime_api "github.com/haproxytech/client-native/v35/runtime"
+	runtime_options "github.com/haproxytech/client-native/v35/runtime/options"
 
 	dataplaneapi_config "github.com/haproxytech/dataplaneapi/configuration"
 	"github.com/haproxytech/dataplaneapi/log"

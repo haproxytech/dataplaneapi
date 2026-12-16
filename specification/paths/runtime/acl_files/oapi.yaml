@@ -9,14 +9,14 @@ components:
       type: object
       x-go-type: models.ACLFile
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     acl_files:
       type: array
       items:
         $ref: '#/components/schemas/acl_file'
       x-go-type: models.ACLFiles
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/runtime/acls:
     get:

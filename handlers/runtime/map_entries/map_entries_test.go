@@ -23,10 +23,10 @@ import (
 	"testing"
 
 	"github.com/go-chi/chi/v5"
-	client_native "github.com/haproxytech/client-native/v6"
-	"github.com/haproxytech/client-native/v6/models"
-	cn_runtime "github.com/haproxytech/client-native/v6/runtime"
-	"github.com/haproxytech/client-native/v6/storage"
+	client_native "github.com/haproxytech/client-native/v35"
+	"github.com/haproxytech/client-native/v35/models"
+	cn_runtime "github.com/haproxytech/client-native/v35/runtime"
+	"github.com/haproxytech/client-native/v35/storage"
 )
 
 type fakeClient struct {

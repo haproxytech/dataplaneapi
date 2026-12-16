@@ -9,26 +9,26 @@ components:
       type: object
       x-go-type: models.SslCrtListFile
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_crt_list_files:
       type: array
       items:
         $ref: '#/components/schemas/ssl_crt_list_file'
       x-go-type: models.SslCrtListFiles
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_crt_list_entry:
       type: object
       x-go-type: models.SslCrtListEntry
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_crt_list_entries:
       type: array
       items:
         $ref: '#/components/schemas/ssl_crt_list_entry'
       x-go-type: models.SslCrtListEntries
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/storage/ssl_crt_lists:
     get:

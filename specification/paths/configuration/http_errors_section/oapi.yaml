@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.HTTPErrorsSection
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_errors_sections:
       type: array
       items:
         $ref: '#/components/schemas/http_errors_section'
       x-go-type: models.HTTPErrorsSections
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/http_errors_sections:
     get:

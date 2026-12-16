@@ -10,26 +10,26 @@ components:
       type: object
       x-go-type: models.PeerSection
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     peer_sections:
       type: array
       items:
         $ref: '#/components/schemas/peer_section'
       x-go-type: models.PeerSections
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     peer_entry:
       type: object
       x-go-type: models.PeerEntry
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     peer_entries:
       type: array
       items:
         $ref: '#/components/schemas/peer_entry'
       x-go-type: models.PeerEntries
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/peer_section:
     get:

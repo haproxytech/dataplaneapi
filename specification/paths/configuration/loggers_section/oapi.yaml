@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.LoggersSection
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     loggers_sections:
       type: array
       items:
         $ref: '#/components/schemas/loggers_section'
       x-go-type: models.LoggersSections
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/loggers_sections:
     get:

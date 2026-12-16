@@ -9,14 +9,14 @@ components:
       type: object
       x-go-type: models.Site
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     sites:
       type: array
       items:
         $ref: '#/components/schemas/site'
       x-go-type: models.Sites
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/sites:
     get:

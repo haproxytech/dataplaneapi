@@ -18,7 +18,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/haproxytech/client-native/v6/misc"
+	"github.com/haproxytech/client-native/v35/misc"
 	"github.com/haproxytech/dataplaneapi/storagetype"
 	"github.com/stretchr/testify/require"
 )

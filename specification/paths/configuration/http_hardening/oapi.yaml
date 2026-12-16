@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.HTTPHardening
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_hardenings:
       type: array
       items:
         $ref: '#/components/schemas/http_hardening'
       x-go-type: models.HTTPHardenings
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/http_hardenings:
     get:

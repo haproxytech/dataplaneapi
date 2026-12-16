@@ -9,14 +9,14 @@ components:
       type: object
       x-go-type: models.AwsRegion
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     awsRegions:
       type: array
       items:
         $ref: '#/components/schemas/awsRegion'
       x-go-type: models.AwsRegions
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /service_discovery/aws:
     get:

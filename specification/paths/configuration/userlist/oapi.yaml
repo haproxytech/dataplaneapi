@@ -10,26 +10,26 @@ components:
       type: object
       x-go-type: models.Userlist
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     userlists:
       type: array
       items:
         $ref: '#/components/schemas/userlist'
       x-go-type: models.Userlists
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     user:
       type: object
       x-go-type: models.User
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     users:
       type: array
       items:
         $ref: '#/components/schemas/user'
       x-go-type: models.Users
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/userlists:
     get:

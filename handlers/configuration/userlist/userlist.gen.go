@@ -16,7 +16,7 @@ import (
 
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/go-chi/chi/v5"
-	"github.com/haproxytech/client-native/v6/models"
+	"github.com/haproxytech/client-native/v35/models"
 	"github.com/oapi-codegen/runtime"
 )
 
@@ -972,30 +972,30 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"7Fhdb9s6Ev0rBHcf7chNiwXWb2nT3ZuXi6D34+WiCMbkyGIvRaokFdcI9N8vSH3HcmKnduKmekosUcMz",
-	"w5kzw3NHmU4zrVA5S+d31KDNtLIYftgMmYgFAye0ukk1R2lvmE5TrW6ahfXzC2kQ+PrjN2FLU0wrh8r5",
-	"fyHLZGUm+mK1CsZZgin4//5tMKZz+q+ohRKVb220FwQ0RhtaFMWEcrTMiMx/Ref09wRJZQk5MWh1bhgS",
-	"KCETLDFPaILA0QT0H7SKxTI3YePpn2isKHH3LfeWkVhIJLfV2knHRbfOkM6pdUaopUdYTPaL7nvgn/Br",
-	"jtadWGjfgw9oieyUA3iJMeTSfQx+nFYI/48KDUhSYjvlIP6q3f90rviPUd4rsERpR+IA+VnjWtSv9+dR",
-	"rDO0sqoXX5D52vo2Xepp9bBce1ZnTPNqKtJMm3AoGbiEzulSuCRfnDGdRglkRn9bO2RJxKRA5aYKnLjF",
-	"6PY/UWmReuS5xV0B/OGXHmN/KUqm2xFDWH4sHOEMhcPUPpbODfJiUiMHY2D9MHB7FOT7od4d8aHRerxC",
-	"xXqz+i4Uubi+IrE2JAUFS6GW5JeLa2+T1JEmoHj4QVi3Vu0ZnVAnnPTg628uwQG5lqAw2J2STubUZT2n",
-	"PhI6QwWZoHP69mx29oZOgnchkJFFcysY2tq9qLdx1EuaJbpNtz6hy42yBBQJoSY6JiBl4wDyxrvghs6w",
-	"tH3FQ7Nw3bzJwECKLhz3X/d3urr0tl2CxBlQFph/TlYJGiQrz4/KEacJcB4WNRudkQ+gPHMu0EPh/hNV",
-	"Mx8RtiVbj0/4rb7maHzSKEh9yDv73Qj+IFlONlAr7qkSLREl+Ao3xDEyZ8Ojlu1ZImTL+ZaAJSuUcguu",
-	"OJfyxmIw2EPFy/GAzmOQFptaWGgtERQtis+T/mx8PpsdrAu2OTPQ3H7LGUNr41y2B/TcQ0ITnWE/msBE",
-	"Tx/J/DY2T1Mw66ZGeiWSd7LewdLnO20K+HMxoZm2A9V2wbklQBSuWs5wOiQR2wjIZrl9MAgOO0TxCguu",
-	"yphyZ8+2LEH2t2fbfoQqPMNguw53AU96bxKwRDhL9Ko1t8WjB3JTKIdLNIPkEROLbkK4JuB9YUgMSg08",
-	"PPKoVyBc8LKbAsirZVOOEtb7ugiWsATU0nNWfx0YDLsGckBOuDDInFz7NOhFd1sYgg83Jbj9GOtHItZw",
-	"f3yv+frgnFpSqt9BGOR07kyOxQaXvznSvv0DqGmEsMAq3I8a57PzZ9m7z/5lthJgDDOHPExRZY7Vl3m8",
-	"d2P6VJbH1SWdb2e95lsykLBDjeXdbLbNqSc2lY5QEuz/98D2+zLXS/TGC84JNM1ssBv6CZ1pjktU0+pM",
-	"pgvN19OqWjk4CFZ3nmajO/9pUR6+RIebaXAZntsONhIbnQ602sU6NAFvcbPjlmZ27bhNSQXPKm4KV5GG",
-	"mqo3fQrYbyId2/rY1k+lrW9eRM4fm/VPhe3PZ+/ofGsFl7zCS9p+d2A+bZTLl2DsktIeI+1i8rBeoBW2",
-	"zLoHoXYUg5FNR1XiINPkKYgSr4wkasnjEZLYcWjbX34MX5EFSq2C0lqJJG1O17i2MsyjeuQ1GFSuJbEu",
-	"y9wriU4QXjvVHLuGR1XxEVXxvqK4u5q4T5G0SuJYJuP9ZrzfvIAe+BJa4DYd8Jga4Kj//Rz630bfOqju",
-	"Z6M7/2dP3a/V/Dabor+n1iYfEv52uaY2hoavqZ2339EYx048duJRaXxNSuPPojIOXWl2Uhefzt+VCjCS",
-	"90+tNoxq4fOrhYP6RT5Y7JkE1s5qQj2p0iszY7WPo9o4qo2iyfM0kcAkpmSeUTU5smryynplSJrvFE28",
-	"STS3dZvLjaRzGt2+pcXn4p8BAA==",
+	"7FhNc9s4Ev0rKOweJVNxsofVzYmzO75MuTIfl6mUqwU0RWRAgAFAKyoX//sUwG+LsiVHshWHJ1sk2Hjd",
+	"6H7deHeU6TTTCpWzdH5HDdpMK4vhh82QiVgwcEKrm1RzlPaG6TTV6qZZWD+/kAaBrz9+E7Y0xbRyqJz/",
+	"F7JMVmaiL1arYJwlmIL/798GYzqn/4paKFH51kZ7QUBjtKFFUUwoR8uMyPxXdE5/T5BUlpATg1bnhiGB",
+	"EjLBEvOEJggcTUD/QatYLHMTNp7+icaKEnffcm8ZiYVEclutnXRcdOsM6ZxaZ4RaeoTFZL/ovgf+Cb/m",
+	"aN2JhfY9+ICWyE45gJcYQy7dx+DHaYXw/6jQgCQltlMO4q/a/U/niv8Y5b0CS5R2JA6QnzWuRf16fx7F",
+	"OkMrq3rxBZmvrW/TpZ5WD8u1Z3XGNK+mIs20CYeSgUvonC6FS/LFGdNplEBm9Le1Q5ZETApUbqrAiVuM",
+	"bt/+JypNUg89t7grgj/80qMAkKLkuh1BhOVHAxKOUThM7WMZ3UAvJjV0MAbWDyO3x4G+H+zdIR8crgcs",
+	"VKw3S/BCkYvrKxJrQ1JQsBRqSX65uPZGSR1rAoqHH4R1C9ae0Ql1wkmPvv7mEhyQawkKg90p6SRPXdtz",
+	"6kOhM1SQCTqnb89mZ2/oJLgXIhlZNLeCoa39i3obR720WaLbdOsTutwoS0CREGuiYwJSNg4gb7wLbugM",
+	"S9tXPHQM182cDAyk6MJ5/3V/p6tLb9slSJwBZYH552SVoEGy8iSpHHGaAOdhUbPRGfkAytPnAj0U7j9R",
+	"Nf0RYVvG9fiE3+prjsZnjYLUh7yz343gDzLmZAO14p4v0RJRgq9wQxwjczY8aimfJUK2xG8JWLJCKbfg",
+	"inMpbywGgz1UvJwR6DwGabEphoXWEkHRovg86Q/I57PZwVphmzMDHe63nDG0Ns5le0DPPSk00Rn2owlM",
+	"9PS5zG9j8zQFs25qpFcieSfrHSx9vtOmgD8XE5ppO1BtF5xbAkThquUMp0MSsY2AbJbbB4PgsEMUr7Dg",
+	"qowpd/ZsyxJkf3u27UeowjMMtutwF/Ck9yYBS4SzRK9ac1s8eiA3hXK4RDNIHjGx6CaEawLeF4bEoNTA",
+	"wyOPegXCBS+7KYC8WjblKGG9r4tgCUtALT1n9deBwbBrIAfkhAuDzMm1T4NedLeFIfhwU4Lbj7F+JGIN",
+	"l8j3mq8PzqklpfodhEFO587kWGxw+Zsj7ds/gJpGCAuswv2ocT47f5a9++xfZisBxjBzyMMUVeZYfaPH",
+	"e9emT2V5XF3S+XbWa74lAwk71FjezWbbnHpiU+moJcH+fw9sv691vURvvOCcQNPMBruhH9GZ5rhENa3O",
+	"ZLrQfD2tqpWDg2B152k2uvOfFuXhS3S4mQaX4bntYCOx0elAq12sQxPwFjc7bmlm147blFTwrOKmcBdp",
+	"qKl606eA/SbSsa2Pbf1U2vrmReT8sVn/VNj+fPaOzrdWcMkrvKTtdwfm00a+fAnGLintMdIuJg/rBVph",
+	"y6x7EGpHMRjZdFQlDjJNnoIo8cpIopY8HiGJHYe2/eXH8BVZoNQqKK2VSNLmdI1rK8M8qkdeg0HlWhLr",
+	"ssy9kugE4bVTzbFreFQVH1EV7yuKu6uJ+xRJqySOZTLeb8b7zQvogS+hBW7TAY+pAY7638+h/230rYPq",
+	"fja683/21P1azW+zKfp7am3yIeFvl2tqY2j4mtp5+x2NcezEYycelcbXpDT+LCrj0JVmJ3Xx6fxdqQAj",
+	"ef/UasOoFj6/WjioX+SDxZ5JYO2sJtSTKr0yM1b7OKqNo9oomjxPEwlMYkrmGVWTI6smr6xXhqT5TtHE",
+	"m0RzW7e53Eg6p9HtW1p8Lv4ZAA==",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

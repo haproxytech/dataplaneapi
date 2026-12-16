@@ -24,7 +24,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-openapi/strfmt"
-	"github.com/haproxytech/client-native/v6/models"
+	"github.com/haproxytech/client-native/v35/models"
 	jsoniter "github.com/json-iterator/go"
 
 	"github.com/haproxytech/dataplaneapi/log"

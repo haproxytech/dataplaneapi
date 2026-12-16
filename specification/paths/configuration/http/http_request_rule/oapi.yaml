@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.HTTPRequestRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_request_rules:
       type: array
       items:
         $ref: '#/components/schemas/http_request_rule'
       x-go-type: models.HTTPRequestRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
 {{ range parents }}
   /services/haproxy/configuration/{{ .PathParentType }}/{parent_name}/http_request_rules:

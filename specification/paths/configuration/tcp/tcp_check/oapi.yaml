@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.TCPCheck
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     tcp_checks:
       type: array
       items:
         $ref: '#/components/schemas/tcp_check'
       x-go-type: models.TCPChecks
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
 {{ range parents }}
   /services/haproxy/configuration/{{ .PathParentType }}/{parent_name}/tcp_checks:

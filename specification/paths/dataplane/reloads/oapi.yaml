@@ -9,14 +9,14 @@ components:
       type: object
       x-go-type: models.Reload
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     reloads:
       type: array
       items:
         $ref: '#/components/schemas/reload'
       x-go-type: models.Reloads
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/reloads:
     get:

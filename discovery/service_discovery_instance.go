@@ -19,7 +19,7 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/haproxytech/client-native/v6/configuration"
+	"github.com/haproxytech/client-native/v35/configuration"
 
 	"github.com/haproxytech/dataplaneapi/log"
 	"github.com/haproxytech/dataplaneapi/reload_agent"

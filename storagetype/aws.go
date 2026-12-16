@@ -15,7 +15,7 @@
 
 package storagetype
 
-import "github.com/haproxytech/client-native/v6/models"
+import "github.com/haproxytech/client-native/v35/models"
 
 type (
 	AWSRegions    []*models.AwsRegion

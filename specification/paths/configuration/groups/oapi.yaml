@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.Group
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     groups:
       type: array
       items:
         $ref: '#/components/schemas/group'
       x-go-type: models.Groups
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/groups:
     get:

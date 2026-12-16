@@ -11,7 +11,7 @@ components:
       type: object
       x-go-type: models.Error
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
   responses:
     DefaultError:
       description: General Error

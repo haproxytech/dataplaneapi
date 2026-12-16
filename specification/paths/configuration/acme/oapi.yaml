@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.AcmeProvider
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     acme_providers:
       type: array
       items:
         $ref: '#/components/schemas/acme_provider'
       x-go-type: models.AcmeProviders
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/acme:
     get:

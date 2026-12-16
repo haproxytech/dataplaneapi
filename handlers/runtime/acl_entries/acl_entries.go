@@ -18,7 +18,7 @@ import (
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
-	client_native "github.com/haproxytech/client-native/v6"
+	client_native "github.com/haproxytech/client-native/v35"
 
 	"github.com/haproxytech/dataplaneapi/handlers/middleware"
 	"github.com/haproxytech/dataplaneapi/handlers/respond"

@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.SSLFrontUse
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_front_uses:
       type: array
       items:
         $ref: '#/components/schemas/ssl_front_use'
       x-go-type: models.SSLFrontUses
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
 {{ range parents }}
   /services/haproxy/configuration/{{ .PathParentType }}/{parent_name}/ssl_front_uses:

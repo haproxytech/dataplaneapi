@@ -100,7 +100,7 @@ components:
       type: object
       x-go-type: models.ACL
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     acl_file:
       description: ACL File
       properties:
@@ -114,7 +114,7 @@ components:
       type: object
       x-go-type: models.ACLFile
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     acl_file_entry:
       description: One ACL File Entry
       properties:
@@ -127,7 +127,7 @@ components:
       type: object
       x-go-type: models.ACLFileEntry
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     acl_files:
       description: Array of runtime acl files
       items:
@@ -136,7 +136,7 @@ components:
       type: array
       x-go-type: models.ACLFiles
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     acl_files_entries:
       description: Array of entries of one runtime acl file
       items:
@@ -145,7 +145,7 @@ components:
       type: array
       x-go-type: models.ACLFilesEntries
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     acls:
       description: HAProxy ACL lines array (corresponds to acl directives)
       items:
@@ -154,7 +154,7 @@ components:
       type: array
       x-go-type: models.Acls
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     acme_certificate_status:
       description: Status of a single ACME certificate from runtime.
       properties:
@@ -297,7 +297,7 @@ components:
       type: object
       x-go-type: models.AcmeProvider
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     acme_providers:
       description: List of ACME sections.
       items:
@@ -305,7 +305,7 @@ components:
       type: array
       x-go-type: models.AcmeProviders
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     acme_status:
       description: Status of all the ACME certificates from runtime.
       items:
@@ -314,7 +314,7 @@ components:
       type: array
       x-go-type: models.AcmeStatus
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     awsFilters:
       properties:
         key:
@@ -408,7 +408,7 @@ components:
       type: object
       x-go-type: models.AwsRegion
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     awsRegions:
       description: AWS regions array
       items:
@@ -417,7 +417,7 @@ components:
       type: array
       x-go-type: models.AwsRegions
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     backend:
       allOf:
         - $ref: '#/components/schemas/backend_base'
@@ -469,7 +469,7 @@ components:
       x-go-name: Backend
       x-go-type: models.Backend
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     backend_base:
       additionalProperties: false
       description: HAProxy backend configuration
@@ -1034,7 +1034,7 @@ components:
       type: object
       x-go-type: models.BackendSwitchingRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     backend_switching_rules:
       description: HAProxy backend switching rules array (corresponds to use_backend directives)
       items:
@@ -1043,7 +1043,7 @@ components:
       type: array
       x-go-type: models.BackendSwitchingRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     backends:
       description: HAProxy backends array
       items:
@@ -1052,7 +1052,7 @@ components:
       type: array
       x-go-type: models.Backends
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     balance:
       properties:
         algorithm:
@@ -1186,7 +1186,7 @@ components:
       title: Bind
       x-go-type: models.Bind
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     bind_params:
       properties:
         accept_netscaler_cip:
@@ -1615,7 +1615,7 @@ components:
       type: array
       x-go-type: models.Binds
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     cache:
       description: HAPRoxy Cache section
       properties:
@@ -1664,7 +1664,7 @@ components:
       type: object
       x-go-type: models.Cache
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     caches:
       description: HAProxy caches array
       items:
@@ -1673,7 +1673,7 @@ components:
       type: array
       x-go-type: models.Caches
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     capture:
       properties:
         length:
@@ -1693,7 +1693,7 @@ components:
       type: object
       x-go-type: models.Capture
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     captures:
       items:
         $ref: '#/components/schemas/capture'
@@ -1701,7 +1701,7 @@ components:
       type: array
       x-go-type: models.Captures
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     compression:
       properties:
         algo-req:
@@ -1917,7 +1917,7 @@ components:
       type: object
       x-go-type: models.Consul
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     consuls:
       description: Consuls array
       items:
@@ -1926,7 +1926,7 @@ components:
       type: array
       x-go-type: models.Consuls
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     cookie:
       properties:
         attr:
@@ -2060,7 +2060,7 @@ components:
       type: object
       x-go-type: models.CrtLoad
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     crt_loads:
       description: List of certificates to load from a Certificate Store
       items:
@@ -2068,7 +2068,7 @@ components:
       type: array
       x-go-type: models.CrtLoads
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
       x-omitempty: true
     crt_store:
       allOf:
@@ -2083,7 +2083,7 @@ components:
       x-go-name: CrtStore
       x-go-type: models.CrtStore
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     crt_store_base:
       additionalProperties: false
       description: Storage mechanism to load and store certificates used in the configuration
@@ -2111,7 +2111,7 @@ components:
       type: array
       x-go-type: models.CrtStores
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     debug_options:
       properties:
         anonkey:
@@ -2210,7 +2210,7 @@ components:
       title: Default Server
       x-go-type: models.DefaultServer
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     default_servers:
       description: HAProxy default servers array
       items:
@@ -2219,7 +2219,7 @@ components:
       type: array
       x-go-type: models.DefaultServers
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     defaults:
       allOf:
         - $ref: '#/components/schemas/defaults_base'
@@ -2261,7 +2261,7 @@ components:
       x-go-name: Defaults
       x-go-type: models.Defaults
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     defaults_base:
       additionalProperties: false
       description: HAProxy defaults configuration
@@ -2840,7 +2840,7 @@ components:
       type: array
       x-go-type: models.DefaultsSections
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     device_atlas_options:
       properties:
         json_file:
@@ -2890,7 +2890,7 @@ components:
       type: object
       x-go-type: models.DgramBind
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     dgram_binds:
       description: HAProxy dgram bind array
       items:
@@ -2899,7 +2899,7 @@ components:
       type: array
       x-go-type: models.DgramBinds
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     email_alert:
       description: Send emails for important log messages.
       properties:
@@ -2964,7 +2964,7 @@ components:
       type: array
       x-go-type: models.Endpoints
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     environment_options:
       properties:
         presetenv:
@@ -3028,7 +3028,7 @@ components:
       type: object
       x-go-type: models.Error
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     errorfile:
       properties:
         code:
@@ -3129,7 +3129,7 @@ components:
       x-go-name: FCGIApp
       x-go-type: models.FCGIApp
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     fcgi_app_base:
       description: HAProxy FastCGI application configuration
       properties:
@@ -3201,7 +3201,7 @@ components:
       type: array
       x-go-type: models.FCGIApps
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     fcgi_log_stderr:
       description: |-
         Enables logging of STDERR messages that the FastCGI application reports.
@@ -3513,7 +3513,7 @@ components:
       type: object
       x-go-type: models.Filter
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     filter_config:
       additionalProperties: false
       description: HAProxy filter instance configuration
@@ -3700,7 +3700,7 @@ components:
       type: object
       x-go-type: models.FilterConfig
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     filter_configs:
       description: HAProxy filter configurations array (corresponds to filter-config directive)
       items:
@@ -3709,7 +3709,7 @@ components:
       type: array
       x-go-type: models.FilterConfigs
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     filter_rule:
       additionalProperties: false
       description: Ordered filter enable or disable operation
@@ -3740,7 +3740,7 @@ components:
       type: object
       x-go-type: models.FilterRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     filter_rules:
       description: HAProxy filter enable/disable rules array (corresponds to filter-enable and filter-disable directives)
       items:
@@ -3749,7 +3749,7 @@ components:
       type: array
       x-go-type: models.FilterRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     filter_selector:
       additionalProperties: false
       description: Filter class or class/instance reference
@@ -3813,7 +3813,7 @@ components:
       type: object
       x-go-type: models.FilterSequence
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     filter_sequence_rule:
       additionalProperties: false
       properties:
@@ -3839,7 +3839,7 @@ components:
       type: array
       x-go-type: models.FilterSequences
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     filters:
       description: HAProxy filters array (corresponds to filter directive)
       items:
@@ -3848,7 +3848,7 @@ components:
       type: array
       x-go-type: models.Filters
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     force_be_switch:
       description: |
         Allow content switching to select a backend instance even if it is
@@ -3877,7 +3877,7 @@ components:
       x-go-name: ForceBeSwitch
       x-go-type: models.ForceBeSwitch
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     force_be_switches:
       items:
         $ref: '#/components/schemas/force_be_switch'
@@ -3885,7 +3885,7 @@ components:
       x-go-name: ForceBeSwitches
       x-go-type: models.ForceBeSwitches
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
       x-omitempty: true
     forwarded:
       description: Controls insertion of the HTTP Forwarded header field.
@@ -3997,7 +3997,7 @@ components:
       x-go-name: Frontend
       x-go-type: models.Frontend
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     frontend_base:
       additionalProperties: false
       description: HAProxy frontend configuration
@@ -4394,7 +4394,7 @@ components:
       type: array
       x-go-type: models.Frontends
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     general_file:
       description: General use file
       properties:
@@ -4414,7 +4414,7 @@ components:
       type: object
       x-go-type: models.GeneralFile
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     general_files:
       description: Array of general use files
       items:
@@ -4423,7 +4423,7 @@ components:
       type: array
       x-go-type: models.GeneralFiles
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     global:
       allOf:
         - $ref: '#/components/schemas/global_base'
@@ -4436,7 +4436,7 @@ components:
       x-go-name: Global
       x-go-type: models.Global
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     global_base:
       additionalProperties: false
       description: HAProxy global configuration
@@ -4952,7 +4952,7 @@ components:
       type: object
       x-go-type: models.Group
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     groups:
       description: HAProxy userlist groups array
       items:
@@ -4961,7 +4961,7 @@ components:
       type: array
       x-go-type: models.Groups
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     hash_type:
       properties:
         function:
@@ -4993,19 +4993,19 @@ components:
       type: object
       x-go-type: models.Health
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     health_check:
       type: object
       x-go-type: models.HealthCheck
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     health_checks:
       items:
         $ref: '#/components/schemas/health_check'
       type: array
       x-go-type: models.Healthchecks
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     healthcheck:
       allOf:
         - $ref: '#/components/schemas/healthcheck_base'
@@ -5384,7 +5384,7 @@ components:
       type: object
       x-go-type: models.HTTPAfterResponseRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_after_response_rules:
       description: HAProxy HTTP after response rules array (corresponds to http-after-response directives)
       items:
@@ -5393,7 +5393,7 @@ components:
       type: array
       x-go-type: models.HTTPAfterResponseRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_check:
       properties:
         addr:
@@ -5671,7 +5671,7 @@ components:
       type: object
       x-go-type: models.HTTPCheck
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_checks:
       items:
         $ref: '#/components/schemas/http_check'
@@ -5679,7 +5679,7 @@ components:
       type: array
       x-go-type: models.HTTPChecks
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_client_options:
       properties:
         resolvers_disabled:
@@ -5819,7 +5819,7 @@ components:
       type: object
       x-go-type: models.HTTPErrorRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_error_rules:
       description: HAProxy HTTP error rules array (corresponds to http-error directives)
       items:
@@ -5828,7 +5828,7 @@ components:
       type: array
       x-go-type: models.HTTPErrorRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_errors_section:
       additionalProperties: false
       description: A globally declared group of HTTP errors
@@ -5858,7 +5858,7 @@ components:
       type: object
       x-go-type: models.HTTPErrorsSection
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_errors_sections:
       description: An array of HAProxy http-error sections
       items:
@@ -5867,7 +5867,7 @@ components:
       type: array
       x-go-type: models.HTTPErrorsSections
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_hardening:
       description: Defines a named HTTP hardening profile.
       properties:
@@ -6020,7 +6020,7 @@ components:
       type: object
       x-go-type: models.HTTPHardening
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_hardenings:
       description: List of HTTP hardening profiles
       items:
@@ -6028,7 +6028,7 @@ components:
       type: array
       x-go-type: models.HTTPHardenings
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_request_rule:
       additionalProperties: false
       description: HAProxy HTTP request rule configuration (corresponds to http-request directives)
@@ -6816,7 +6816,7 @@ components:
       type: object
       x-go-type: models.HTTPRequestRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_request_rules:
       description: HAProxy HTTP request rules array (corresponds to http-request directives)
       items:
@@ -6825,7 +6825,7 @@ components:
       type: array
       x-go-type: models.HTTPRequestRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_response_rule:
       additionalProperties: false
       description: HAProxy HTTP response rule configuration (corresponds to http-response directives)
@@ -7429,7 +7429,7 @@ components:
       type: object
       x-go-type: models.HTTPResponseRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_response_rules:
       description: HAProxy HTTP response rules array (corresponds to http-response directives)
       items:
@@ -7438,7 +7438,7 @@ components:
       type: array
       x-go-type: models.HTTPResponseRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     httpchk_params:
       properties:
         host:
@@ -7528,7 +7528,7 @@ components:
       type: object
       x-go-type: models.Info
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     jwt_options:
       properties:
         allow_none_alg:
@@ -7562,7 +7562,7 @@ components:
       x-go-name: LogForward
       x-go-type: models.LogForward
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     log_forward_base:
       additionalProperties: false
       description: HAProxy log forward configuration
@@ -7612,7 +7612,7 @@ components:
       type: array
       x-go-type: models.LogForwards
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     log_profile:
       description: Defines a logging profile for one or more steps.
       properties:
@@ -7634,7 +7634,7 @@ components:
       type: object
       x-go-type: models.LogProfile
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     log_profile_step:
       description: Defines what to log for a given step.
       properties:
@@ -7688,7 +7688,7 @@ components:
       type: array
       x-go-type: models.LogProfiles
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     log_target:
       additionalProperties: false
       description: Per-instance logging of events and traffic.
@@ -7843,7 +7843,7 @@ components:
       type: object
       x-go-type: models.LogTarget
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     log_targets:
       description: HAProxy log target array (corresponds to log directives)
       items:
@@ -7852,7 +7852,7 @@ components:
       type: array
       x-go-type: models.LogTargets
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     loggers_section:
       allOf:
         - $ref: '#/components/schemas/loggers_section_base'
@@ -7865,7 +7865,7 @@ components:
       x-go-name: LoggersSection
       x-go-type: models.LoggersSection
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     loggers_section_base:
       additionalProperties: false
       description: |
@@ -7890,7 +7890,7 @@ components:
       type: array
       x-go-type: models.LoggersSections
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     lua_options:
       properties:
         load_per_thread:
@@ -7933,7 +7933,7 @@ components:
       type: array
       x-go-type: models.MailerEntries
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     mailer_entry:
       description: Mailer entry of a Mailers section
       properties:
@@ -7958,7 +7958,7 @@ components:
       type: object
       x-go-type: models.MailerEntry
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     mailers_section:
       allOf:
         - $ref: '#/components/schemas/mailers_section_base'
@@ -7972,7 +7972,7 @@ components:
       x-go-name: MailersSection
       x-go-type: models.MailersSection
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     mailers_section_base:
       additionalProperties: false
       description: A list of SMTP servers used by HAProxy to send emails.
@@ -8002,7 +8002,7 @@ components:
       type: array
       x-go-type: models.MailersSections
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     map:
       description: Map File
       properties:
@@ -8022,7 +8022,7 @@ components:
       type: object
       x-go-type: models.Map
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     map_entries:
       description: Entries of one runtime map
       items:
@@ -8031,7 +8031,7 @@ components:
       type: array
       x-go-type: models.MapEntries
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     map_entry:
       description: One Map Entry
       properties:
@@ -8046,7 +8046,7 @@ components:
       type: object
       x-go-type: models.MapEntry
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     maps:
       description: Array of runtime map files
       items:
@@ -8055,7 +8055,7 @@ components:
       type: array
       x-go-type: models.Maps
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     monitor_fail:
       properties:
         cond:
@@ -8114,7 +8114,7 @@ components:
       type: object
       x-go-type: models.Nameserver
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     nameservers:
       description: Nameservers array
       items:
@@ -8123,7 +8123,7 @@ components:
       type: array
       x-go-type: models.Nameservers
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     native_stat:
       description: Current stats for one object.
       properties:
@@ -8641,7 +8641,7 @@ components:
       type: object
       x-go-type: models.NativeStats
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
       x-omitempty: true
     ocsp_update_options:
       properties:
@@ -8718,7 +8718,7 @@ components:
       type: array
       x-go-type: models.PeerEntries
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     peer_entry:
       description: Peer Entry from peers table
       properties:
@@ -8746,7 +8746,7 @@ components:
       type: object
       x-go-type: models.PeerEntry
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     peer_section:
       allOf:
         - $ref: '#/components/schemas/peer_section_base'
@@ -8771,7 +8771,7 @@ components:
       x-go-name: PeerSection
       x-go-type: models.PeerSection
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     peer_section_base:
       additionalProperties: false
       description: HAProxy peer_section configuration
@@ -8809,7 +8809,7 @@ components:
       type: array
       x-go-type: models.PeerSections
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     performance_options:
       properties:
         busy_polling:
@@ -8933,7 +8933,7 @@ components:
       type: object
       x-go-type: models.ProcessInfo
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
       x-omitempty: true
     process_info_item:
       properties:
@@ -9207,7 +9207,7 @@ components:
       x-go-name: QUICInitialRule
       x-go-type: models.QUICInitialRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     quic_initial_rules:
       items:
         $ref: '#/components/schemas/quic_initial_rule'
@@ -9216,7 +9216,7 @@ components:
       x-go-name: QUICInitialRules
       x-go-type: models.QUICInitialRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     redispatch:
       properties:
         enabled:
@@ -9253,7 +9253,7 @@ components:
       type: object
       x-go-type: models.Reload
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     reloads:
       description: HAProxy reloads array
       items:
@@ -9262,7 +9262,7 @@ components:
       type: array
       x-go-type: models.Reloads
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     resolver:
       allOf:
         - $ref: '#/components/schemas/resolver_base'
@@ -9276,7 +9276,7 @@ components:
       x-go-name: Resolver
       x-go-type: models.Resolver
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     resolver_base:
       description: Runtime DNS configuration
       properties:
@@ -9353,7 +9353,7 @@ components:
       type: array
       x-go-type: models.Resolvers
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     return_header:
       properties:
         fmt:
@@ -9378,7 +9378,7 @@ components:
       x-go-name: Ring
       x-go-type: models.Ring
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ring_base:
       additionalProperties: false
       description: HAProxy ring configuration
@@ -9441,7 +9441,7 @@ components:
       type: array
       x-go-type: models.Rings
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     runtime_add_server:
       description: Settable properties when adding a new server using HAProxy's runtime.
       properties:
@@ -9816,7 +9816,7 @@ components:
       type: object
       x-go-type: models.RuntimeAddServer
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     runtime_server:
       description: Runtime transient server properties
       example:
@@ -9934,7 +9934,7 @@ components:
       type: object
       x-go-type: models.RuntimeServer
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     runtime_servers:
       description: HAProxy runtime servers array
       items:
@@ -9943,7 +9943,7 @@ components:
       type: array
       x-go-type: models.RuntimeServers
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     server:
       allOf:
         - $ref: '#/components/schemas/server_params'
@@ -9977,7 +9977,7 @@ components:
       title: Server
       x-go-type: models.Server
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     server_params:
       properties:
         agent-addr:
@@ -10610,7 +10610,7 @@ components:
       type: object
       x-go-type: models.ServerSwitchingRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     server_switching_rules:
       description: HAProxy backend server switching rules array (corresponds to use-server directives)
       items:
@@ -10619,7 +10619,7 @@ components:
       type: array
       x-go-type: models.ServerSwitchingRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     server_template:
       allOf:
         - $ref: '#/components/schemas/server_params'
@@ -10656,7 +10656,7 @@ components:
       title: Server template
       x-go-type: models.ServerTemplate
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     server_templates:
       description: HAProxy backend server templates array
       items:
@@ -10665,7 +10665,7 @@ components:
       type: array
       x-go-type: models.ServerTemplates
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     servers:
       description: HAProxy backend servers array
       items:
@@ -10674,7 +10674,7 @@ components:
       type: array
       x-go-type: models.Servers
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     site:
       additionalProperties: false
       description: |
@@ -10789,7 +10789,7 @@ components:
       type: object
       x-go-type: models.Site
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     sites:
       description: |
         Sites array. Sites are considered as one service and all farms connected to that service.
@@ -10802,7 +10802,7 @@ components:
       type: array
       x-go-type: models.Sites
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     smtpchk_params:
       properties:
         domain:
@@ -10929,7 +10929,7 @@ components:
       type: object
       x-go-type: models.SpoeAgent
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     spoe_agents:
       description: SPOE Agents of one scope in SPOE file
       items:
@@ -10938,7 +10938,7 @@ components:
       type: array
       x-go-type: models.SpoeAgents
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     spoe_files:
       description: SPOE files
       items:
@@ -10947,7 +10947,7 @@ components:
       type: array
       x-go-type: models.SpoeFiles
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
       x-omitempty: true
     spoe_group:
       description: SPOE group section configuration
@@ -10962,7 +10962,7 @@ components:
       type: object
       x-go-type: models.SpoeGroup
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     spoe_groups:
       description: SPOE Groups of one scope in SPOE file
       items:
@@ -10971,7 +10971,7 @@ components:
       type: array
       x-go-type: models.SpoeGroups
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     spoe_message:
       description: SPOE message section configuration
       properties:
@@ -11015,7 +11015,7 @@ components:
       type: object
       x-go-type: models.SpoeMessage
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     spoe_messages:
       description: SPOE Messages of one scope in SPOE file
       items:
@@ -11024,14 +11024,14 @@ components:
       type: array
       x-go-type: models.SpoeMessages
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     spoe_scope:
       description: SPOE scope name
       title: SPOE scope
       type: string
       x-go-type: models.SpoeScope
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     spoe_scopes:
       description: All SPOE Scopes
       items:
@@ -11040,7 +11040,7 @@ components:
       type: array
       x-go-type: models.SpoeScopes
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     spoe_transaction:
       description: SPOE configuration transaction
       example:
@@ -11063,7 +11063,7 @@ components:
       type: object
       x-go-type: models.SpoeTransaction
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     spoe_transactions:
       description: SPOE Configuration transactions array
       items:
@@ -11072,7 +11072,7 @@ components:
       type: array
       x-go-type: models.SpoeTransactions
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_ca_file:
       description: A file containing one or more SSL/TLS certificates and keys
       properties:
@@ -11086,7 +11086,7 @@ components:
       type: object
       x-go-type: models.SslCaFile
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_ca_files:
       description: Array of SSL CA files
       items:
@@ -11095,7 +11095,7 @@ components:
       type: array
       x-go-type: models.SslCaFiles
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_certificate:
       description: A file containing one or more SSL/TLS certificates and keys
       properties:
@@ -11177,7 +11177,7 @@ components:
       type: object
       x-go-type: models.SslCertificate
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_certificate_id:
       description: SSL Certificate ID
       properties:
@@ -11207,7 +11207,7 @@ components:
       type: array
       x-go-type: models.SslCertificates
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_crl:
       description: A file containing one or more SSL/TLS CRLs
       properties:
@@ -11225,7 +11225,7 @@ components:
       type: array
       x-go-type: models.SslCrlEntries
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_crl_entry:
       description: A certificate revocation list entry.
       properties:
@@ -11267,7 +11267,7 @@ components:
       type: array
       x-go-type: models.SslCrls
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_crt_list:
       description: SSL Crt List file
       properties:
@@ -11277,7 +11277,7 @@ components:
       type: object
       x-go-type: models.SslCrtList
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_crt_list_entries:
       description: Array of SSL Crt List Entry
       items:
@@ -11286,7 +11286,7 @@ components:
       type: array
       x-go-type: models.SslCrtListEntries
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_crt_list_entry:
       description: SSL Crt List Entry
       properties:
@@ -11308,7 +11308,7 @@ components:
       type: object
       x-go-type: models.SslCrtListEntry
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_crt_list_file:
       description: A file referencing one or more certificates with their configuration.
       properties:
@@ -11326,7 +11326,7 @@ components:
       type: object
       x-go-type: models.SslCrtListFile
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_crt_list_files:
       description: List of SSL certificate list files (crt-list)
       items:
@@ -11335,7 +11335,7 @@ components:
       type: array
       x-go-type: models.SslCrtListFiles
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_crt_lists:
       description: Array of SSL Crt List
       items:
@@ -11344,7 +11344,7 @@ components:
       type: array
       x-go-type: models.SslCrtLists
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_front_use:
       description: Assign a certificate to the current frontend
       properties:
@@ -11429,7 +11429,7 @@ components:
       x-go-name: SSLFrontUse
       x-go-type: models.SSLFrontUse
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_front_uses:
       items:
         $ref: '#/components/schemas/ssl_front_use'
@@ -11437,7 +11437,7 @@ components:
       x-go-name: SSLFrontUses
       x-go-type: models.SSLFrontUses
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
       x-omitempty: true
     ssl_ocsp_response:
       description: SSL OCSP Response
@@ -11796,7 +11796,7 @@ components:
       type: object
       x-go-type: models.StickRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     stick_rules:
       description: HAProxy backend stick rules array (corresponds to stick store-request, stick match, stick on, stick store-response)
       items:
@@ -11805,7 +11805,7 @@ components:
       type: array
       x-go-type: models.StickRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     stick_table:
       description: Stick Table Information
       properties:
@@ -11883,7 +11883,7 @@ components:
       type: object
       x-go-type: models.StickTable
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     stick_table_entries:
       description: Entries of one runtime stick table
       items:
@@ -11892,7 +11892,7 @@ components:
       type: array
       x-go-type: models.StickTableEntries
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     stick_table_entry:
       description: One entry in stick table
       properties:
@@ -12002,7 +12002,7 @@ components:
       type: object
       x-go-type: models.StickTableEntry
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     stick_tables:
       description: Array of runtime stick tables
       items:
@@ -12011,7 +12011,7 @@ components:
       type: array
       x-go-type: models.StickTables
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     table:
       properties:
         expire:
@@ -12056,7 +12056,7 @@ components:
       type: object
       x-go-type: models.StickTable
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     tables:
       description: HAProxy table array
       items:
@@ -12065,7 +12065,7 @@ components:
       type: array
       x-go-type: models.StickTables
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     tcp_check:
       properties:
         action:
@@ -12320,7 +12320,7 @@ components:
       type: object
       x-go-type: models.TCPCheck
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     tcp_checks:
       items:
         $ref: '#/components/schemas/tcp_check'
@@ -12328,7 +12328,7 @@ components:
       type: array
       x-go-type: models.TCPChecks
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     tcp_request_rule:
       additionalProperties: false
       description: HAProxy TCP Request Rule configuration (corresponds to tcp-request)
@@ -12891,7 +12891,7 @@ components:
       type: object
       x-go-type: models.TCPRequestRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     tcp_request_rules:
       description: HAProxy TCP request rules array (corresponds to tcp-request directive)
       items:
@@ -12900,7 +12900,7 @@ components:
       type: array
       x-go-type: models.TCPRequestRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     tcp_response_rule:
       additionalProperties: false
       description: HAProxy TCP Response Rule configuration (corresponds to tcp-response)
@@ -13232,7 +13232,7 @@ components:
       type: object
       x-go-type: models.TCPResponseRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     tcp_response_rules:
       description: HAProxy TCP response rules array (corresponds to tcp-response directive)
       items:
@@ -13241,7 +13241,7 @@ components:
       type: array
       x-go-type: models.TCPResponseRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     trace_entries:
       description: list of entries in a traces section
       items:
@@ -13263,7 +13263,7 @@ components:
       type: object
       x-go-type: models.TraceEntry
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     traces:
       additionalProperties: false
       description: Trace events configuration
@@ -13277,7 +13277,7 @@ components:
       x-go-name: Traces
       x-go-type: models.Traces
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     transaction:
       description: HAProxy configuration transaction
       example:
@@ -13301,7 +13301,7 @@ components:
       type: object
       x-go-type: models.Transaction
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     transactions:
       description: Configuration transactions array
       items:
@@ -13310,7 +13310,7 @@ components:
       type: array
       x-go-type: models.Transactions
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     tune_buffer_options:
       properties:
         buffers_limit:
@@ -14129,7 +14129,7 @@ components:
       type: object
       x-go-type: models.User
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     userlist:
       allOf:
         - $ref: '#/components/schemas/userlist_base'
@@ -14146,7 +14146,7 @@ components:
       x-go-name: Userlist
       x-go-type: models.Userlist
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     userlist_base:
       description: HAProxy configuration of access control
       properties:
@@ -14168,7 +14168,7 @@ components:
       type: array
       x-go-type: models.Userlists
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     users:
       description: HAProxy userlist users array
       items:
@@ -14177,7 +14177,7 @@ components:
       type: array
       x-go-type: models.Users
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     wurfl_options:
       properties:
         cache_size:

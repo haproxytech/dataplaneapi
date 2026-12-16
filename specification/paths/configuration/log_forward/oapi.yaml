@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.LogForward
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     log_forwards:
       type: array
       items:
         $ref: '#/components/schemas/log_forward'
       x-go-type: models.LogForwards
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/log_forwards:
     get:

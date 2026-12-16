@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.QUICInitialRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     quic_initial_rules:
       type: array
       items:
         $ref: '#/components/schemas/quic_initial_rule'
       x-go-type: models.QUICInitialRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
 {{ range parents }}
   /services/haproxy/configuration/{{ .PathParentType }}/{parent_name}/quic_initial_rules:

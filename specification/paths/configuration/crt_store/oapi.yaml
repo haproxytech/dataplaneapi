@@ -10,26 +10,26 @@ components:
       type: object
       x-go-type: models.CrtStore
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     crt_stores:
       type: array
       items:
         $ref: '#/components/schemas/crt_store'
       x-go-type: models.CrtStores
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     crt_load:
       type: object
       x-go-type: models.CrtLoad
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     crt_loads:
       type: array
       items:
         $ref: '#/components/schemas/crt_load'
       x-go-type: models.CrtLoads
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/crt_stores:
     get:

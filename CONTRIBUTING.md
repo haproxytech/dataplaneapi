@@ -17,7 +17,7 @@ make generate-native
 
 `make specification` is the main step: it installs the pinned [oapi-codegen](https://github.com/oapi-codegen/oapi-codegen) into `bin/` and runs `cmd/generate/specification`, which combines the OpenAPI 3 spec files under [`specification/`](./specification) and regenerates the chi-based server code.
 
-`make generate-native` regenerates only `embedded_spec.go` from the go-swagger spec in client-native. It needs the `swagger` binary on your `PATH`; `make generate` does the same inside Docker if you don't want to install it. Use `make generate-native` (not the Docker variant) when working against a local client-native checkout (a `replace github.com/haproxytech/client-native/v6 => ../client-native` directive in `go.mod`).
+`make generate-native` regenerates only `embedded_spec.go` from the go-swagger spec in client-native. It needs the `swagger` binary on your `PATH`; `make generate` does the same inside Docker if you don't want to install it. Use `make generate-native` (not the Docker variant) when working against a local client-native checkout (a `replace github.com/haproxytech/client-native/v35 => ../client-native` directive in `go.mod`).
 
 Generated files are marked with a `// Code generated ... DO NOT EDIT.` header and must not be edited by hand — change the specification and regenerate instead.
 

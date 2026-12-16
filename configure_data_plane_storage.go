@@ -4,8 +4,8 @@ import (
 	"os"
 	"path/filepath"
 
-	client_native "github.com/haproxytech/client-native/v6"
-	native_misc "github.com/haproxytech/client-native/v6/misc"
+	client_native "github.com/haproxytech/client-native/v35"
+	native_misc "github.com/haproxytech/client-native/v35/misc"
 	"github.com/haproxytech/dataplaneapi/log"
 )
 

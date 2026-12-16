@@ -9,26 +9,26 @@ components:
       type: object
       x-go-type: models.Map
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     maps:
       type: array
       items:
         $ref: '#/components/schemas/map'
       x-go-type: models.Maps
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     map_entry:
       type: object
       x-go-type: models.MapEntry
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     map_entries:
       type: array
       items:
         $ref: '#/components/schemas/map_entry'
       x-go-type: models.MapEntries
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/runtime/maps:
     get:

@@ -11,7 +11,7 @@ components:
         type: string
       x-go-type: models.SpoeFiles
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/spoe/spoe_files:
     get:

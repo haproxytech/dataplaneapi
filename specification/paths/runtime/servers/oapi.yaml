@@ -9,19 +9,19 @@ components:
       type: object
       x-go-type: models.RuntimeServer
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     runtime_servers:
       type: array
       items:
         $ref: '#/components/schemas/runtime_server'
       x-go-type: models.RuntimeServers
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     runtime_add_server:
       type: object
       x-go-type: models.RuntimeAddServer
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/runtime/backends/{parent_name}/servers:
     get:

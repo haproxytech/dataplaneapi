@@ -10,26 +10,26 @@ components:
       type: object
       x-go-type: models.Resolver
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     resolvers:
       type: array
       items:
         $ref: '#/components/schemas/resolver'
       x-go-type: models.Resolvers
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     nameserver:
       type: object
       x-go-type: models.Nameserver
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     nameservers:
       type: array
       items:
         $ref: '#/components/schemas/nameserver'
       x-go-type: models.Nameservers
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/resolvers:
     get:

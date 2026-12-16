@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.LogTarget
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     log_targets:
       type: array
       items:
         $ref: '#/components/schemas/log_target'
       x-go-type: models.LogTargets
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/global/log_targets:
     get:

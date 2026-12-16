@@ -86,7 +86,7 @@ linters:
       - path: (.+)\.go$
         text: github.com/kballard/go-shellquote" imported but not used
       - path: (.+)\.go$
-        text: github.com/haproxytech/client-native/v6/config-parser/types" imported but not used
+        text: github.com/haproxytech/client-native/v35/config-parser/types" imported but not used
     paths:
       - test
       - third_party$

@@ -11,14 +11,14 @@ components:
         type: object
       x-go-type: models.SslCrlEntries
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     ssl_crls:
       type: array
       items:
         type: object
       x-go-type: models.SslCrls
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/runtime/ssl_crl_files:
     get:

@@ -52,7 +52,7 @@ func init() {
       "url": "https://my.haproxy.com/portal/cust/login",
       "email": "support@haproxy.com"
     },
-    "version": "3.4"
+    "version": "3.5"
   },
   "basePath": "/v3",
   "paths": {
@@ -50466,7 +50466,7 @@ func init() {
       "url": "https://my.haproxy.com/portal/cust/login",
       "email": "support@haproxy.com"
     },
-    "version": "3.4"
+    "version": "3.5"
   },
   "basePath": "/v3",
   "paths": {

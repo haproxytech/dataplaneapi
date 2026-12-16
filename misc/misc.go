@@ -27,9 +27,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/haproxytech/client-native/v6/configuration"
-	client_errors "github.com/haproxytech/client-native/v6/errors"
-	"github.com/haproxytech/client-native/v6/models"
+	"github.com/haproxytech/client-native/v35/configuration"
+	client_errors "github.com/haproxytech/client-native/v35/errors"
+	"github.com/haproxytech/client-native/v35/models"
 	jsoniter "github.com/json-iterator/go"
 
 	"github.com/haproxytech/dataplaneapi/rate"

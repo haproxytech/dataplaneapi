@@ -9,14 +9,14 @@ components:
       type: object
       x-go-type: models.StickTableEntry
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     stick_table_entries:
       type: array
       items:
         $ref: '#/components/schemas/stick_table_entry'
       x-go-type: models.StickTableEntries
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/runtime/stick_tables/{parent_name}/entries:
     get:

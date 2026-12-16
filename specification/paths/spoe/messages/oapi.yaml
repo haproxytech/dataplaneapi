@@ -9,14 +9,14 @@ components:
       type: object
       x-go-type: models.SpoeMessage
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     spoe_messages:
       type: array
       items:
         $ref: '#/components/schemas/spoe_message'
       x-go-type: models.SpoeMessages
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/spoe/spoe_files/{parent_name}/scopes/{scope_name}/messages:
     get:

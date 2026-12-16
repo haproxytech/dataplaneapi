@@ -10,12 +10,12 @@ components:
       type: object
       x-go-type: models.Traces
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     trace_entry:
       type: object
       x-go-type: models.TraceEntry
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/traces:
     get:

@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.Filter
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     filters:
       type: array
       items:
         $ref: '#/components/schemas/filter'
       x-go-type: models.Filters
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
 {{ range parents }}
   /services/haproxy/configuration/{{ .PathParentType }}/{parent_name}/filters:

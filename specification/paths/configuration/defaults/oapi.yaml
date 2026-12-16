@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.Defaults
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     defaults_sections:
       type: array
       items:
         $ref: '#/components/schemas/defaults'
       x-go-type: models.DefaultsSections
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/defaults:
     get:

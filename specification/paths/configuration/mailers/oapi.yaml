@@ -10,26 +10,26 @@ components:
       type: object
       x-go-type: models.MailersSection
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     mailers_sections:
       type: array
       items:
         $ref: '#/components/schemas/mailers_section'
       x-go-type: models.MailersSections
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     mailer_entry:
       type: object
       x-go-type: models.MailerEntry
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     mailer_entries:
       type: array
       items:
         $ref: '#/components/schemas/mailer_entry'
       x-go-type: models.MailerEntries
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/mailers_section:
     get:

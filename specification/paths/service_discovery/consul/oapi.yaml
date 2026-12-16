@@ -9,14 +9,14 @@ components:
       type: object
       x-go-type: models.Consul
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     consuls:
       type: array
       items:
         $ref: '#/components/schemas/consul'
       x-go-type: models.Consuls
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /service_discovery/consul:
     get:

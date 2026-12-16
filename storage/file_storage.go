@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 
 	"github.com/google/renameio"
-	native_misc "github.com/haproxytech/client-native/v6/misc"
+	native_misc "github.com/haproxytech/client-native/v35/misc"
 	jsoniter "github.com/json-iterator/go"
 )
 

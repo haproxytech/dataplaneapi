@@ -20,7 +20,7 @@ import (
 
 	"github.com/jessevdk/go-flags"
 
-	"github.com/haproxytech/client-native/v6/models"
+	"github.com/haproxytech/client-native/v35/models"
 	dpapilog "github.com/haproxytech/dataplaneapi/log"
 	"github.com/haproxytech/dataplaneapi/misc"
 	"github.com/haproxytech/dataplaneapi/storagetype"

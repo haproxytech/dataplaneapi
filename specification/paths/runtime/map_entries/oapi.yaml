@@ -9,14 +9,14 @@ components:
       type: object
       x-go-type: models.MapEntry
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     map_entries:
       type: array
       items:
         $ref: '#/components/schemas/map_entry'
       x-go-type: models.MapEntries
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/runtime/maps/{parent_name}/entries:
     get:

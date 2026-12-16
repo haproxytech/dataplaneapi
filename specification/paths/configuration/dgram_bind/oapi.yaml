@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.DgramBind
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     dgram_binds:
       type: array
       items:
         $ref: '#/components/schemas/dgram_bind'
       x-go-type: models.DgramBinds
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/log_forwards/{parent_name}/dgram_binds:
     get:

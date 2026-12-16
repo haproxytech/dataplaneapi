@@ -128,7 +128,7 @@ func fetchClientNativeSpec(modulePath, version, goModDir string) ([]byte, error)
 }
 
 // rawSpecURL builds the raw-file URL for the spec from a Go module path
-// (e.g. github.com/haproxytech/client-native/v6) and a module version. Tagged versions are used
+// (e.g. github.com/haproxytech/client-native/v35) and a module version. Tagged versions are used
 // as the git ref directly; pseudo-versions (vX.Y.Z-<timestamp>-<commit>) resolve to their commit
 // hash. GitHub and GitLab raw-content URL layouts are both supported.
 func rawSpecURL(modulePath, version string) (string, error) {

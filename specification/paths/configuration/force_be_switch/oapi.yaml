@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.ForceBeSwitch
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     force_be_switches:
       type: array
       items:
         $ref: '#/components/schemas/force_be_switch'
       x-go-type: models.ForceBeSwitches
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
 {{ range parents }}
   /services/haproxy/configuration/{{ .PathParentType }}/{parent_name}/force_be_switches:

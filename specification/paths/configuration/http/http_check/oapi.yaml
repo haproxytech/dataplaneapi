@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.HTTPCheck
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_checks:
       type: array
       items:
         $ref: '#/components/schemas/http_check'
       x-go-type: models.HTTPChecks
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
 {{ range parents }}
   /services/haproxy/configuration/{{ .PathParentType }}/{parent_name}/http_checks:

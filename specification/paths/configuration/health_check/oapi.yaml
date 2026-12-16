@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.HealthCheck
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     health_checks:
       type: array
       items:
         $ref: '#/components/schemas/health_check'
       x-go-type: models.Healthchecks
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/healthchecks:
     get:

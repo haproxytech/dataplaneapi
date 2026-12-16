@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.Frontend
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     frontends:
       type: array
       items:
         $ref: '#/components/schemas/frontend'
       x-go-type: models.Frontends
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/frontends:
     get:

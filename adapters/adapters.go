@@ -23,9 +23,9 @@ import (
 	"strings"
 
 	"github.com/go-openapi/runtime/server-middleware/docui"
-	clientnative "github.com/haproxytech/client-native/v6"
-	cn_configuration "github.com/haproxytech/client-native/v6/configuration"
-	"github.com/haproxytech/client-native/v6/models"
+	clientnative "github.com/haproxytech/client-native/v35"
+	cn_configuration "github.com/haproxytech/client-native/v35/configuration"
+	"github.com/haproxytech/client-native/v35/models"
 	dapi_configuration "github.com/haproxytech/dataplaneapi/configuration"
 	"github.com/haproxytech/dataplaneapi/log"
 )

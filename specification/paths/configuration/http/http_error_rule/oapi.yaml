@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.HTTPErrorRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     http_error_rules:
       type: array
       items:
         $ref: '#/components/schemas/http_error_rule'
       x-go-type: models.HTTPErrorRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
 {{ range parents }}
   /services/haproxy/configuration/{{ .PathParentType }}/{parent_name}/http_error_rules:

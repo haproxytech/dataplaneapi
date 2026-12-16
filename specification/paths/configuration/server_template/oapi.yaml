@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.ServerTemplate
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     server_templates:
       type: array
       items:
         $ref: '#/components/schemas/server_template'
       x-go-type: models.ServerTemplates
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
   /services/haproxy/configuration/backends/{parent_name}/server_templates:
     get:

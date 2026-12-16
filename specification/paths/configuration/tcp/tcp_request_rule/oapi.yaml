@@ -10,14 +10,14 @@ components:
       type: object
       x-go-type: models.TCPRequestRule
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
     tcp_request_rules:
       type: array
       items:
         $ref: '#/components/schemas/tcp_request_rule'
       x-go-type: models.TCPRequestRules
       x-go-type-import:
-        path: github.com/haproxytech/client-native/v6/models
+        path: github.com/haproxytech/client-native/v35/models
 paths:
 {{ range parents }}
   /services/haproxy/configuration/{{ .PathParentType }}/{parent_name}/tcp_request_rules:
