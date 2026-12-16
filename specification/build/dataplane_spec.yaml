@@ -1,6 +1,6 @@
 info:
   title: HAProxy Data Plane API
-  version: "3.4"
+  version: "3.5"
 openapi: 3.0.1
 security:
   - basic_auth: []
