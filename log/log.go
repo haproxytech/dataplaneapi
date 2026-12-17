@@ -81,20 +81,21 @@ func configureAppLogger(target Target) {
 }
 
 func configureAccessLogger(target Target) {
-	logger := logrus.New()
-	configureLogger(logger, target)
 	if accessLogger == nil {
 		accessLogger = &Logger{}
 	}
-	var al *apache_log.ApacheLog
-	if target.ACLFormat == "" {
-		al, _ = apache_log.New(DefaultApacheLogFormat)
-	} else {
-		al, _ = apache_log.New(target.ACLFormat)
+	format := target.ACLFormat
+	if format == "" {
+		format = DefaultApacheLogFormat
 	}
-	if al == nil {
+	al, err := apache_log.New(format)
+	if err != nil {
+		// Application loggers may not be initialized yet.
+		logrus.Warnf("invalid access log format for %s: %v", target.LogTo, err)
 		return
 	}
+	logger := logrus.New()
+	configureLogger(logger, target)
 	aclLogger := &ACLLogger{
 		Logger:    logger,
 		ApacheLog: al,
@@ -103,7 +104,7 @@ func configureAccessLogger(target Target) {
 }
 
 func AppLogger() (*Logger, error) {
-	if appLogger == nil {
+	if appLogger == nil && accessLogger == nil {
 		if err := Init(); err != nil {
 			return nil, err
 		}
@@ -115,7 +116,7 @@ func AppLogger() (*Logger, error) {
 }
 
 func AccessLogger() (*Logger, error) {
-	if accessLogger == nil {
+	if appLogger == nil && accessLogger == nil {
 		if err := Init(); err != nil {
 			return nil, err
 		}
