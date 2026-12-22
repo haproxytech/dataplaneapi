@@ -119,17 +119,18 @@ func (h *HandlerImpl) CreateStorageSSLCertificate(w http.ResponseWriter, r *http
 	}
 
 	retf := &models.SslCertificate{
-		File:        filename,
-		Description: "managed SSL file",
-		StorageName: filepath.Base(filename),
-		Size:        &size,
-		NotAfter:    (*strfmt.DateTime)(info.NotAfter),
-		NotBefore:   (*strfmt.DateTime)(info.NotBefore),
-		Issuers:     info.Issuers,
-		Domains:     info.DNS,
-		IPAddresses: info.IPs,
-		Subject:     info.Subject,
-		Serial:      info.Serial,
+		File:              filename,
+		Description:       "managed SSL file",
+		StorageName:       filepath.Base(filename),
+		Size:              &size,
+		NotAfter:          (*strfmt.DateTime)(info.NotAfter),
+		NotBefore:         (*strfmt.DateTime)(info.NotBefore),
+		Issuers:           info.Issuers,
+		Domains:           info.DNS,
+		IPAddresses:       info.IPs,
+		Subject:           info.Subject,
+		Serial:            info.Serial,
+		Sha256FingerPrint: info.Sha256FingerPrint,
 	}
 
 	if params.SkipReload {
@@ -242,17 +243,18 @@ func (h *HandlerImpl) GetOneStorageSSLCertificate(w http.ResponseWriter, r *http
 	}
 
 	retf := &models.SslCertificate{
-		File:        filename,
-		Description: "managed SSL file",
-		StorageName: filepath.Base(filename),
-		Size:        &size,
-		NotAfter:    (*strfmt.DateTime)(info.NotAfter),
-		NotBefore:   (*strfmt.DateTime)(info.NotBefore),
-		Issuers:     info.Issuers,
-		Domains:     info.DNS,
-		IPAddresses: info.IPs,
-		Subject:     info.Subject,
-		Serial:      info.Serial,
+		File:              filename,
+		Description:       "managed SSL file",
+		StorageName:       filepath.Base(filename),
+		Size:              &size,
+		NotAfter:          (*strfmt.DateTime)(info.NotAfter),
+		NotBefore:         (*strfmt.DateTime)(info.NotBefore),
+		Issuers:           info.Issuers,
+		Domains:           info.DNS,
+		IPAddresses:       info.IPs,
+		Subject:           info.Subject,
+		Serial:            info.Serial,
+		Sha256FingerPrint: info.Sha256FingerPrint,
 	}
 
 	respond.JSON(w, http.StatusOK, retf)
@@ -285,17 +287,18 @@ func (h *HandlerImpl) ReplaceStorageSSLCertificate(w http.ResponseWriter, r *htt
 
 	size := int64(len(data))
 	retf := &models.SslCertificate{
-		File:        filename,
-		Description: "managed SSL file",
-		StorageName: filepath.Base(filename),
-		Size:        &size,
-		NotAfter:    (*strfmt.DateTime)(info.NotAfter),
-		NotBefore:   (*strfmt.DateTime)(info.NotBefore),
-		Issuers:     info.Issuers,
-		Domains:     info.DNS,
-		IPAddresses: info.IPs,
-		Subject:     info.Subject,
-		Serial:      info.Serial,
+		File:              filename,
+		Description:       "managed SSL file",
+		StorageName:       filepath.Base(filename),
+		Size:              &size,
+		NotAfter:          (*strfmt.DateTime)(info.NotAfter),
+		NotBefore:         (*strfmt.DateTime)(info.NotBefore),
+		Issuers:           info.Issuers,
+		Domains:           info.DNS,
+		IPAddresses:       info.IPs,
+		Subject:           info.Subject,
+		Serial:            info.Serial,
+		Sha256FingerPrint: info.Sha256FingerPrint,
 	}
 
 	if params.SkipReload {
